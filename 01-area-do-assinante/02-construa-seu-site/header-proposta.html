@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta de header</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hd-bg:#1a235c;          /* Cor Principal do tema do site */
+    --hd-text:#ffffff;        /* Cor do Texto do tema do site */
+    --hd-muted:rgba(255,255,255,.78);
+    --hd-divider:rgba(255,255,255,.35);
+    --page-bg:#f4f5f7;
+    --ink:#1A202C;
+    --ink-2:#4A5568;
+    --line:#E2E8F0;
+    --accent:#DD6B20;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page-bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif}
+  .doc{max-width:1520px;margin:0 auto;padding:40px 24px 80px}
+  .doc h1{margin:0 0 6px;font-size:28px;font-weight:800}
+  .doc > p{margin:0 0 32px;color:var(--ink-2);font-size:15px;line-height:1.6;max-width:760px}
+  .case{margin-bottom:44px}
+  .case h2{margin:0 0 4px;font-size:18px;font-weight:700}
+  .case .sub{margin:0 0 14px;color:var(--ink-2);font-size:14px;line-height:1.5}
+  .frame{border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08);background:#fff}
+  .frame > .hd{border-radius:10px 10px 0 0;z-index:2}
+  .frame > .hd .srch{border-radius:10px 10px 0 0}
+  .frame__body{border-radius:0 0 10px 10px;height:120px;background:linear-gradient(135deg,#e2e8f0,#f7fafc);display:flex;align-items:center;justify-content:center;color:#A0AEC0;font-size:13px;font-weight:600}
+
+  /* ===================== Header proposto ===================== */
+  .hd{display:flex;align-items:center;gap:28px;height:72px;padding:0 32px;background:var(--hd-bg);color:var(--hd-text)}
+  .hd__logo{display:flex;align-items:center;flex-shrink:0}
+  .hd__logo img{height:40px;width:auto;display:block}
+  .hd__nav{display:flex;align-items:center;gap:24px;min-width:0;flex:0 1 auto;overflow:hidden}
+  .hd__link{position:relative;display:inline-flex;align-items:center;gap:8px;height:72px;color:var(--hd-muted);font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap;transition:color .15s}
+  .hd__link:hover,.hd__link:focus-visible{color:var(--hd-text)}
+  .hd__link[aria-current="page"]{color:var(--hd-text);font-weight:700}
+  .hd__divider{width:1px;height:28px;background:var(--hd-divider);flex-shrink:0}
+  /* Páginas criadas: logo com altura fixa de 32 px ou nome em texto */
+  .hd__page{display:inline-flex;align-items:center;height:72px;opacity:.85;transition:opacity .15s;text-decoration:none;flex-shrink:0}
+  .hd__page:hover,.hd__page:focus-visible,.hd__page[aria-current="page"]{opacity:1}
+  .hd__page img{height:32px;width:auto;display:block}
+  .hd__page--text{font-size:16px;font-weight:700;white-space:nowrap}
+  .hd__actions{display:flex;align-items:center;gap:14px;margin-left:auto;flex-shrink:0}
+  .hd__icon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--hd-text);cursor:pointer}
+  .hd__icon:hover{background:rgba(255,255,255,.1)}
+  .hd__badge{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#fff;color:var(--hd-bg);font-size:10px;font-weight:800;line-height:16px;text-align:center}
+  .hd__avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--hd-bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+  svg{display:block}
+
+  /* ===================== Busca ===================== */
+  .hd,.mhd{position:relative;z-index:2}
+  .srch{position:absolute;inset:0;z-index:5;display:none;align-items:center;gap:12px;padding:0 32px;background:var(--hd-bg)}
+  .mhd .srch{padding:0 10px;gap:6px}
+  .is-searching > .srch{display:flex}
+  .srch__field{position:relative;flex:1;max-width:720px;margin:0 auto}
+  .srch__field svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#718096;pointer-events:none}
+  .srch__input{width:100%;height:44px;padding:0 16px 0 46px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:16px;outline:none}
+  .srch__input:focus{box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+  .mhd .srch__input{height:40px;font-size:15px}
+  .srch__list{position:absolute;left:0;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.18);max-height:360px;overflow:auto}
+  .srch__list[hidden]{display:none}
+  .srch__item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;cursor:pointer}
+  .srch__item:hover,.srch__item[aria-selected="true"]{background:#F7FAFC}
+  .srch__thumb{width:40px;height:40px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}
+  .srch__name{flex:1;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .srch__name mark{background:#FEEBC8;color:inherit;border-radius:2px}
+  .srch__type{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#718096}
+  .srch__empty{padding:16px 12px;color:var(--ink-2);font-size:14px;line-height:1.5}
+  .srch__head{padding:8px 12px 4px;color:#718096;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+
+  /* ===================== Celular ===================== */
+  .phone{width:375px;border-radius:24px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.12);background:#fff}
+  .mhd{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 14px;background:var(--hd-bg);color:#fff}
+  .mhd__logo img{height:34px;width:auto;display:block}
+  .mhd__right{display:flex;gap:6px}
+  .drawer{padding:8px 20px 20px;background:#fff}
+  .drawer a{display:flex;align-items:center;gap:10px;min-height:48px;color:var(--ink);font-size:16px;font-weight:600;text-decoration:none;border-bottom:1px solid #EDF2F7}
+  .drawer a[aria-current="page"]{color:var(--hd-bg);font-weight:800}
+  .drawer__label{margin:18px 0 6px;color:#718096;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .drawer__logo{display:inline-flex;align-items:center;height:36px;padding:0 8px;border-radius:6px;background:var(--hd-bg)}
+  .drawer__logo img{height:26px;width:auto}
+  .row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+
+  /* ===================== Notas ===================== */
+  .notes{margin-top:8px;padding:20px 24px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+  .notes h2{margin:0 0 10px;font-size:18px}
+  .notes ul{margin:0;padding-left:20px;color:var(--ink-2);font-size:14px;line-height:1.7}
+  .notes b{color:var(--ink)}
+  .spec{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:#FEEBC8;color:#9C4221;font-size:11px;font-weight:700}
+
+  @media (max-width:1100px){.hd{gap:20px;padding:0 20px}.hd__nav{gap:20px}.hd__link,.hd__page--text{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="doc">
+  <h1>Proposta de header</h1>
+  <p>O header segue o formato da referência: logo da plataforma, links principais, uma divisória e, depois dela, as páginas criadas. Cada página aparece de um só jeito, escolhido em Dados da página: <b>apenas o nome</b> ou <b>apenas o logotipo</b>. À direita ficam só ícones: busca, notificações, carrinho e perfil. As cores vêm do tema global do site (Cor Principal e Cor do Texto).</p>
+
+  <section class="case">
+    <h2>1. Desktop: aluno na Página Principal</h2>
+    <p class="sub">“Início” fica em destaque (branco e mais forte). Os demais itens ficam em branco translúcido e acendem ao passar o mouse. No exemplo, Lucas Martins e OAB usam apenas o logotipo; Sérgio Carvalho usa apenas o nome.</p>
+    <div class="frame">
+      <header class="hd" data-header data-current="home"></header>
+      <div class="frame__body">Conteúdo da página</div>
+    </div>
+  </section>
+
+  <section class="case">
+    <h2>2. Desktop: aluno na página “Lucas Martins”</h2>
+    <p class="sub">A página aberta fica com a logo em opacidade total; as outras ficam levemente apagadas. Não há sublinhado em nenhum item.</p>
+    <div class="frame">
+      <header class="hd" data-header data-current="lucas-martins"></header>
+      <div class="frame__body">Conteúdo da página Lucas Martins</div>
+    </div>
+  </section>
+
+  <section class="case">
+    <h2>3. Desktop: busca aberta</h2>
+    <p class="sub">Clique na lupa de qualquer header desta página. O campo abre sobre o header e as sugestões aparecem enquanto você digita (teste “enem”, “oab” ou “tribunais”). Use as setas e Enter para escolher; X, Esc ou um clique fora fecham a busca.</p>
+    <div class="frame">
+      <header class="hd" data-header data-current="home" data-open-search></header>
+      <div class="frame__body" style="height:260px">Conteúdo da página</div>
+    </div>
+  </section>
+
+  <section class="case">
+    <h2>4. Celular: menu lateral aberto</h2>
+    <p class="sub">No celular, o header fica com menu, logo, busca e carrinho. As páginas aparecem no menu lateral, abaixo dos links principais.</p>
+    <div class="row">
+      <div class="phone">
+        <div class="mhd">
+          <button class="hd__icon" aria-label="Fechar menu" data-ico="x"></button>
+          <a class="mhd__logo" href="#" aria-label="Início"><img data-logo alt="Logo da plataforma"></a>
+          <div class="mhd__right"><button class="hd__icon" aria-label="Buscar" data-ico="search" data-search-open></button><button class="hd__icon" aria-label="Carrinho" data-ico="cart"><span class="hd__badge">0</span></button></div>
+        </div>
+        <nav class="drawer" aria-label="Menu principal" data-drawer></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>Regras para aplicar no site</h2>
+    <ul>
+      <li><b>Altura do header:</b> 72 px no desktop e 64 px no celular. <span class="spec">72 / 64 px</span></li>
+      <li><b>Ordem:</b> logo · Início · Sobre · Produtos · divisória · páginas ativas com “Exibir no menu” ligado · ícones à direita. Não há link “Páginas” no header.</li>
+      <li><b>Exibição da página:</b> só uma das duas opções, nunca as duas juntas. <b>Apenas o nome</b>: texto em peso 700, na cor escolhida. <b>Apenas o logotipo</b>: a imagem enviada, sem texto ao lado.</li>
+      <li><b>Divisória:</b> linha vertical de 1 px × 28 px, branca com 35% de opacidade, separando os links fixos das páginas criadas. Só aparece quando há ao menos uma página no menu.</li>
+      <li><b>Logo de página:</b> altura fixa de 32 px e largura proporcional, como no PRD (RF02). Página com nome em texto usa a cor escolhida em Dados da página.</li>
+      <li><b>Estado ativo:</b> sem sublinhado. O item atual fica com texto branco 100% e peso 700; os demais com 78% (links) ou 85% (logos) de opacidade.</li>
+      <li><b>Busca:</b> vira ícone. Ao clicar, o campo abre sobre o header, já com o cursor, e mostra sugestões de cursos e páginas a partir de 1 letra, com o trecho encontrado destacado. Setas e Enter escolhem uma sugestão; X, Esc ou clique fora fecham. Sem resultado, aparece “Nenhum resultado para …”.</li>
+      <li><b>Espaçamento:</b> 24 px entre os itens do menu e 14 px entre os ícones da direita.</li>
+      <li><b>Telas menores que 1280 px:</b> o espaçamento entre itens cai de 24 para 20 px. Se ainda faltar espaço, as páginas que não cabem saem do header (continuam acessíveis pela home e pelo Explorar tudo).</li>
+      <li><b>Celular:</b> páginas no menu lateral, abaixo de “Páginas em destaque”, com a logo sobre a Cor Principal.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Logo do site (mesma do protótipo do Construa seu Site)
+  var LOGO = 'https://unificada-sandbox.us-east-1.linodeobjects.com/46/logos/20260203180250-Design_sem_nome_7.png';
+
+  // Logotipos de exemplo: só a marca, sem o nome da página ao lado
+  function logoSvg(initials, color) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">' +
+      '<rect width="64" height="64" rx="14" fill="' + color + '"/>' +
+      '<text x="32" y="42" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="26" font-weight="800" fill="#fff">' + initials + '</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  // mode: 'logo' (apenas o logotipo) ou 'texto' (apenas o nome)
+  var PAGES = [
+    { id: 'lucas-martins', name: 'Lucas Martins', mode: 'logo', logo: logoSvg('LM', '#2563eb') },
+    { id: 'sergio-carvalho', name: 'Sérgio Carvalho', mode: 'texto', color: '#5eead4' },
+    { id: 'oab', name: 'OAB', mode: 'logo', logo: logoSvg('OAB', '#c53030') }
+  ];
+  var LINKS = [['home', 'Início'], ['sobre', 'Sobre'], ['produtos', 'Produtos']];
+
+  var ICONS = {
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+    grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+  };
+  function ic(name, size) {
+    return '<svg width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
+  }
+  function cur(id, current) { return id === current ? ' aria-current="page"' : ''; }
+
+  document.querySelectorAll('[data-header]').forEach(function (h) {
+    var current = h.getAttribute('data-current');
+    var html = '<a class="hd__logo" href="#" aria-label="Início"><img src="' + LOGO + '" alt="Logo da plataforma"></a><nav class="hd__nav" aria-label="Menu principal">';
+    LINKS.forEach(function (l) { html += '<a class="hd__link" href="#"' + cur(l[0], current) + '>' + l[1] + '</a>'; });
+    if (PAGES.length) html += '<span class="hd__divider" aria-hidden="true"></span>';
+    PAGES.forEach(function (p) {
+      html += p.mode === 'logo'
+        ? '<a class="hd__page" href="#"' + cur(p.id, current) + ' title="' + p.name + '"><img src="' + p.logo + '" alt="' + p.name + '"></a>'
+        : '<a class="hd__page hd__page--text" href="#" style="color:' + p.color + '"' + cur(p.id, current) + '>' + p.name + '</a>';
+    });
+    html += '</nav>';
+    html += '<div class="hd__actions"><button class="hd__icon" aria-label="Buscar" aria-expanded="false" data-search-open>' + ic('search') + '</button>' +
+      '<button class="hd__icon" aria-label="Notificações">' + ic('bell') + '<span class="hd__badge">0</span></button>' +
+      '<button class="hd__icon" aria-label="Carrinho">' + ic('cart') + '<span class="hd__badge">0</span></button>' +
+      '<span class="hd__avatar" aria-label="Perfil">J</span></div>';
+    h.innerHTML = html;
+  });
+
+  document.querySelectorAll('[data-logo]').forEach(function (i) { i.src = LOGO; });
+  document.querySelectorAll('[data-ico]').forEach(function (b) { b.insertAdjacentHTML('afterbegin', ic(b.getAttribute('data-ico'))); });
+
+  var d = document.querySelector('[data-drawer]');
+  var dh = '';
+  LINKS.forEach(function (l) { dh += '<a href="#"' + cur(l[0], 'home') + '>' + l[1] + '</a>'; });
+  dh += '<p class="drawer__label">Páginas em destaque</p>';
+  PAGES.forEach(function (p) {
+    dh += p.mode === 'logo' ? '<a href="#" title="' + p.name + '"><img src="' + p.logo + '" alt="' + p.name + '" style="height:32px;width:auto"></a>' : '<a href="#">' + p.name + '</a>';
+  });
+  d.innerHTML = dh;
+
+  /* ===================== Busca ===================== */
+  var ITEMS = [
+    { name: 'Matemática para o ENEM', type: 'Curso', color: '#2b6cb0' },
+    { name: 'Química para o ENEM', type: 'Curso', color: '#2f855a' },
+    { name: 'Redação para o ENEM', type: 'Curso', color: '#b7791f' },
+    { name: 'Física', type: 'Curso', color: '#6b46c1' },
+    { name: 'OAB 1ª Fase Completo', type: 'Curso', color: '#c53030' },
+    { name: 'Ética Profissional para a OAB', type: 'Curso', color: '#c53030' },
+    { name: 'Direito Administrativo para o TJCE', type: 'Curso', color: '#2563eb' },
+    { name: 'Português para Tribunais', type: 'Curso', color: '#2563eb' },
+    { name: 'Contabilidade para Concursos Fiscais', type: 'Curso', color: '#0f766e' },
+    { name: 'Lucas Martins', type: 'Página', color: '#2563eb', tags: 'tribunais tjce direito administrativo' },
+    { name: 'Sérgio Carvalho', type: 'Página', color: '#0f766e', tags: 'concursos fiscais contabilidade' },
+    { name: 'OAB', type: 'Página', color: '#c53030', tags: 'exame de ordem' }
+  ];
+  var norm = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  var escH = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function mark(name, q) {
+    var i = norm(name).indexOf(norm(q));
+    if (!q || i < 0) return escH(name);
+    return escH(name.slice(0, i)) + '<mark>' + escH(name.slice(i, i + q.length)) + '</mark>' + escH(name.slice(i + q.length));
+  }
+  var sid = 0;
+  function searchHTML() {
+    var id = 'srch-' + (++sid);
+    return '<div class="srch" role="search"><div class="srch__field">' + ic('search', 18) +
+      '<input class="srch__input" type="search" placeholder="Pesquisar cursos e páginas..." aria-label="Pesquisar cursos e páginas" role="combobox" aria-expanded="false" aria-controls="' + id + '" autocomplete="off">' +
+      '<ul class="srch__list" id="' + id + '" role="listbox" hidden></ul></div>' +
+      '<button class="hd__icon" type="button" aria-label="Fechar busca" data-search-close>' + ic('x') + '</button></div>';
+  }
+  document.querySelectorAll('.hd, .mhd').forEach(function (h) { h.insertAdjacentHTML('beforeend', searchHTML()); });
+
+  function render(box) {
+    var input = box.querySelector('.srch__input'), list = box.querySelector('.srch__list');
+    var q = input.value.trim();
+    if (!q) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+    var nq = norm(q);
+    var found = ITEMS.filter(function (it) { return norm(it.name + ' ' + (it.tags || '')).indexOf(nq) > -1; });
+    var pages = found.filter(function (f) { return f.type === 'Página'; }), courses = found.filter(function (f) { return f.type === 'Curso'; });
+    var html = '';
+    function rows(arr) { return arr.slice(0, 5).map(function (it) {
+      var STOP = ['para', 'o', 'a', 'os', 'as', 'de', 'do', 'da', 'dos', 'das', 'e'];
+      var initials = it.name.split(' ').filter(function (w) { return STOP.indexOf(w.toLowerCase()) < 0 && /^[A-Za-zÀ-ÿ]/.test(w); }).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+      return '<li class="srch__item" role="option" aria-selected="false" tabindex="-1"><span class="srch__thumb" style="background:' + it.color + '">' + initials + '</span><span class="srch__name">' + mark(it.name, q) + '</span><span class="srch__type">' + it.type + '</span></li>';
+    }).join(''); }
+    if (pages.length) html += '<li class="srch__head" role="presentation">Páginas</li>' + rows(pages);
+    if (courses.length) html += '<li class="srch__head" role="presentation">Cursos</li>' + rows(courses);
+    if (!found.length) html = '<li class="srch__empty" role="presentation">Nenhum resultado para “' + escH(q) + '”. Confira a grafia ou tente outro termo.</li>';
+    list.innerHTML = html; list.hidden = false; input.setAttribute('aria-expanded', 'true');
+  }
+  function open(h) {
+    closeAll(h);
+    h.classList.add('is-searching');
+    var b = h.querySelector('[data-search-open]'); if (b) b.setAttribute('aria-expanded', 'true');
+    var input = h.querySelector('.srch__input'); input.focus(); render(h.querySelector('.srch'));
+  }
+  function close(h) {
+    if (!h.classList.contains('is-searching')) return;
+    h.classList.remove('is-searching');
+    var input = h.querySelector('.srch__input'); input.value = ''; render(h.querySelector('.srch'));
+    var b = h.querySelector('[data-search-open]'); if (b) { b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  }
+  function closeAll(except) { document.querySelectorAll('.is-searching').forEach(function (h) { if (h !== except) close(h); }); }
+  function choose(li) {
+    var h = li.closest('.hd, .mhd'); var name = li.querySelector('.srch__name').textContent;
+    var input = h.querySelector('.srch__input'); input.value = name; render(h.querySelector('.srch'));
+    h.querySelector('.srch__list').innerHTML = '<li class="srch__empty" role="presentation">Abrindo “' + escH(name) + '”…</li>';
+  }
+
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-search-open]'); if (o) { open(o.closest('.hd, .mhd')); return; }
+    var c = e.target.closest('[data-search-close]'); if (c) { close(c.closest('.hd, .mhd')); return; }
+    var li = e.target.closest('.srch__item'); if (li) { choose(li); return; }
+    if (!e.target.closest('.srch')) closeAll();
+  });
+  document.addEventListener('input', function (e) { if (e.target.classList.contains('srch__input')) render(e.target.closest('.srch')); });
+  document.addEventListener('keydown', function (e) {
+    var box = e.target.closest && e.target.closest('.srch'); if (!box) return;
+    var h = box.closest('.hd, .mhd');
+    if (e.key === 'Escape') { e.preventDefault(); close(h); return; }
+    var items = Array.prototype.slice.call(box.querySelectorAll('.srch__item'));
+    var i = items.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!items.length) return; e.preventDefault();
+      i = e.key === 'ArrowDown' ? (i + 1) % items.length : (i <= 0 ? items.length - 1 : i - 1);
+      items.forEach(function (x, k) { x.setAttribute('aria-selected', String(k === i)); });
+      items[i].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter' && i > -1) { e.preventDefault(); choose(items[i]); }
+  });
+
+  // Exemplo 3 já vem com a busca aberta e um termo digitado
+  var demo = document.querySelector('[data-open-search]');
+  if (demo) { demo.classList.add('is-searching'); var di = demo.querySelector('.srch__input'); di.value = 'enem'; render(demo.querySelector('.srch')); }
+})();
+</script>
+</body>
+</html>
