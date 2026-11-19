@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta de Produtos e Categorias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a235c; --accent:#DD6B20; --accent-600:#C05621;
+    --ink:#1A202C; --ink-2:#4A5568; --muted:#718096; --line:#E2E8F0; --page:#EEF0F6; --green:#2F855A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:Montserrat,system-ui,sans-serif}
+  img{display:block;max-width:100%}
+  button{font:inherit}
+  .doc{max-width:1320px;margin:0 auto;padding:40px 24px 96px}
+  .doc > h1{margin:0 0 8px;font-size:30px;font-weight:800}
+  .lead{margin:0 0 24px;max-width:860px;color:var(--ink-2);font-size:15px;line-height:1.65}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px;padding:0;list-style:none}
+  .toc a{display:inline-flex;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+  .block{margin-bottom:56px}
+  .block h2{margin:0 0 6px;font-size:21px;font-weight:800}
+  .why{margin:0 0 16px;max-width:880px;color:var(--ink-2);font-size:14px;line-height:1.6}
+  .stage{border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(16,24,64,.08)}
+  .label{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2);font-size:12px;font-weight:700}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .pair > div{min-width:0}
+
+  /* ============ Seção (mesmo conteúdo de hoje) ============ */
+  .sec{padding:56px 64px;background:#fff}
+  .sec--navy{background:var(--navy)}
+  .sec--cream{background:#FFF7ED}
+  .sec__head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+  .sec__title{margin:0;font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)}
+  .sec--navy .sec__title{color:#fff}
+  .sec--cream .sec__title{color:#7c2d12}
+  /* O título já é um link para “Todos os produtos”; aqui ele ganha uma seta e o texto “Ver todos” */
+  .seeall{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .seeall:hover{text-decoration:underline}
+  .sec--navy .seeall{color:#FBD38D}
+  .sec--cream .seeall{color:#9C4221}
+
+  /* ============ Card de hoje ============ */
+  .old-row{display:flex;gap:20px;flex-wrap:wrap}
+  .old-card{width:256px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 2px rgba(0,0,0,.25);text-align:center}
+  .old-card img{width:256px;height:256px;object-fit:cover}
+  .old-card p{margin:10px 8px 4px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .old-card .price{margin:0 0 8px;font-weight:600}
+  .old-card button{width:calc(100% - 24px);margin:0 12px 12px;height:32px;border:0;border-radius:6px;background:#202123;color:#fff;font-weight:600}
+  .problems{margin:14px 0 0;padding:0 0 0 18px;color:var(--ink-2);font-size:14px;line-height:1.7}
+
+  /* ============ Card reformulado (mesmas informações) ============ */
+  .card{display:flex;flex-direction:column;width:256px;flex-shrink:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,64,.06);transition:transform .18s,box-shadow .18s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(16,24,64,.14)}
+  .card__media{aspect-ratio:1/1;overflow:hidden}
+  .card__media img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .card:hover .card__media img{transform:scale(1.04)}
+  .card__body{display:flex;flex-direction:column;gap:10px;flex:1;padding:14px 16px 16px}
+  .card__title{margin:0;font-size:16px;font-weight:700;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:43px}
+  .card__price{margin-top:auto;font-size:20px;font-weight:800;color:var(--ink)}
+  .card__price.free{color:var(--green)}
+  .card__actions{display:flex;gap:8px}
+  .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;border:0;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s}
+  .btn--primary{background:var(--accent);color:#fff}
+  .btn--primary:hover{background:var(--accent-600)}
+  .btn--icon{flex:0 0 40px;background:#FFF5EB;color:var(--accent)}
+  .btn--icon:hover{background:#FEEBC8}
+
+  /* Modelo Horizontal */
+  .h-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card--h{width:auto;flex-direction:row}
+  .card--h .card__media{width:42%;aspect-ratio:auto;flex-shrink:0}
+  .card--h .card__body{padding:16px}
+  /* Modelo Imagem em destaque */
+  .card--f{position:relative;height:360px}
+  .card--f .card__media{position:absolute;inset:0;aspect-ratio:auto}
+  .card--f::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,64,0) 35%,rgba(11,18,64,.9) 100%);pointer-events:none}
+  .card--f .card__body{position:absolute;left:0;right:0;bottom:0;z-index:1;flex:none}
+  .card--f .card__title,.card--f .card__price{color:#fff}
+  .card--f .card__price.free{color:#9AE6B4}
+  .card--f .btn--icon{background:rgba(255,255,255,.18);color:#fff}
+
+  /* ============ Novas opções (imagem sempre quadrada, 1080 × 1080) ============ */
+  .opt-row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  /* Opção 2 · Cantos bem arredondados (referência 1) */
+  .r1{display:flex;flex-direction:column;width:270px;flex-shrink:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .2s}
+  .r1:hover{transform:translateY(-4px)}
+  .r1 img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .r1__body{display:flex;flex-direction:column;gap:14px;padding:18px 20px 20px}
+  .r1__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .r1__name{margin:0;font-size:16px;font-weight:800;line-height:1.3;color:#111;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .r1__price{font-size:15px;font-weight:600;color:#111;white-space:nowrap;padding-top:1px}
+  .r1__price.free{color:var(--green);font-weight:800}
+  .r1__actions{display:flex;justify-content:flex-end;gap:8px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s}
+  .pill:hover{background:var(--accent-600)}
+  .pill--icon{width:38px;padding:0;background:#FFF5EB;color:var(--accent)}
+  .pill--icon:hover{background:#FEEBC8}
+  /* Opção 3 · Moldura com botão largo (referência 2) */
+  .r2{width:280px;flex-shrink:0;padding:12px 12px 18px;border-radius:22px;background:#fff;border:1px solid #EEF0F3;box-shadow:0 18px 40px rgba(16,24,64,.08);transition:transform .2s,box-shadow .2s}
+  .r2:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(16,24,64,.14)}
+  .r2__media{position:relative;border-radius:18px;overflow:hidden}
+  .r2__media img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .35s}
+  .r2:hover .r2__media img{transform:scale(1.04)}
+  .r2__cart{position:absolute;top:10px;left:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+  .r2__cart:hover{background:rgba(255,255,255,.45)}
+  .r2__info{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 8px 16px}
+  .r2__name{margin:0;font-size:17px;font-weight:600;line-height:1.3;color:#141A33;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .r2__price{font-size:18px;font-weight:800;color:#141A33;white-space:nowrap}
+  .r2__price.free{color:var(--green)}
+  .r2__btn{display:flex;align-items:center;justify-content:center;width:calc(100% - 16px);height:46px;margin:0 8px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s}
+  .r2__btn:hover{background:var(--accent-600)}
+  /* Opção 1 v2 · Imagem que se funde ao fundo branco */
+  /* Mesmo tamanho da opção 1 (quadrado) e mesmo efeito de aparição dos botões */
+  /* Card maior: imagem quadrada (256 × 256) + área branca de informações; altura fixa igual para todos */
+  .rv2{position:relative;width:256px;height:344px;flex-shrink:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 20px rgba(16,24,64,.12);isolation:isolate;transition:box-shadow .2s}
+  .rv2:hover{box-shadow:0 16px 30px rgba(16,24,64,.16)}
+  .rv2__img{position:absolute;top:0;left:0;width:100%;height:256px;overflow:hidden}
+  .rv2 img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .rv2::after{content:"";position:absolute;left:0;right:0;top:0;height:256px;z-index:0;background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.85) 85%,#fff 100%);transition:background .3s}
+  .rv2__info{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px;display:flex;flex-direction:column;gap:10px;transform:translateY(54px);transition:transform .3s ease}
+  .rv2__top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .rv2__name{margin:0;color:var(--ink);font-size:15px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rv2__price{flex-shrink:0;color:var(--ink);font-size:15px;font-weight:800;white-space:nowrap}
+  .rv2__price.free{color:var(--green)}
+  .rv2__actions{display:flex;gap:8px;opacity:0;transition:opacity .25s}
+  .rv2__actions .btn{height:38px}
+  .rv2__actions .btn--icon{flex:0 0 38px}
+  .rv2:hover img,.rv2:focus-within img{transform:scale(1.06)}
+  .rv2:hover::after,.rv2:focus-within::after{background:linear-gradient(180deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.9) 70%,#fff 100%)}
+  .rv2:hover .rv2__info,.rv2:focus-within .rv2__info{transform:none}
+  .rv2:hover .rv2__actions,.rv2:focus-within .rv2__actions{opacity:1}
+  @media (hover:none){.rv2__info{transform:none}.rv2__actions{opacity:1}.rv2::after{background:linear-gradient(180deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.9) 70%,#fff 100%)}}
+  /* Opção 1 · Revelar ao passar o mouse */
+  .rv{position:relative;width:256px;aspect-ratio:1/1;flex-shrink:0;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(16,24,64,.16);isolation:isolate}
+  .rv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .4s}
+  .rv::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(11,18,64,0) 45%,rgba(11,18,64,.88) 100%);transition:background .3s}
+  .rv__info{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px;display:flex;flex-direction:column;gap:10px;transform:translateY(54px);transition:transform .3s ease}
+  .rv__top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .rv__name{margin:0;color:#fff;font-size:15px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rv__price{flex-shrink:0;padding:5px 10px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;white-space:nowrap}
+  .rv__price.free{background:#C6F6D5;color:#22543D}
+  .rv__actions{display:flex;gap:8px;opacity:0;transition:opacity .25s}
+  .rv__actions .btn{height:38px}
+  .rv__actions .btn--icon{flex:0 0 38px;background:rgba(255,255,255,.2);color:#fff}
+  .rv:hover img,.rv:focus-within img{transform:scale(1.06);filter:saturate(1.1)}
+  .rv:hover::after,.rv:focus-within::after{background:linear-gradient(180deg,rgba(11,18,64,.15) 20%,rgba(11,18,64,.92) 100%)}
+  .rv:hover .rv__info,.rv:focus-within .rv__info{transform:none}
+  .rv:hover .rv__actions,.rv:focus-within .rv__actions{opacity:1}
+  @media (hover:none){.rv__info{transform:none}.rv__actions{opacity:1}}
+  .pros{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px;max-width:880px}
+  .pros div{padding:12px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--ink-2)}
+  .pros b{display:block;color:var(--ink);margin-bottom:2px}
+  @media (max-width:900px){.pros{grid-template-columns:1fr}}
+
+  /* ============ Modo Lista (carrossel, como hoje) ============ */
+  .rail{position:relative}
+  .rail__track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 10px;scrollbar-width:none}
+  .rail__track::-webkit-scrollbar{display:none}
+  .rail__track > *{scroll-snap-align:start}
+  .rail__btn{position:absolute;top:40%;z-index:2;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 4px 12px rgba(16,24,64,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;line-height:1}
+  .rail__btn:disabled{opacity:0;pointer-events:none}
+  .rail__btn--prev{left:-22px}.rail__btn--next{right:-22px}
+  /* ============ Modo Grade ============ */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+  .grid .card{width:auto}
+
+  .compare{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+  .compare th,.compare td{padding:12px 16px;text-align:left;border-bottom:1px solid #EDF2F7;vertical-align:top}
+  .compare th{background:var(--navy);color:#fff;font-size:13px}
+  .compare td:first-child{font-weight:700;width:200px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:8px;background:#38A169;color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.on{opacity:1}
+  @media (max-width:900px){.pair,.h-grid{grid-template-columns:1fr}}
+  @media (max-width:700px){.sec{padding:36px 20px}.rail__btn{display:none}.sec__head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main class="doc">
+  <h1>Proposta: seção de Produtos e Categorias</h1>
+  <p class="lead">Reformulação só do visual. O card continua com as mesmas informações de hoje (imagem, nome, preço e botões) e a seção continua com as mesmas opções: título, modo Lista ou Grade, os 3 modelos de card e as cores do Estilo. Nada aqui foi aplicado no site. Passe o mouse nos cards e use as setas para ver as interações.</p>
+  <ul class="toc">
+    <li><a href="#hoje">Como está hoje</a></li>
+    <li><a href="#card">Card reformulado</a></li>
+    <li><a href="#novas">Novas opções de card</a></li>
+    <li><a href="#lista">Modo Lista</a></li>
+    <li><a href="#grade">Modo Grade</a></li>
+    <li><a href="#modelos">Os 3 modelos de card</a></li>
+    <li><a href="#cores">Cor Principal e Cor do Texto</a></li>
+    <li><a href="#resumo">O que muda</a></li>
+  </ul>
+
+  <section class="block" id="hoje">
+    <h2>Como está hoje</h2>
+    <div class="stage"><div class="sec"><div class="sec__head"><h3 class="sec__title">ENEM</h3></div><div class="old-row" data-old></div></div></div>
+    <ul class="problems">
+      <li>O nome fica centralizado e cortado em 1 linha, então cursos com nome longo ficam ilegíveis.</li>
+      <li>O preço tem o mesmo peso do nome e “Grátis” não se destaca.</li>
+      <li>O botão “Ver mais” é preto, pequeno e não combina com o laranja da plataforma.</li>
+      <li>O card não reage ao mouse e o título da seção não mostra que leva para todos os produtos.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="card">
+    <h2>Card reformulado</h2>
+    <p class="why">As mesmas informações, organizadas: imagem com cantos arredondados, nome alinhado à esquerda em até 2 linhas, preço em destaque (“Grátis” em verde) e o botão laranja “Ver mais”, com o “Adicionar ao carrinho” como ícone ao lado. Ao passar o mouse, o card sobe e a imagem amplia de leve.</p>
+    <div class="stage"><div class="sec"><div style="display:flex;gap:20px;flex-wrap:wrap" data-cards></div></div></div>
+  </section>
+
+  <section class="block" id="novas">
+    <h2>Novas opções de card</h2>
+    <p class="why">Visuais diferentes para comparar com o card reformulado. Todos usam a imagem quadrada (1080 × 1080 px) inteira, sem corte, e as mesmas informações: imagem, nome, preço, “Ver mais” e carrinho nos cursos pagos.</p>
+
+    <span class="label">Opção 1 · Revelar ao passar o mouse</span>
+    <div class="stage" style="margin-bottom:12px"><div class="sec"><div class="opt-row" data-opt-c></div></div></div>
+    <div class="pros" style="margin-bottom:32px"><div><b>Como funciona</b>O card é só a imagem, com nome e preço sobre um degradê. Ao passar o mouse, a imagem amplia e os botões sobem. No celular, os botões ficam sempre visíveis.</div></div>
+
+    <span class="label">Opção 1 v2 · Imagem que se funde ao fundo</span>
+    <div class="stage" style="margin-bottom:12px"><div class="sec"><div class="opt-row" data-opt-c2></div></div></div>
+    <div class="pros" style="margin-bottom:32px"><div><b>Como funciona</b>Card maior que a opção 1: a imagem quadrada inteira em cima e uma área branca embaixo, todos com a mesma altura. A base da imagem tem um degradê branco que se funde a essa área, onde ficam o nome e o preço. Ao passar o mouse, como na opção 1, as informações sobem, a imagem amplia e os botões aparecem. No celular, os botões ficam sempre visíveis.</div></div>
+
+    <span class="label">Opção 2 · Cantos bem arredondados (sua referência 1)</span>
+    <div class="stage" style="margin-bottom:12px"><div class="sec" style="background:#8A8782"><div class="opt-row" data-opt-r1></div></div></div>
+    <div class="pros" style="margin-bottom:32px"><div><b>Como funciona</b>Card com cantos de 20 px e a imagem ocupando todo o topo, sem margem. Embaixo, nome à esquerda e preço à direita na mesma linha, e os botões em formato de pílula no canto inferior direito. Da referência, só a descrição saiu, porque o curso não tem esse campo no card.</div></div>
+
+    <span class="label">Opção 3 · Moldura com botão largo (sua referência 2)</span>
+    <div class="stage" style="margin-bottom:12px"><div class="sec" style="background:#F4F5F7"><div class="opt-row" data-opt-r2></div></div></div>
+    <div class="pros"><div><b>Como funciona</b>Card branco com margem interna e a imagem dentro de uma moldura arredondada. Nome e preço lado a lado e um botão largo laranja embaixo. O carrinho fica em um círculo de vidro no canto da imagem, no lugar do coração da referência. Saíram a descrição, as bolinhas de cor e o favoritar, que não existem no curso.</div></div>
+  </section>
+
+  <section class="block" id="lista">
+    <h2>Modo Lista (carrossel)</h2>
+    <p class="why">É o modo de hoje, com o mesmo conteúdo. O título da categoria ganha o “Ver todos” do lado direito, que usa o link que o título já tem. As setas ficam em círculos brancos na borda, somem quando não há mais cursos, e os cards param alinhados ao passar com o dedo.</p>
+    <div class="stage"><div class="sec sec--cream">
+      <div class="sec__head"><h3 class="sec__title">ENEM</h3><a class="seeall" href="#">Ver todos ›</a></div>
+      <div class="rail" data-rail><button class="rail__btn rail__btn--prev" aria-label="Cursos anteriores">‹</button><div class="rail__track" data-track></div><button class="rail__btn rail__btn--next" aria-label="Próximos cursos">›</button></div>
+    </div></div>
+  </section>
+
+  <section class="block" id="grade">
+    <h2>Modo Grade</h2>
+    <p class="why">Também é o modo de hoje. Os cards se ajustam à largura da tela, sempre alinhados e com o mesmo espaçamento, e todos os cursos da categoria aparecem sem precisar rolar para o lado.</p>
+    <div class="stage"><div class="sec">
+      <div class="sec__head"><h3 class="sec__title">Todos os produtos</h3><a class="seeall" href="#">Ver todos ›</a></div>
+      <div class="grid" data-grid></div>
+    </div></div>
+  </section>
+
+  <section class="block" id="modelos">
+    <h2>Os 3 modelos de card</h2>
+    <p class="why">Os mesmos três modelos que já existem no painel da seção Produtos (Padrão, Horizontal e Imagem em destaque), com o novo visual e as mesmas informações.</p>
+    <span class="label">Padrão</span>
+    <div class="stage" style="margin-bottom:20px"><div class="sec"><div style="display:flex;gap:20px;flex-wrap:wrap" data-padrao></div></div></div>
+    <span class="label">Horizontal</span>
+    <div class="stage" style="margin-bottom:20px"><div class="sec"><div class="h-grid" data-horizontal></div></div></div>
+    <span class="label">Imagem em destaque</span>
+    <div class="stage"><div class="sec"><div style="display:flex;gap:20px;flex-wrap:wrap" data-destaque></div></div></div>
+  </section>
+
+  <section class="block" id="cores">
+    <h2>Cor Principal e Cor do Texto</h2>
+    <p class="why">O card fica branco e funciona em qualquer cor de fundo escolhida no Estilo da seção. Exemplo com fundo azul-marinho e com fundo creme.</p>
+    <div class="pair">
+      <div><span class="label">Cor Principal #1A235C · Cor do Texto #FFFFFF</span><div class="stage"><div class="sec sec--navy" style="padding:40px"><div class="sec__head"><h3 class="sec__title">Tribunais</h3><a class="seeall" href="#">Ver todos ›</a></div><div style="display:flex;gap:16px;overflow:hidden" data-navy></div></div></div></div>
+      <div><span class="label">Cor Principal #FFF7ED · Cor do Texto #7C2D12</span><div class="stage"><div class="sec sec--cream" style="padding:40px"><div class="sec__head"><h3 class="sec__title">OAB 1ª fase</h3><a class="seeall" href="#">Ver todos ›</a></div><div style="display:flex;gap:16px;overflow:hidden" data-cream></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="resumo">
+    <h2>O que muda</h2>
+    <p class="why">Só aparência. Nenhuma informação, campo ou opção nova.</p>
+    <table class="compare">
+      <thead><tr><th>Item</th><th>Hoje</th><th>Proposta</th></tr></thead>
+      <tbody>
+        <tr><td>Nome do curso</td><td>Centralizado, 1 linha, cortado</td><td>À esquerda, até 2 linhas, mais forte</td></tr>
+        <tr><td>Preço</td><td>Mesmo peso do nome</td><td>Maior e em negrito; “Grátis” em verde</td></tr>
+        <tr><td>Botão “Ver mais”</td><td>Preto e baixo</td><td>Laranja, 40 px de altura, cantos arredondados</td></tr>
+        <tr><td>Adicionar ao carrinho</td><td>Botão de texto (cursos pagos)</td><td>Ícone de carrinho ao lado do “Ver mais”</td></tr>
+        <tr><td>Card</td><td>Sombra dura, sem interação</td><td>Borda suave, cantos de 14 px, sobe ao passar o mouse</td></tr>
+        <tr><td>Título da seção</td><td>Link sem indicação</td><td>Mesmo link, com “Ver todos ›” à direita</td></tr>
+        <tr><td>Setas do carrossel</td><td>Setas soltas</td><td>Círculos brancos que somem no fim da lista</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<div class="toast" role="status" data-toast></div>
+
+<script>
+(function () {
+  function svg(s) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); }
+  // Mesmo estilo das capas usadas no protótipo
+  function cover(title, c1, c2, tag) {
+    var words = title.split(' '), lines = [], line = '';
+    words.forEach(function (w) { if ((line + ' ' + w).trim().length > 13) { if (line.trim()) lines.push(line.trim()); line = w; } else line += ' ' + w; });
+    if (line.trim()) lines.push(line.trim());
+    lines = lines.slice(0, 4); var y0 = 470 - (lines.length - 1) * 60;
+    return svg('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient><pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fff" opacity=".18"/></pattern></defs><rect width="640" height="640" fill="url(#g)"/><rect x="380" y="40" width="220" height="200" fill="url(#d)"/><circle cx="560" cy="560" r="170" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="40"/><rect x="56" y="' + (y0 - 90) + '" width="72" height="8" rx="4" fill="#fff" opacity=".85"/><text x="56" y="' + y0 + '" font-family="Montserrat,Arial" font-size="54" font-weight="800" fill="#fff">' + lines.map(function (l, i) { return '<tspan x="56" dy="' + (i ? 60 : 0) + '">' + l + '</tspan>'; }).join('') + '</text></svg>');
+  }
+  // Mesmos cursos do protótipo: só nome, imagem e preço
+  var COURSES = [
+    { n: 'Matemática para o ENEM', p: 0, c: ['#1e3a8a', '#3b82f6', 'ENEM'] },
+    { n: 'Química para o ENEM', p: 0, c: ['#065f46', '#10b981', 'ENEM'] },
+    { n: 'Redação para o ENEM', p: 0, c: ['#5b21b6', '#a855f7', 'ENEM'] },
+    { n: 'Física', p: 0, c: ['#9a3412', '#f97316', 'ENEM'] },
+    { n: 'OAB 1ª Fase Completo', p: 497, c: ['#4a0e1a', '#c53030', 'OAB'] },
+    { n: 'Ética Profissional para a OAB', p: 97, c: ['#4a0e1a', '#c53030', 'OAB'] },
+    { n: 'Direito Administrativo para o TJCE', p: 297, c: ['#172554', '#2563eb', 'TRIBUNAIS'] },
+    { n: 'Lei 8.112 Esquematizada', p: 147, c: ['#172554', '#2563eb', 'TRIBUNAIS'] },
+    { n: 'Português para Tribunais', p: 197, c: ['#172554', '#2563eb', 'TRIBUNAIS'] },
+    { n: 'Contabilidade para Concursos Fiscais', p: 397, c: ['#064e3b', '#14b8a6', 'FISCAL'] },
+    { n: 'Auditoria Governamental', p: 247, c: ['#064e3b', '#14b8a6', 'FISCAL'] }
+  ];
+  COURSES.forEach(function (x) { x.img = cover(x.n, x.c[0], x.c[1], x.c[2]); });
+  var by = function (n) { return COURSES.filter(function (x) { return x.n === n; })[0]; };
+  var money = function (v) { return v ? 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') : 'Grátis'; };
+  var CART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>';
+
+  function card(x, model) {
+    var cls = model === 'h' ? ' card--h' : model === 'f' ? ' card--f' : '';
+    return '<article class="card' + cls + '"><div class="card__media"><img src="' + x.img + '" alt="' + x.n + '" loading="lazy"></div><div class="card__body"><h4 class="card__title">' + x.n + '</h4><div class="card__price' + (x.p ? '' : ' free') + '">' + money(x.p) + '</div><div class="card__actions"><button class="btn btn--primary">Ver mais</button>' + (x.p ? '<button class="btn btn--icon" aria-label="Adicionar ' + x.n + ' ao carrinho" data-cart>' + CART + '</button>' : '') + '</div></div></article>';
+  }
+  var put = function (sel, list, model) { document.querySelector(sel).innerHTML = list.map(function (x) { return card(x, model); }).join(''); };
+
+  document.querySelector('[data-old]').innerHTML = COURSES.slice(0, 4).map(function (x) { return '<div class="old-card"><img src="' + x.img + '" alt=""><p>' + x.n + '</p><p class="price">' + money(x.p) + '</p><button>Ver mais</button></div>'; }).join('');
+  put('[data-cards]', [COURSES[0], COURSES[2], by('Direito Administrativo para o TJCE'), by('OAB 1ª Fase Completo')]);
+  put('[data-track]', COURSES.slice(0, 4).concat(COURSES.slice(4, 8)));
+  put('[data-grid]', COURSES.slice(0, 8));
+  put('[data-padrao]', [COURSES[4], COURSES[6], COURSES[9], COURSES[1]]);
+  put('[data-horizontal]', [COURSES[4], COURSES[6], COURSES[9], COURSES[1]], 'h');
+  put('[data-destaque]', [COURSES[4], COURSES[6], COURSES[9], COURSES[1]], 'f');
+  put('[data-navy]', [by('Direito Administrativo para o TJCE'), by('Lei 8.112 Esquematizada')]);
+  put('[data-cream]', [by('OAB 1ª Fase Completo'), by('Ética Profissional para a OAB')]);
+
+  // Novas opções
+  var SAMPLE = [COURSES[0], by('Direito Administrativo para o TJCE'), by('OAB 1ª Fase Completo'), by('Contabilidade para Concursos Fiscais')];
+  var cartBtn = function (x, cls) { return x.p ? '<button class="btn btn--icon' + (cls || '') + '" aria-label="Adicionar ' + x.n + ' ao carrinho" data-cart>' + CART + '</button>' : ''; };
+  document.querySelector('[data-opt-c2]').innerHTML = SAMPLE.map(function (x) {
+    return '<article class="rv2" tabindex="0"><div class="rv2__img"><img src="' + x.img + '" alt="' + x.n + '"></div><div class="rv2__info"><div class="rv2__top"><h4 class="rv2__name">' + x.n + '</h4><span class="rv2__price' + (x.p ? '' : ' free') + '">' + money(x.p) + '</span></div><div class="rv2__actions"><button class="btn btn--primary">Ver mais</button>' + cartBtn(x) + '</div></div></article>';
+  }).join('');
+  document.querySelector('[data-opt-r1]').innerHTML = SAMPLE.slice(0, 3).map(function (x) {
+    return '<article class="r1"><img src="' + x.img + '" alt="' + x.n + '"><div class="r1__body"><div class="r1__top"><h4 class="r1__name">' + x.n + '</h4><span class="r1__price' + (x.p ? '' : ' free') + '">' + money(x.p) + '</span></div><div class="r1__actions">' + (x.p ? '<button class="pill pill--icon" aria-label="Adicionar ' + x.n + ' ao carrinho" data-cart>' + CART + '</button>' : '') + '<button class="pill">Ver mais</button></div></div></article>';
+  }).join('');
+  document.querySelector('[data-opt-r2]').innerHTML = SAMPLE.slice(0, 3).map(function (x) {
+    return '<article class="r2"><div class="r2__media"><img src="' + x.img + '" alt="' + x.n + '">' + (x.p ? '<button class="r2__cart" aria-label="Adicionar ' + x.n + ' ao carrinho" data-cart>' + CART + '</button>' : '') + '</div><div class="r2__info"><h4 class="r2__name">' + x.n + '</h4><span class="r2__price' + (x.p ? '' : ' free') + '">' + money(x.p) + '</span></div><button class="r2__btn">Ver mais</button></article>';
+  }).join('');
+  document.querySelector('[data-opt-c]').innerHTML = SAMPLE.map(function (x) {
+    return '<article class="rv" tabindex="0"><img src="' + x.img + '" alt="' + x.n + '"><div class="rv__info"><div class="rv__top"><h4 class="rv__name">' + x.n + '</h4><span class="rv__price' + (x.p ? '' : ' free') + '">' + money(x.p) + '</span></div><div class="rv__actions"><button class="btn btn--primary">Ver mais</button>' + cartBtn(x) + '</div></div></article>';
+  }).join('');
+
+  var rail = document.querySelector('[data-rail]'), track = rail.querySelector('[data-track]');
+  function upd() { var max = track.scrollWidth - track.clientWidth; rail.querySelector('.rail__btn--prev').disabled = track.scrollLeft <= 4; rail.querySelector('.rail__btn--next').disabled = track.scrollLeft >= max - 4; }
+  rail.querySelector('.rail__btn--prev').addEventListener('click', function () { track.scrollBy({ left: -276 }); });
+  rail.querySelector('.rail__btn--next').addEventListener('click', function () { track.scrollBy({ left: 276 }); });
+  track.addEventListener('scroll', upd); window.addEventListener('resize', upd); upd();
+
+  var toast = document.querySelector('[data-toast]'), tt;
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cart]')) { toast.textContent = 'Adicionado ao carrinho!'; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 1800); }
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
