@@ -2905,7 +2905,7 @@ html, body { overflow-x: hidden !important; }
 .pb-grade__count{margin:0 0 12px;font-size:14px;color:var(--pb-gray-500)}
 /* Hero (RF40-RF44, RF51-RF53) */
 .pb-hero{position:relative;overflow:hidden;background:#0f172a;aspect-ratio:1920/840;--k:1;outline:none}
-.pb-hero--mobile{aspect-ratio:1080/1920}
+.pb-hero--mobile{aspect-ratio:1080/1350}
 @container (max-width:900px){.pb-hero{--k:.7}}
 @container (max-width:560px){.pb-hero{--k:.5}}
 .pb-hero__slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
@@ -3142,6 +3142,226 @@ html, body { overflow-x: hidden !important; }
 .pb-track > .pb-explore .css-1q41q2g{width:100%!important;min-height:0}
 .pb-pagerow.is-off{opacity:.5}
 
+/* ===== Depoimentos: 3 modelos de card (Aspas, Foto grande, Compacto) ===== */
+.pb-rail--aspas{--n:1.25}
+@container (min-width:561px){.pb-rail--aspas{--n:2}}
+@container (min-width:900px){.pb-rail--aspas{--n:3}}
+.pb-rail--compacto{--n:1.6}
+@container (min-width:561px){.pb-rail--compacto{--n:3}}
+@container (min-width:1000px){.pb-rail--compacto{--n:4}}
+@container (min-width:1200px){.pb-rail--compacto{--n:5}}
+.pb-rail--foto{--n:1}
+@container (max-width:560px){.pb-rail--foto{--n:1.08}}
+.pb-t{display:flex;flex-direction:column;height:100%;box-sizing:border-box;background:#fff;color:#1A202C;text-align:left;font-family:inherit}
+.pb-t__text{font-size:16px;line-height:1.6;color:#1A202C}
+.pb-t__who{font-size:16px;font-weight:700;color:#1A202C}
+.pb-t__avatar{display:block;flex-shrink:0;border-radius:50%;object-fit:cover;background:#EDF2F7}
+.pb-t__avatar--ini{display:flex;align-items:center;justify-content:center;background:#FEEBC8;color:#9C4221;font-weight:800;font-size:15px}
+/* Aspas */
+.pb-t--aspas{gap:18px;padding:28px;border-radius:18px;border:1px solid #E2E8F0;box-shadow:0 1px 2px rgba(16,24,64,.06)}
+.pb-t__q{color:var(--pb-card-accent,#DD6B20);line-height:0}
+.pb-t--aspas .pb-t__text{flex:1;font-size:17px;font-weight:500}
+.pb-t__foot{display:flex;align-items:center;gap:12px;padding-top:4px}
+/* Foto grande */
+.pb-t--foto{flex-direction:row;align-items:center;gap:40px;padding:24px;border-radius:24px;box-shadow:0 18px 40px rgba(16,24,64,.12)}
+.pb-t__photo{flex:0 0 min(38%,340px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#EDF2F7;display:flex;align-items:center;justify-content:center}
+.pb-t__photo > img{width:100%;height:100%;object-fit:cover;display:block}
+.pb-t__body{display:flex;flex-direction:column;gap:28px;flex:1;min-width:0;padding-right:16px}
+.pb-t--foto .pb-t__text{font-size:20px;line-height:1.6}
+.pb-t__name{padding-left:16px;border-left:3px solid var(--pb-card-accent,#DD6B20);font-size:22px;font-weight:700;color:#1A202C}
+@container (max-width:700px){
+.pb-t--foto{flex-direction:column;align-items:stretch;gap:20px;padding:16px}
+.pb-t__photo{flex:none;aspect-ratio:1/1;width:100%}
+.pb-t__body{padding:0 4px 8px;gap:18px}
+.pb-t--foto .pb-t__text{font-size:17px}
+.pb-t__name{font-size:18px}
+}
+/* Compacto */
+.pb-t--compacto{align-items:center;text-align:center;gap:10px;padding:24px 18px;border-radius:14px;border:1px solid #E2E8F0}
+.pb-t--compacto .pb-t__avatar{margin-bottom:4px;box-shadow:0 0 0 3px #fff,0 0 0 4px #E2E8F0}
+.pb-t--compacto .pb-t__text{font-size:14px;line-height:1.55;color:#4A5568;text-align:center}
+/* Ícones do seletor "Modelo do card" */
+.pb-art--d-aspas i,.pb-art--d-compacto i{width:22px;background:#fff;border:1px solid var(--pb-gray-300);border-radius:3px;position:relative}
+.pb-art--d-aspas i::before{content:"";position:absolute;left:3px;top:3px;width:6px;height:4px;border-radius:1px;background:var(--pb-primary)}
+.pb-art--d-aspas i::after{content:"";position:absolute;left:3px;bottom:3px;width:6px;height:6px;border-radius:50%;background:var(--pb-gray-300)}
+.pb-art--d-compacto i::before{content:"";position:absolute;left:50%;top:3px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--pb-gray-300)}
+.pb-art--d-compacto i::after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:3px;border-radius:2px;background:var(--pb-gray-300)}
+.pb-art--d-foto i:not(:first-child){display:none}
+.pb-art--d-foto i{width:100%;background:linear-gradient(90deg,var(--pb-gray-300) 0 36%,#fff 36%);border:1px solid var(--pb-gray-300);border-radius:4px}
+/* Foto grande: a foto ocupa toda a lateral do card, sem borda branca */
+.pb-t--foto{padding:0;gap:0;overflow:hidden;align-items:stretch}
+.pb-t--foto .pb-t__photo{border-radius:0;aspect-ratio:auto;min-height:340px}
+.pb-t--foto .pb-t__body{justify-content:center;padding:40px 48px}
+@container (max-width:700px){
+.pb-t--foto{padding:0;gap:0}
+.pb-t--foto .pb-t__photo{aspect-ratio:1/1;min-height:0}
+.pb-t--foto .pb-t__body{padding:20px 20px 24px}
+}
+
+/* Depoimentos em grade: todos visíveis, sem setas */
+.pb-rail--grid{--g:1}
+.pb-rail--grid .pb-track{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(var(--g),minmax(0,1fr));overflow:visible;scroll-snap-type:none;margin:0;padding:0}
+@container (min-width:561px){.pb-rail--grid.pb-rail--aspas{--g:2}.pb-rail--grid.pb-rail--compacto{--g:3}}
+@container (min-width:900px){.pb-rail--grid.pb-rail--aspas{--g:3}}
+@container (min-width:1000px){.pb-rail--grid.pb-rail--compacto{--g:4}}
+@container (min-width:1200px){.pb-rail--grid.pb-rail--compacto{--g:5}}
+@container (max-width:560px){.pb-rail--grid .pb-track{margin:0;padding:0}}
+/* Biblioteca de templates: pop-up com tamanho fixo dentro da tela; só a prévia (e a lista, se precisar) rola por dentro */
+.pb-modal:has(.pb-lib){align-items:center;padding:24px 16px;overflow:hidden}
+.pb-modal__box:has(.pb-lib){display:flex;flex-direction:column;height:min(720px,calc(100vh - 48px));height:min(720px,calc(100dvh - 48px))}
+.pb-modal__box:has(.pb-lib) > header,.pb-modal__box:has(.pb-lib) > footer{flex-shrink:0}
+.pb-modal__body:has(.pb-lib){flex:1;min-height:0;overflow:hidden;padding-bottom:0}
+.pb-lib{height:100%;min-height:0;padding-bottom:0}
+.pb-lib__list{min-height:0;overflow-y:auto;padding:2px}
+.pb-lib__detail{min-height:0}
+.pb-lib__detail .pb-tp{flex:1 1 auto;min-height:120px;max-height:none}
+.pb-lib__detail > :not(.pb-tp){flex-shrink:0}
+@media (max-width:760px){.pb-lib{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.pb-lib__list{flex-direction:row;overflow-x:auto;overflow-y:hidden}.pb-lib__list .pb-lib__item{flex:0 0 200px}.pb-lib__list .pb-help{display:none}}
+@media (max-width:760px){.pb-lib__detail{overflow-y:auto;padding-bottom:12px}.pb-lib__detail .pb-tp{flex:none;max-height:220px}}
+
+/* ===== Biblioteca de templates: prévia de plataforma montada ===== */
+.pb-lib__detail h3 small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--pb-gray-500)}
+.pb-tp--site{padding:0;font-size:16px;background:#fff}
+.pb-xwrap{position:relative;overflow:hidden}
+.pb-x{position:absolute;top:0;left:0;width:1280px;transform-origin:0 0;container-type:inline-size;font-family:Montserrat,system-ui,sans-serif;color:#1A202C;pointer-events:none}
+.pb-x *{box-sizing:border-box}
+.pb-x__top{display:flex;align-items:center;gap:40px;height:72px;padding:0 48px;color:#fff}
+.pb-x__logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.pb-x__logo i{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;border-radius:10px;font-style:normal;font-size:15px;color:#fff}
+.pb-x__top nav{display:flex;gap:28px;font-size:15px;opacity:.9}
+.pb-x__icons{display:flex;gap:16px;margin-left:auto}
+.pb-x__icons i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+.pb-x__hero{position:relative;height:500px;background:center/cover no-repeat;display:flex;align-items:center;padding:0 100px}
+.pb-x__herotxt{max-width:620px;color:#fff}
+.pb-x__herotxt.is-box{padding:40px;border-radius:20px;background:rgba(0,0,0,.45)}
+.pb-x__herotxt.is-center{margin:auto auto 56px;text-align:center;max-width:760px}
+.pb-x__herotxt h2{margin:0 0 16px;font-size:54px;line-height:1.08;font-weight:800;color:#fff}
+.pb-x__herotxt p{margin:0 0 28px;font-size:20px;line-height:1.5;color:rgba(255,255,255,.88)}
+.pb-x__cta{display:inline-block;padding:14px 26px;border-radius:10px;font-size:17px;font-weight:700;color:#fff}
+.pb-x__sec{padding:64px 100px}
+.pb-x__head h3{margin:0;font-size:30px;font-weight:700}
+.pb-x__head .pb-rnav{display:flex!important}
+.pb-x__pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.pb-x__page{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(16,24,64,.12)}
+.pb-x__page img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.pb-x__page > div{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.pb-x__page strong{font-size:17px}
+.pb-x__page span{font-size:14px;color:#4A5568}
+.pb-x__page u{margin-top:10px;padding:9px;border-radius:8px;background:#1A202C;color:#fff;text-align:center;text-decoration:none;font-size:14px;font-weight:700}
+.pb-x__explore{align-items:center;justify-content:center;gap:6px;border:2px dashed #CBD5E0;background:#F7FAFC;box-shadow:none}
+.pb-x__explore b{font-size:18px}
+.pb-x__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.pb-x__grid > .pb-k{width:auto!important;max-width:none!important}
+.pb-x__about{display:grid;grid-template-columns:420px minmax(0,1fr);gap:56px;align-items:center}
+.pb-x__about img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:24px;display:block}
+.pb-x__about h3{margin:0 0 16px;font-size:36px;font-weight:800}
+.pb-x__about p{margin:0;font-size:19px;line-height:1.65;opacity:.9}
+.pb-x__foot{display:flex;gap:40px;align-items:center;padding:28px 100px;color:rgba(255,255,255,.85);font-size:15px}
+.pb-x__foot b{color:#fff;font-size:18px}
+.pb-x__foot span:last-child{margin-left:auto}
+.pb-x .pb-track{overflow:hidden}
+
+/* Detalhe do template mais enxuto, para sobrar espaço para a prévia */
+.pb-lib__detail{gap:10px}
+.pb-lib__top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.pb-lib__top h3{font-size:17px}
+.pb-lib__top h3 small{display:inline;margin:0 0 0 6px;font-size:13px}
+.pb-lib__top p{margin:2px 0 0;font-size:13px!important;line-height:1.45}
+.pb-lib__full{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;height:34px;padding:0 12px;border:1px solid var(--pb-gray-200);border-radius:8px;background:#fff;color:var(--pb-gray-700);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.pb-lib__full:hover{border-color:var(--pb-primary);color:var(--pb-primary)}
+.pb-lib__meta{margin:0!important;font-size:12px!important;line-height:1.45!important;color:var(--pb-gray-500)!important}
+.pb-lib__meta b{color:var(--pb-gray-700)}
+@media (max-width:760px){.pb-lib__top{flex-direction:column;gap:8px}}
+
+/* Template em tela cheia (index.html?template=...) */
+body.pb-tplview{margin:0;background:#fff;font-family:Montserrat,system-ui,sans-serif;overflow-x:hidden}
+.pb-tplview .pb-x{position:static;width:100%;transform:none!important;pointer-events:auto}
+.pb-tplview .pb-x .pb-track{overflow-x:auto}
+.pb-tplview .pb-x__head .pb-rnav{display:flex!important}
+.pb-tplview .pb-x__head .pb-rnav[hidden]{display:none!important}
+.pb-xbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:10px 16px;background:#1A202C;color:#fff;font-size:14px}
+.pb-xbar span{opacity:.7}
+
+/* Menu “Páginas” (mais de 5 páginas no menu) */
+.pb-hd__more{position:relative}
+.pb-hd__more > summary{display:inline-flex;align-items:center;gap:4px;list-style:none;cursor:pointer;user-select:none}
+.pb-hd__more > summary::-webkit-details-marker{display:none}
+.pb-hd__more > summary svg{transition:transform .15s}
+.pb-hd__more[open] > summary svg{transform:rotate(180deg)}
+.pb-hd__menu{position:absolute;top:calc(100% + 14px);left:-12px;z-index:30;min-width:260px;max-height:70vh;overflow:auto;padding:8px;border-radius:12px;background:#fff;box-shadow:0 16px 40px rgba(16,24,64,.22)}
+.pb-hd__menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#1A202C;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.pb-hd__menu a:hover,.pb-hd__menu a[aria-current="page"]{background:#F7FAFC}
+.pb-hd__menu a[aria-current="page"]{color:var(--pb-primary)}
+.pb-hd__menulogo{display:inline-flex;align-items:center;height:30px;padding:4px 8px;border-radius:6px;background:#1a235c}
+.pb-hd__menulogo img{height:22px;width:auto;display:block}
+.pb-hd__nav:has(.pb-hd__more){overflow:visible}
+
+.pb-hd__menu{left:auto;right:-12px}
+.pb-hd__nav:has(.pb-hd__more){overflow:visible;min-width:0}
+
+/* ===== Cabeçalho: nova versão (mais leve, páginas em cápsula) ===== */
+.pb-hd{gap:20px;height:60px;padding:0 28px}
+.pb-hd__logo img{height:30px}
+.pb-hd__nav{gap:2px;flex:1 1 auto}
+.pb-hd__link{height:34px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.7);font-size:14px;font-weight:500;letter-spacing:.005em;transition:color .15s,background .15s}
+.pb-hd__link:hover,.pb-hd__link:focus-visible{color:#fff;background:rgba(255,255,255,.06)}
+.pb-hd__link[aria-current="page"]{color:#fff;font-weight:500;background:rgba(255,255,255,.1)}
+.pb-hd__group{display:flex;align-items:center;gap:2px;min-width:0;margin-left:10px;padding:3px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pb-hd__page{height:30px;padding:0 12px;border-radius:999px;opacity:1;transition:background .15s,color .15s}
+.pb-hd__page img{height:17px;opacity:.8;transition:opacity .15s}
+.pb-hd__page:hover,.pb-hd__page:focus-visible{background:rgba(255,255,255,.08)}
+.pb-hd__page:hover img,.pb-hd__page[aria-current="page"] img{opacity:1}
+.pb-hd__page[aria-current="page"]{background:rgba(255,255,255,.14)}
+.pb-hd__page--text{font-size:13px;font-weight:500;opacity:.8}
+.pb-hd__page--text:hover,.pb-hd__page--text[aria-current="page"]{opacity:1}
+.pb-hd__more{position:relative;flex-shrink:0}
+.pb-hd__more-btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 12px;border-radius:999px;color:rgba(255,255,255,.75);font-size:13px;font-weight:500;list-style:none;cursor:pointer;user-select:none;white-space:nowrap}
+.pb-hd__more-btn::-webkit-details-marker{display:none}
+.pb-hd__more-btn:hover,.pb-hd__more[open] > .pb-hd__more-btn{background:rgba(255,255,255,.08);color:#fff}
+.pb-hd__more > summary svg{transition:transform .2s}
+.pb-hd__count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;font-weight:600}
+.pb-hd__menu{top:calc(100% + 12px);right:-6px;left:auto;width:270px;min-width:0;padding:6px;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,64,.06),0 18px 44px rgba(16,24,64,.22)}
+.pb-hd__menu-label{display:block;padding:8px 10px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#A0AEC0}
+.pb-hd__menu a{gap:10px;padding:8px 10px;border-radius:9px;font-size:13.5px;font-weight:500}
+.pb-hd__menu a:hover{background:#F4F5FA}
+.pb-hd__menu a[aria-current="page"]{background:#F4F5FA;color:#1a235c;font-weight:600}
+.pb-hd__menu hr{margin:6px 4px;border:0;border-top:1px solid #EDF2F7}
+.pb-hd__menu-all{color:#1a235c!important;font-weight:600!important}
+.pb-hd__ini{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;border-radius:8px;background:#EEF0FA;color:#1a235c;font-style:normal;font-size:11px;font-weight:700}
+.pb-hd__menulogo{height:28px;padding:4px 8px;border-radius:8px}
+.pb-hd__menulogo img{height:18px}
+.pb-hd__actions{gap:4px}
+.pb-hd__icon{color:rgba(255,255,255,.85);transition:background .15s,color .15s}
+.pb-hd__icon:hover{background:rgba(255,255,255,.08);color:#fff}
+.pb-hd__dot{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:#DD6B20;box-shadow:0 0 0 2px #1a235c}
+.pb-hd__sep{width:1px;height:20px;margin:0 6px;background:rgba(255,255,255,.14)}
+.pb-hd__avatar{width:32px;height:32px;margin-left:2px;background:linear-gradient(135deg,#fff,#dfe3f5);font-size:13px;font-weight:700;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+@container (max-width:1100px){.pb-hd{gap:14px;padding:0 18px}.pb-hd__nav{gap:2px}.pb-hd__link{font-size:14px;padding:0 10px}.pb-hd__page--text{font-size:13px}.pb-hd__actions{gap:2px}}
+@container (max-width:860px){.pb-hd__logo img{height:28px}.pb-hd__page img{height:16px}}
+/* Celular */
+.pb-hd--m{height:56px;gap:6px}
+.pb-hd--m .pb-hd__logo img{height:26px}
+.pb-drawer nav{padding:10px 12px 16px}
+.pb-drawer nav > a{min-height:0;padding:11px 10px;border-bottom:0;border-radius:10px;font-size:15px;font-weight:500}
+.pb-drawer nav > a[aria-current="page"]{background:#F4F5FA;color:#1a235c;font-weight:600}
+.pb-drawer__label{margin:12px 10px 8px!important;font-size:11px!important;font-weight:600!important;letter-spacing:.06em;color:#A0AEC0!important}
+.pb-drawer__chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 6px}
+.pb-chip{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:999px;background:#1a235c;color:#fff;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer}
+.pb-chip img{height:16px!important;width:auto;padding:0!important;background:none!important;border-radius:0!important}
+.pb-chip--txt{background:#F4F5FA;color:#1A202C}
+.pb-chip[aria-current="page"]{box-shadow:0 0 0 2px #DD6B20}
+.pb-hd svg{stroke-width:1.75}
+.pb-drawer .pb-chip{min-height:0;padding:0 12px;border-bottom:0}
+
+/* Lista de depoimentos (mesmo formato dos slides do Hero) */
+.pb-depthumb{display:flex;align-items:center;justify-content:center;background:#FEEBC8}
+.pb-depthumb > img{object-fit:cover}
+.pb-depthumb__ini{color:#9C4221;font-size:14px;font-weight:800}
+.pb-slidecard.is-off{opacity:.55}
+.pb-deplist{padding-bottom:8px}
+.pb-slidethumb.pb-depthumb{width:40px;height:40px;border-radius:8px}
+.pb-depstyle{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--pb-gray-200)}
+
 /*PB-CSS-END*/</style>
 <script>window.__CLONE_KEYS={"panel:home":"tpl-0","panel:sec:Cabeçalho":"tpl-1","panel:sec:Banner Principal":"tpl-2","panel:sec:Mídias":"tpl-3","panel:sec:Produtos":"tpl-4","panel:sec:ENEM":"tpl-5","panel:sec:Sobre/Biografia":"tpl-6","panel:sec:Depoimentos":"tpl-7","panel:sec:Rodapé":"tpl-8","panel:globais":"tpl-9","panel:login":"tpl-10","main:desktop":"tpl-11","main:tablet":"tpl-12","main:mobile":"tpl-13","main:login":"tpl-14"};
 /*PB-EDITOR-START*/
@@ -3252,7 +3472,7 @@ function logoSvg(text, color, color2, ink) {
 }
 /* Ilustração da seção Sobre (a foto original do protótipo não carrega) */
 const SOBRE_ART = svgData(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a235c"/><stop offset="1" stop-color="#4c51bf"/></linearGradient><radialGradient id="o"><stop offset="0" stop-color="#f6ad55" stop-opacity=".55"/><stop offset="1" stop-color="#f6ad55" stop-opacity="0"/></radialGradient></defs><rect width="640" height="640" rx="32" fill="url(#g)"/><circle cx="470" cy="170" r="220" fill="url(#o)"/><g transform="translate(320 300)"><path d="M-190 -40 L0 -130 L190 -40 L0 50Z" fill="#fff"/><path d="M-120 0 L-120 90 Q0 160 120 90 L120 0 L0 60Z" fill="#fff" fill-opacity=".85"/><line x1="170" y1="-40" x2="170" y2="80" stroke="#f6ad55" stroke-width="10" stroke-linecap="round"/><circle cx="170" cy="92" r="16" fill="#f6ad55"/></g><g fill="#fff" fill-opacity=".14"><rect x="70" y="500" width="150" height="26" rx="13"/><rect x="70" y="540" width="230" height="26" rx="13"/></g></svg>`);
-/* Banners do Hero sem texto (o texto vem das opções do slide). Desktop 1920 × 840 e celular 1080 × 1920. */
+/* Banners do Hero sem texto (o texto vem das opções do slide). Desktop 1920 × 840 e celular 1080 × 1350. */
 const ART = {
   home: { bg: ['#070b2e', '#1a235c', '#3b2a8f'], glow: '#f6ad55', motif: c => `<g opacity=".95"><circle cx="350" cy="300" r="300" fill="url(#glow)"/><g transform="rotate(-10 350 300)"><rect x="60" y="150" width="270" height="300" rx="26" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".18"/><rect x="84" y="174" width="222" height="130" rx="16" fill="#DD6B20"/><rect x="84" y="326" width="170" height="16" rx="8" fill="#fff" fill-opacity=".7"/><rect x="84" y="356" width="120" height="14" rx="7" fill="#fff" fill-opacity=".35"/><rect x="84" y="400" width="100" height="30" rx="15" fill="#fff" fill-opacity=".9"/></g><g transform="rotate(8 520 280)"><rect x="380" y="90" width="270" height="300" rx="26" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".22"/><rect x="404" y="114" width="222" height="130" rx="16" fill="#4c51bf"/><circle cx="515" cy="179" r="34" fill="#fff" fill-opacity=".9"/><path d="M505 162 L532 179 L505 196Z" fill="#4c51bf"/><rect x="404" y="266" width="190" height="16" rx="8" fill="#fff" fill-opacity=".7"/><rect x="404" y="296" width="130" height="14" rx="7" fill="#fff" fill-opacity=".35"/><rect x="404" y="340" width="100" height="30" rx="15" fill="#f6ad55"/></g><circle cx="630" cy="70" r="46" fill="none" stroke="#f6ad55" stroke-width="12"/><circle cx="60" cy="560" r="18" fill="#f6ad55"/></g>` },
   fiscal: { bg: ['#021c17', '#064e3b', '#0f766e'], glow: '#5eead4', motif: c => `<g><circle cx="360" cy="300" r="300" fill="url(#glow)"/><g stroke="#fff" stroke-opacity=".12">${[0, 1, 2, 3, 4].map(i => `<line x1="60" x2="660" y1="${120 + i * 90}" y2="${120 + i * 90}"/>`).join('')}</g>${[[90, 130], [200, 210], [310, 170], [420, 290], [530, 380]].map(([x, h]) => `<rect x="${x}" y="${480 - h}" width="70" height="${h}" rx="10" fill="#5eead4" fill-opacity=".85"/>`).join('')}<polyline points="125,330 235,260 345,290 455,170 565,90" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>${[[125, 330], [235, 260], [345, 290], [455, 170], [565, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14" fill="#fbbf24" stroke="#022c22" stroke-width="5"/>`).join('')}<g fill="#fbbf24"><circle cx="640" cy="520" r="44"/><circle cx="600" cy="560" r="44" fill-opacity=".8"/></g><text x="640" y="534" text-anchor="middle" font-family="Montserrat,Arial" font-size="40" font-weight="800" fill="#022c22">$</text></g>` },
@@ -3261,8 +3481,8 @@ const ART = {
   bf: { bg: ['#000000', '#0b0b0f', '#1a0b14'], glow: '#ff6a00', motif: c => `<g><circle cx="360" cy="300" r="300" fill="url(#glow)"/><g transform="rotate(-18 360 300)">${[0, 1, 2, 3].map(i => `<rect x="-60" y="${120 + i * 90}" width="840" height="26" rx="13" fill="${i % 2 ? '#ff2d75' : '#ff6a00'}" fill-opacity="${0.75 - i * 0.12}"/>`).join('')}</g><text x="360" y="380" text-anchor="middle" font-family="Montserrat,Arial" font-size="250" font-weight="800" fill="none" stroke="#fff" stroke-width="6" stroke-opacity=".9">60%</text><g fill="#fbbf24">${[[90, 80], [640, 120], [600, 520], [120, 520]].map(([x, y]) => `<path d="M${x} ${y - 22} L${x + 7} ${y - 7} L${x + 22} ${y} L${x + 7} ${y + 7} L${x} ${y + 22} L${x - 7} ${y + 7} L${x - 22} ${y} L${x - 7} ${y - 7}Z"/>`).join('')}</g></g>` }
 };
 function artBanner(theme, mobile) {
-  const t = ART[theme]; const W = mobile ? 1080 : 1920, H = mobile ? 1920 : 840;
-  const place = mobile ? 'translate(190,160) scale(1)' : 'translate(1150,110) scale(1.05)';
+  const t = ART[theme]; const W = mobile ? 1080 : 1920, H = mobile ? 1350 : 840;
+  const place = mobile ? 'translate(250,70) scale(.8)' : 'translate(1150,110) scale(1.05)';
   return svgData(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.bg[0]}"/><stop offset=".55" stop-color="${t.bg[1]}"/><stop offset="1" stop-color="${t.bg[2]}"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="${t.glow}" stop-opacity=".45"/><stop offset="1" stop-color="${t.glow}" stop-opacity="0"/></radialGradient><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fff" opacity=".12"/></pattern><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".6" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#bg)"/><rect width="${W}" height="${H}" fill="url(#dots)"/><path d="M0 ${H * 0.82} C ${W * 0.3} ${H * 0.7} ${W * 0.55} ${H * 0.98} ${W} ${H * 0.78} L${W} ${H} L0 ${H}Z" fill="#fff" fill-opacity=".05"/><g transform="${place}">${t.motif()}</g>${mobile ? '' : `<rect width="${W}" height="${H}" fill="url(#fade)"/>`}</svg>`);
 }
 /* ---------- Catálogo de exemplo ---------- */
@@ -3326,6 +3546,20 @@ const catById = id => CATEGORIES.find(c => c.id === String(id));
 /* Seção Páginas: no máximo 5 cards, contando o “Explorar tudo” */
 const PAGES_MAX = 5;
 const pagesLimit = c => PAGES_MAX - (c.showExplorar ? 1 : 0);
+/* Depoimentos: mesmos campos da plataforma (foto, nome e depoimento). Fotos de exemplo, 640 × 640 */
+const TESTIMONIALS = [
+  { name: 'Ana Beatriz Lima', photo: 'https://i.pravatar.cc/640?img=47', text: 'Fui aprovada no TRT-PI estudando só pela plataforma. As aulas são diretas e as questões comentadas me deram segurança na hora da prova.' },
+  { name: 'Carlos Eduardo Sousa', photo: 'https://i.pravatar.cc/640?img=12', text: 'Conciliei trabalho e estudo com as aulas gravadas. O material em PDF me ajudou a revisar todos os dias no caminho para o trabalho.' },
+  { name: 'Juliana Ribeiro', photo: 'https://i.pravatar.cc/640?img=45', text: 'A correção comentada dos simulados fez toda a diferença. Passei em 3º lugar para Técnico Judiciário.' },
+  { name: 'Marcos Vinícius', photo: 'https://i.pravatar.cc/640?img=59', text: 'O professor explica legislação de um jeito fácil de lembrar. Recomendo para quem está começando do zero.' },
+  { name: 'Fernanda Alves', photo: '', text: 'Plataforma organizada, cronograma claro e suporte rápido. Estudei com foco e fui nomeada em menos de um ano.' }
+];
+/* Modelos de card de depoimento (formatos antigos continuam funcionando) */
+const DEP_KINDS = [['aspas', 'Aspas', 'd-aspas'], ['foto', 'Foto grande', 'd-foto'], ['compacto', 'Avatar', 'd-compacto']];
+const depKind = it => ({ aspas: 'aspas', foto: 'foto', compacto: 'compacto', carrossel: 'aspas', grade: 'compacto', destaque: 'foto' })[it.cfg.format] || 'aspas';
+/* Cada seção de Depoimentos guarda os próprios depoimentos (foto, nome, texto e se aparece no site) */
+function depItems(it) { if (!it.cfg.items) it.cfg.items = it.empty ? [] : TESTIMONIALS.map(t => ({ id: nid('dp'), name: t.name, photo: t.photo, text: t.text, active: true })); return it.cfg.items; }
+const depLayout = it => it.cfg.layout === 'grade' ? 'grade' : 'carrossel';
 const catProducts = it => { const c = catById(it.cfg.category); return c ? c.products.map(productById).filter(Boolean) : []; };
 
 /* ---------- Tipos de seção ---------- */
@@ -3348,7 +3582,7 @@ const itemName = it => it.type === 'categoria' ? ((catById(it.cfg.category) || {
 function itemDesc(it) {
   if (it.type === 'hero') { const n = it.cfg.slides.length; return n ? (n > 1 ? `Carrossel · ${n} slides` : (it.cfg.slides[0].kind === 'video' ? 'Vídeo' : 'Imagem')) + (it.cfg.slides.some(x => x.content && x.content.title) ? ' com texto' : '') : 'Envie um banner ou vídeo'; }
   if (it.type === 'categoria') return 'Grade de categorias · card ' + cardLabel(it);
-  if (it.type === 'depoimentos') return 'Depoimentos · ' + ({ carrossel: 'carrossel', grade: 'grade', destaque: 'destaque' }[it.cfg.format] || 'carrossel');
+  if (it.type === 'depoimentos') return 'Depoimentos · card ' + DEP_KINDS.find(k => k[0] === depKind(it))[1].toLowerCase() + ' · ' + depLayout(it);
   if (it.type === 'produtos') return 'Produtos · card ' + cardLabel(it);
   return TYPES[it.type].desc;
 }
@@ -3398,7 +3632,7 @@ function seedPages() {
       sec('produtos', { variant: 'classico', all: true, courses: [], bg: '#1a235c', color: '#ffffff' }, { origId: 'section-553' }),
       sec('categoria', { category: '270', mode: 'list', bg: '#FFF7ED', color: '#7c2d12' }),
       sec('sobre', { bg: '#F3F5FF', color: '#1a235c' }, { origId: 'section-260' }),
-      sec('depoimentos', { format: 'carrossel', bg: '#0b1240', color: '#ffffff' }, { origId: 'section-262' })
+      sec('depoimentos', { format: 'aspas', bg: '#0b1240', color: '#ffffff' }, { origId: 'section-262' })
     ]
   };
   const explorar = { id: 'explorar', kind: 'explorar', name: 'Explorar tudo', sections: [sec('grade', { title: 'Explorar tudo', subtitle: 'Professores, áreas de estudo e campanhas em um só lugar. Busque pelo que você quer aprender.', search: true, filter: false })] };
@@ -3413,7 +3647,7 @@ function seedPages() {
       sec('hero', heroCfg([...IMG.banners.map(src => imgSlide(src, 'Banner do professor Lucas Martins')), videoSlide('https://www.youtube.com/watch?v=aqz-KE-bpKQ', 45)])),
       sec('categoria', { category: '301', mode: 'list', bg: '#EFF6FF', color: '#1e3a8a' }),
       sec('categoria', { category: '302', mode: 'list', bg: '#ffffff', color: '#1e3a8a' }),
-      sec('depoimentos', { format: 'grade', bg: '#0b1240', color: '#ffffff' }),
+      sec('depoimentos', { format: 'compacto', bg: '#0b1240', color: '#ffffff' }),
       sec('sobre', { bg: '#EFF6FF', color: '#1e3a8a' })
     ]
   });
@@ -3748,7 +3982,7 @@ function slidePanel(it, i) {
   let media = UI.field('Tipo de fundo', UI.seg(`${base}.kind`, [['image', 'Imagem', P.image], ['video', 'Vídeo', P.video]], s.kind));
   if (s.kind === 'image') {
     media += UI.imgField('Desktop', `${base}.img.desktop`, s.img.desktop, '1920 × 840 px. Obrigatória.', { ratio: '1920/840', req: true });
-    media += UI.imgField('Celular', `${base}.img.mobile`, s.img.mobile, '1080 × 1920 px. Se vazia, usamos a de desktop.', { ratio: '1080/1920', removable: true });
+    media += UI.imgField('Celular', `${base}.img.mobile`, s.img.mobile, '1080 × 1350 px. Se vazia, usamos a de desktop.', { ratio: '1080/1350', removable: true });
     const a = UI.input(`${base}.alt`, s.alt, 'Descreva a imagem para leitores de tela');
     media += UI.field('Texto alternativo', a.html, { for: a.id, help: 'Ajuda quem usa leitor de tela.' });
     const l = UI.input(`${base}.link`, s.link, 'https://...');
@@ -3798,6 +4032,18 @@ function coursePicker(it, page) {
   const note = page.kind === 'page' && page.type === 'parceiro' && page.partner ? UI.alert(`Página de parceiro: só aparecem os cursos de <b>${esc(PARTNERS[page.partner])}</b>, para a venda ficar registrada com o parceiro.`) : '';
   return `${note}<div class="pb-picker"><p class="pb-picker__label">Cursos na seção (${sel.length})</p>${rows || '<div class="pb-empty-note">Nenhum curso ainda. Adicione abaixo e defina a ordem.</div>'}<p class="pb-picker__label">Disponíveis</p>${avail || '<div class="pb-empty-note">Todos os cursos já estão na seção.</div>'}</div>`;
 }
+/* Leva as opções de “Conteúdo” para o topo de “Estilo” e tira o item Conteúdo (Estilo fica primeiro) */
+function contentIntoStyle(n) {
+  const accOf = t => $$('.chakra-accordion__item', n).find(x => { const b = $('.chakra-accordion__button', x); return b && b.textContent.trim() === t; });
+  const cont = accOf('Contéudo') || accOf('Conteúdo'), est = accOf('Estilo');
+  if (!cont || !est) return;
+  const from = $('.chakra-accordion__panel', cont), to = $('.chakra-accordion__panel', est);
+  const src = from && (from.firstElementChild || from), dst = to && (to.firstElementChild || to);
+  if (!src || !dst) return;
+  const box = document.createElement('div'); box.className = 'pb-stack pb-depstyle'; box.append(...src.childNodes); to.prepend(box);
+  est.parentElement.insertBefore(est, est.parentElement.firstElementChild);
+  cont.parentElement.removeChild(cont);
+}
 function categoriaPanel(it) {
   const n = adaptTemplatePanel(tplNode('panel:sec:ENEM'), { badge: itemName(it), hidden: it.hidden, deletable: true });
   const mode = $('#viewMode', n);
@@ -3816,8 +4062,11 @@ function categoriaPanel(it) {
   }
   if (box) box.hidden = !prods.length;
   if (empty) { empty.hidden = !!prods.length; if (!it.cfg.category) $('p', empty).textContent = 'Selecione uma categoria para ver os produtos.'; }
+  /* Sem a prévia dos produtos no painel: a seção já aparece na página ao lado */
+  [box, empty].forEach(x => { if (x && x.parentElement) x.parentElement.removeChild(x); });
   const fp = firstAccPanel(n);
   if (fp) fp.insertAdjacentHTML('afterbegin', `<div class="pb-stack" style="margin-bottom:16px">${cardField(it)}</div>`);
+  contentIntoStyle(n);
   return n;
 }
 function variantPicker(bind, val, opts) {
@@ -3833,14 +4082,54 @@ function produtosPanel(it, page) {
   h += UI.sw('cfg.all', it.cfg.all, 'Mostrar todos os produtos');
   if (!it.cfg.all) h += UI.field('Produtos e ordem', coursePicker(it, page));
   fp.insertAdjacentHTML('afterbegin', `<div class="pb-stack" style="margin-bottom:16px">${h}</div>`);
+  contentIntoStyle(n);
   return n;
 }
+/* Depoimentos: lista igual à dos slides do Hero (cards arrastáveis, duplicar, excluir e “+ Adicionar depoimento”) */
+const GRIP = '<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>';
+function depListHTML(it) {
+  const items = depItems(it);
+  const cards = items.map((d, k) => {
+    const ini = String(d.name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+    const thumb = `<div class="pb-slidethumb pb-depthumb">${d.photo ? `<img src="${esc(d.photo)}" alt="">` : `<span class="pb-depthumb__ini">${esc(ini)}</span>`}<span class="pb-slidethumb__grip" aria-hidden="true">${ic(GRIP, 16)}</span></div>`;
+    const desc = (d.active === false ? 'Oculto · ' : '') + (d.text ? d.text : 'Sem texto ainda');
+    return `<div role="button" tabindex="0" aria-disabled="false" aria-roledescription="sortable" class="css-15a6zvq" data-slide="${d.id}" data-dep="1" data-act="dep-open" data-id="${d.id}" aria-label="Depoimento de ${esc(d.name || 'sem nome')}. Arraste para reordenar"><div class="group css-18r8184 pb-slidecard${d.active === false ? ' is-off' : ''}">${thumb}<div class="chakra-stack css-1nwc38f"><p class="chakra-text css-1xl9c2e">${esc(d.name || 'Depoimento ' + (k + 1))}</p><p class="chakra-text css-duc4oa">${esc(desc)}</p></div><div class="css-e4uj5a"><div class="css-16nbbwt" data-act="dep-copy" data-id="${d.id}" role="button" tabindex="0" title="Duplicar depoimento" aria-label="Duplicar depoimento ${k + 1}">${ic(P.copy, '1em', `class="${COPY_CLASS}"`)}</div><div class="css-16nbbwt" data-act="dep-del" data-id="${d.id}" role="button" tabindex="0" title="Excluir depoimento" aria-label="Excluir depoimento ${k + 1}">${ic(P.trash, '1em', `class="${COPY_CLASS}"`)}</div></div></div></div>`;
+  }).join('');
+  return `<div class="pb-stack pb-slidelist pb-deplist"><p class="chakra-text css-mzhxvj">Arraste para ordenar. Clique em um depoimento para editar.</p><div class="chakra-stack css-58k9sq pb-slides" style="flex-grow:0">${cards || '<div class="pb-empty-note">Nenhum depoimento ainda. Adicione o primeiro.</div>'}</div><button type="button" class="chakra-button css-easxn2 pb-newpage" data-act="dep-add">${ic(P.plus)} Adicionar depoimento</button></div>`;
+}
+/* Edição de um depoimento: foto, nome, texto e se aparece no site */
+function depItemPanel(it, i) {
+  const d = depItems(it)[i], base = `cfg.items.${i}`;
+  const nm = UI.input(`${base}.name`, d.name, 'Ex.: Ana Beatriz Lima', 'maxlength="60"');
+  const tx = UI.textarea(`${base}.text`, d.text, 'O que o aluno conta sobre a experiência', 'maxlength="300" rows="5"');
+  const body = UI.imgField('Foto', `${base}.photo`, d.photo, '640 × 640 px. Se vazia, mostramos as iniciais do nome.', { ratio: '1/1', removable: true })
+    + UI.field('Nome', nm.html, { for: nm.id, req: true })
+    + UI.field('Depoimento', tx.html, { for: tx.id, req: true, help: 'Até 300 caracteres.' })
+    + UI.sw(`${base}.active`, d.active !== false, 'Exibir no site');
+  return panelShell({ badge: d.name || `Depoimento ${i + 1}`, subtitle: 'Depoimentos · Configure este depoimento', accordions: UI.acc('dep-item', 'Depoimento', body, P.quote), deletable: true, delAct: 'dep-del', delId: d.id, delLabel: 'Excluir depoimento', backAct: 'dep-back', backLabel: 'Voltar para os depoimentos', hideItem: it, status: it.hidden ? 'Oculta' : 'Ativa', statusOff: it.hidden });
+}
 function depoimentosPanel(it) {
+  const di = depItems(it).findIndex(d => d.id === S.panel.openDep);
+  if (di > -1) return depItemPanel(it, di);
   const n = adaptTemplatePanel(tplNode('panel:sec:Depoimentos'), { badge: itemName(it), hidden: it.hidden, deletable: true });
+  /* troca os formulários fixos “Depoimento 1…7” pela lista de cards */
+  const depAcc = $$('.chakra-accordion__item', n).find(x => { const b = $('.chakra-accordion__button', x); return b && b.textContent.trim() === 'Depoimentos'; });
+  const dp = depAcc && $('.chakra-accordion__panel', depAcc);
+  if (dp) dp.innerHTML = depListHTML(it);
   const fp = firstAccPanel(n);
-  let h = UI.field('Formato de exibição', variantPicker('cfg.format', it.cfg.format, [['carrossel', 'Carrossel', 'carrossel'], ['grade', 'Grade', 'grade'], ['destaque', 'Destaque', 'feat']]), { help: 'Carrossel passa um a um; grade mostra todos; destaque dá foco a um depoimento.' });
-  if (it.empty) h = UI.alert('Seção nova: preencha nome, foto (640 × 640 px) e texto de cada aluno e clique em <b>Salvar</b>.', true) + h;
+  let h = UI.field('Modelo do card', variantPicker('cfg.format', depKind(it), DEP_KINDS), { help: 'Vale para todos os depoimentos desta seção. Usa a foto, o nome e o texto de cada depoimento.' });
+  h += UI.field('Exibição', UI.seg('cfg.layout', [['carrossel', 'Carrossel'], ['grade', 'Grade']], depLayout(it)), { help: 'Carrossel: os depoimentos passam pelas setas ou com o dedo. Grade: todos aparecem de uma vez.' });
+  if (it.empty) h = UI.alert('Seção nova: adicione os depoimentos em <b>Depoimentos</b>, logo abaixo, e clique em <b>Salvar</b>.', true) + h;
   fp.insertAdjacentHTML('afterbegin', `<div class="pb-stack" style="margin-bottom:16px">${h}</div>`);
+  /* Ordem: Depoimentos primeiro; as opções de Conteúdo (modelo do card, exibição e nome) entram no topo de Estilo */
+  const accOf = t => $$('.chakra-accordion__item', n).find(x => { const b = $('.chakra-accordion__button', x); return b && b.textContent.trim() === t; });
+  const cont = accOf('Contéudo') || accOf('Conteúdo'), est = accOf('Estilo');
+  if (depAcc && depAcc.parentElement) depAcc.parentElement.insertBefore(depAcc, depAcc.parentElement.firstElementChild);
+  if (cont && est) {
+    const from = $('.chakra-accordion__panel', cont), to = $('.chakra-accordion__panel', est);
+    const src = from && (from.firstElementChild || from), dst = to && (to.firstElementChild || to);
+    if (src && dst) { const box = document.createElement('div'); box.className = 'pb-stack pb-depstyle'; box.append(...src.childNodes); dst.prepend(box); cont.parentElement.removeChild(cont); }
+  }
   return n;
 }
 
@@ -3907,7 +4196,7 @@ function dadosPanel(p) {
   const st = UI.input('seo.title', p.seo.title, p.name, 'maxlength="60"');
   const sd = UI.textarea('seo.desc', p.seo.desc, p.desc, 'maxlength="160" rows="3"');
   const seo = UI.field('Título para buscadores', st.html, { for: st.id, help: 'Se vazio, usamos o nome da página.' }) + UI.field('Descrição para buscadores', sd.html, { for: sd.id }) + UI.imgField('Imagem de compartilhamento', 'seo.img', p.seo.img, '1200 × 630 px. Se vazia, usamos o banner principal.', { ratio: '1200/630', removable: true });
-  const acc = UI.acc('dados-info', 'Informações', info, P.info) + UI.acc('dados-menu', 'Exibição no cabeçalho', menu, P.menu) + UI.acc('dados-ident', 'Identidade', ident, P.palette) + UI.acc('dados-seo', 'SEO', seo, P.globe);
+  const acc = UI.acc('dados-info', 'Informações', info, P.info) + UI.acc('dados-menu', 'Exibição no cabeçalho', menu, P.menu) + UI.acc('dados-seo', 'SEO', seo, P.globe);
   const sw = UI.sw('active', p.active, 'Página ativa', { help: p.active ? 'A página aparece no menu, na home e no Explorar tudo.' : 'Depois de publicar, a página some do menu, da home e do Explorar tudo, e a URL mostra “página indisponível”.' });
   const n = panelShell({ badge: 'Dados da página', subtitle: p.name || 'Nova página', accordions: acc, deletable: false, footSwitch: sw, status: p.active ? 'Ativa' : 'Inativa', statusOff: !p.active, backLabel: 'Voltar para lista de seções' });
   return n;
@@ -3920,7 +4209,7 @@ function globalPanel(which) {
   acc.insertAdjacentHTML('beforebegin', `<div style="margin-bottom:12px">${UI.alert('<b>Seção global.</b> As alterações valem para a Página Principal, o Explorar tudo e todas as páginas. Você também encontra esta seção em Configurações Globais.')}</div>`);
   if (which === 'header') {
     const rows = contentPages().map(p => `<div class="pb-pagerow">${p.menu.mode === 'logo' && p.menu.logo ? `<img class="pb-pagerow__logo" src="${esc(p.menu.logo)}" alt="" style="background:#1a235c;border-radius:4px;padding:2px">` : ''}<span class="pb-pagerow__name">${esc(p.name)}<small>${p.active ? (p.menu.mode === 'logo' ? 'Apenas o logotipo' : 'Apenas o nome') : 'Inativa: não aparece no site'}</small></span>${UI.sw(null, p.inMenu && p.active, '', { act: 'menu-toggle', id: p.id, disabled: !p.active, aria: `Mostrar ${p.name} no menu` })}</div>`).join('');
-    acc.insertAdjacentHTML('beforeend', UI.acc('hdr-pages', 'Páginas no menu', `<p class="pb-help" style="margin:0">Ative as páginas que aparecem no menu principal, depois de Início, Sobre e Produtos e de uma divisória. Cada página aparece só com o nome ou só com o logotipo. No celular, elas ficam no menu lateral.</p><div class="pb-picker">${rows || '<div class="pb-empty-note">Nenhuma página criada.</div>'}</div><p class="pb-help" style="margin:0">Ocultar do menu não tira a página do ar: ela continua na URL, na home e no Explorar tudo.</p>`, P.files));
+    acc.insertAdjacentHTML('beforeend', UI.acc('hdr-pages', 'Páginas no menu', `<p class="pb-help" style="margin:0">Escolha as páginas que aparecem no menu, depois de Início, Sobre e Produtos.</p><div class="pb-picker">${rows || '<div class="pb-empty-note">Nenhuma página criada.</div>'}</div><p class="pb-help" style="margin:0">As ${MENU_MAX} primeiras ficam no menu; as demais entram no item “Páginas”. Ocultar do menu não tira a página do ar.</p>`, P.files));
   }
   return n;
 }
@@ -4100,6 +4389,8 @@ function searchBoxHTML() {
   const id = 'pb-srch-' + (++srchSeq);
   return `<div class="pb-srch" role="search"><div class="pb-srch__field">${ic(P.search, 18)}<input class="pb-srch__input" type="search" placeholder="Pesquisar cursos e páginas..." aria-label="Pesquisar cursos e páginas" role="combobox" aria-expanded="false" aria-controls="${id}" autocomplete="off"><ul class="pb-srch__list" id="${id}" role="listbox" hidden></ul></div><button class="pb-hd__icon" type="button" aria-label="Fechar busca" data-search-close>${ic(P.x, 22)}</button></div>`;
 }
+/* Mais de MENU_MAX páginas no menu: as MENU_MAX primeiras ficam no cabeçalho e as demais vão para o item “Páginas”, na ordem do menu */
+const MENU_MAX = 5;
 function decorateHeader(header, ctx) {
   if (!header) return;
   const p = ctx.page, items = menuPages();
@@ -4109,17 +4400,44 @@ function decorateHeader(header, ctx) {
     ? `<a class="pb-hd__page" data-nav="page" data-id="${pg.id}" href="${hrefFor(ctx, '/pagina/' + pg.slug)}" title="${esc(pg.name)}"${isCur(pg.id)}><img src="${esc(pg.menu.logo)}" alt="${esc(pg.name)}"></a>`
     : `<a class="pb-hd__page pb-hd__page--text" data-nav="page" data-id="${pg.id}" href="${hrefFor(ctx, '/pagina/' + pg.slug)}" style="color:${esc(pg.menu.color)}"${isCur(pg.id)}>${esc(pg.name)}</a>`;
   const logo = `<a class="pb-hd__logo" data-nav="home" href="${hrefFor(ctx, '/')}" aria-label="Ir para o início"><img src="${esc(IMG.logo)}" alt="Logo da plataforma"></a>`;
-  const searchBtn = `<button class="pb-hd__icon" type="button" aria-label="Buscar" aria-expanded="false" data-search-open>${ic(P.search, 22)}</button>`;
-  const cart = `<button class="pb-hd__icon" type="button" aria-label="Carrinho">${ic(HD_IC.cart, 22)}<span class="pb-hd__badge">0</span></button>`;
+  const searchBtn = `<button class="pb-hd__icon" type="button" aria-label="Buscar" aria-expanded="false" data-search-open>${ic(P.search, 19, 'stroke-width="1.75"')}</button>`;
+  const cart = `<button class="pb-hd__icon" type="button" aria-label="Carrinho">${ic(HD_IC.cart, 19, 'stroke-width="1.75"')}</button>`;
+  const menuItem = pg => `<a role="menuitem" data-nav="page" data-id="${pg.id}" href="${hrefFor(ctx, '/pagina/' + pg.slug)}"${isCur(pg.id)}>${pg.menu.mode === 'logo' && pg.menu.logo ? `<span class="pb-hd__menulogo"><img src="${esc(pg.menu.logo)}" alt=""></span>` : `<i class="pb-hd__ini">${esc(initials(pg.name))}</i>`}<span>${esc(pg.name)}</span></a>`;
   let html;
   if (!mobile) {
-    html = `<header class="pb-hd">${logo}<nav class="pb-hd__nav" aria-label="Menu principal"><a class="pb-hd__link" data-nav="home" href="${hrefFor(ctx, '/')}"${p.kind === 'home' ? ' aria-current="page"' : ''}>Início</a><a class="pb-hd__link" data-nav="noop" href="#">Sobre</a><a class="pb-hd__link" data-nav="noop" href="#">Produtos</a>${items.length ? '<span class="pb-hd__divider" aria-hidden="true"></span>' + items.map(pageItem).join('') : ''}</nav><div class="pb-hd__actions">${searchBtn}<button class="pb-hd__icon" type="button" aria-label="Notificações">${ic(HD_IC.bell, 22)}<span class="pb-hd__badge">0</span></button>${cart}<span class="pb-hd__avatar" aria-label="Perfil">J</span></div>${searchBoxHTML()}</header>`;
+    const shown = items.slice(0, MENU_MAX), rest = items.slice(MENU_MAX);
+    const group = items.length ? `<div class="pb-hd__group">${shown.map(pageItem).join('')}${rest.length ? moreHTML(rest.map(menuItem).join(''), rest.length, ctx) : ''}</div>` : '';
+    html = `<header class="pb-hd">${logo}<nav class="pb-hd__nav" aria-label="Menu principal"><a class="pb-hd__link" data-nav="home" href="${hrefFor(ctx, '/')}"${p.kind === 'home' ? ' aria-current="page"' : ''}>Início</a><a class="pb-hd__link" data-nav="noop" href="#">Sobre</a><a class="pb-hd__link" data-nav="noop" href="#">Produtos</a>${group}</nav><div class="pb-hd__actions">${searchBtn}<button class="pb-hd__icon" type="button" aria-label="Notificações">${ic(HD_IC.bell, 19, 'stroke-width="1.75"')}<span class="pb-hd__dot" aria-hidden="true"></span></button>${cart}<span class="pb-hd__sep" aria-hidden="true"></span><span class="pb-hd__avatar" aria-label="Perfil">J</span></div>${searchBoxHTML()}</header>`;
   } else {
-    html = `<header class="pb-hd pb-hd--m"><button class="pb-hd__icon" type="button" data-act="drawer" aria-label="${S.drawer ? 'Fechar menu' : 'Abrir menu'}" aria-expanded="${!!S.drawer}">${ic(S.drawer ? P.x : P.menu, 22)}</button>${logo}<div class="pb-hd__actions">${searchBtn}${cart}</div>${searchBoxHTML()}</header>`;
-    if (S.drawer) html += `<div class="pb-drawer"><nav aria-label="Menu principal"><a data-nav="home" href="${hrefFor(ctx, '/')}"${p.kind === 'home' ? ' aria-current="page"' : ''}>Início</a><a data-nav="noop" href="#">Sobre</a><a data-nav="noop" href="#">Produtos</a>${items.length ? '<p class="pb-drawer__label">Páginas em destaque</p>' + items.map(pg => `<a data-nav="page" data-id="${pg.id}" href="${hrefFor(ctx, '/pagina/' + pg.slug)}"${isCur(pg.id)}>${pg.menu.mode === 'logo' && pg.menu.logo ? `<img src="${esc(pg.menu.logo)}" alt="${esc(pg.name)}">` : esc(pg.name)}</a>`).join('') : ''}</nav></div>`;
+    html = `<header class="pb-hd pb-hd--m"><button class="pb-hd__icon" type="button" data-act="drawer" aria-label="${S.drawer ? 'Fechar menu' : 'Abrir menu'}" aria-expanded="${!!S.drawer}">${ic(S.drawer ? P.x : P.menu, 20, 'stroke-width="1.75"')}</button>${logo}<div class="pb-hd__actions">${searchBtn}${cart}</div>${searchBoxHTML()}</header>`;
+    if (S.drawer) html += `<div class="pb-drawer"><nav aria-label="Menu principal"><a data-nav="home" href="${hrefFor(ctx, '/')}"${p.kind === 'home' ? ' aria-current="page"' : ''}>Início</a><a data-nav="noop" href="#">Sobre</a><a data-nav="noop" href="#">Produtos</a>${items.length ? '<p class="pb-drawer__label">Páginas</p><div class="pb-drawer__chips">' + items.map(pg => `<a class="pb-chip${pg.menu.mode === 'logo' && pg.menu.logo ? '' : ' pb-chip--txt'}" data-nav="page" data-id="${pg.id}" href="${hrefFor(ctx, '/pagina/' + pg.slug)}"${isCur(pg.id)}>${pg.menu.mode === 'logo' && pg.menu.logo ? `<img src="${esc(pg.menu.logo)}" alt="${esc(pg.name)}">` : esc(pg.name)}</a>`).join('') + '</div>' : ''}</nav></div>`;
   }
   header.innerHTML = html;
+  if (!mobile) { fitHeaderNav(header); setTimeout(() => fitHeaderNav(header), 60); if (headerRO) headerRO.observe(header); }
 }
+/* Item “Páginas”: lista das páginas que não estão no cabeçalho, com o número de páginas escondidas */
+const initials = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+function moreHTML(itemsHtml, count, ctx) {
+  return `<details class="pb-hd__more"><summary class="pb-hd__more-btn">Páginas<span class="pb-hd__count">${count}</span>${ic(P.down, 14)}</summary><div class="pb-hd__menu" role="menu"><small class="pb-hd__menu-label">Mais páginas</small><div class="pb-hd__menu-list">${itemsHtml}</div><hr><a role="menuitem" class="pb-hd__menu-all" data-nav="explorar" href="${ctx ? hrefFor(ctx, '/paginas') : '#/paginas'}"><i class="pb-hd__ini">${ic(P.grid, 15)}</i><span>Explorar todas as páginas</span></a></div></details>`;
+}
+/* Se as páginas não couberem no menu, as últimas passam para o item “Páginas” (na mesma ordem) */
+const menuLink = a => {
+  const img = $('img', a), name = a.getAttribute('title') || a.textContent.trim();
+  return `<a role="menuitem" data-nav="page" data-id="${esc(a.dataset.id)}" href="${esc(a.getAttribute('href'))}"${a.hasAttribute('aria-current') ? ' aria-current="page"' : ''}>${img ? `<span class="pb-hd__menulogo"><img src="${esc(img.getAttribute('src'))}" alt=""></span>` : `<i class="pb-hd__ini">${esc(initials(name))}</i>`}<span>${esc(name)}</span></a>`;
+};
+function fitHeaderNav(header) {
+  const nav = $('.pb-hd__nav', header); if (!nav || !nav.clientWidth) return;
+  const group = $('.pb-hd__group', nav); if (!group) return;
+  const fits = () => nav.scrollWidth <= nav.clientWidth + 1;
+  if (fits()) return;
+  let more = $('.pb-hd__more', group);
+  if (!more) { group.insertAdjacentHTML('beforeend', moreHTML('', 0, null)); more = $('.pb-hd__more', group); const ex = $('.pb-hd__menu-all', more), any = $('.pb-hd__link[data-nav="home"]', nav); if (ex && any) ex.setAttribute('href', any.getAttribute('href').replace(/#\/?$/, '#/paginas')); }
+  const list = $('.pb-hd__menu-list', more), count = $('.pb-hd__count', more);
+  const pages = $$(':scope > .pb-hd__page', group);
+  while (!fits() && pages.length) { const last = pages.pop(); list.insertAdjacentHTML('afterbegin', menuLink(last)); last.remove(); }
+  if (count) count.textContent = list.children.length;
+}
+const headerRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => { const h = e.target; if (h.__w !== e.contentRect.width) { h.__w = e.contentRect.width; fitHeaderNav(h); } })) : null;
 /* Busca do header: sugestões de páginas ativas e cursos */
 function searchItems() {
   const pages = contentPages().filter(pg => pg.active).map(pg => ({ kind: 'page', id: pg.id, name: pg.name, label: 'Página', color: pg.accent || '#1a235c', extra: [pg.desc, pg.partner ? PARTNERS[pg.partner] : ''].join(' ') }));
@@ -4207,11 +4525,8 @@ function renderSection(it, p, ctx, i) {
       const ph = { sobre: ['Sobre/Biografia', 'Envie uma foto de 640 × 640 px e escreva sua apresentação no painel da seção.', P.quote], depoimentos: ['Depoimentos', 'Adicione nome, foto (640 × 640 px) e texto de cada aluno no painel da seção.', P.quote], midias: ['Mídias', 'Envie uma imagem ou cole o link de um vídeo no painel da seção.', P.video] }[it.type];
       if (it.empty) { inner = `<section class="pb-wrap"><h3 class="pb-h3" style="margin-bottom:16px">${esc(ph[0])}</h3>${placeholder('Falta preencher esta seção', ph[1], ph[2])}</section>`; break; }
       const nodes = origNodes(TYPES[it.type].orig, ctx) || [];
-      if (it.type === 'depoimentos') {
-        const h = document.createElement('div'); h.className = 'pb-dep--' + (it.cfg.format || 'carrossel'); h.append(...nodes);
-        const first = $$('.slick-slide', h).find(s => !s.classList.contains('slick-cloned')); if (first) first.classList.add('pb-feat');
-        inner = [h];
-      } else inner = nodes;
+      if (it.type === 'depoimentos') inner = depoimentosNodes(it, nodes);
+      else inner = nodes;
       if (it.type === 'sobre') nodes.forEach(n => $$('img', n).forEach(img => { if (/\/bio/.test(img.getAttribute('src') || '')) { img.src = SOBRE_ART; img.alt = 'Ilustração de capelo de formatura'; } }));
     }
   }
@@ -4260,8 +4575,52 @@ function railStep(btn) {
 }
 window.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.pb-rarr'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (!b.disabled) railStep(b); }, true);
 window.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('pb-track')) railSync(t); }, true);
+/* Depoimentos em carrossel passam sozinhos a cada 5 s (um card por vez, volta ao início no fim).
+   Pausa com o mouse em cima, com foco dentro, logo depois de um toque/arraste e quando a seção não está na tela. */
+const DEP_AUTO_MS = 5000;
+window.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('.pb-rail--dep .pb-track'); if (t) t.__touched = Date.now(); }, true);
+setInterval(() => {
+  $$('.pb-rail--dep:not(.pb-rail--grid) .pb-track').forEach(t => {
+    if (!t.isConnected || t.children.length < 2) return;
+    if (t.matches(':hover') || t.closest('section').matches(':hover') || t.contains(document.activeElement)) return;
+    if (t.__touched && Date.now() - t.__touched < 8000) return;
+    const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !r.height) return;
+    const max = t.scrollWidth - t.clientWidth; if (max <= 2) return;
+    const a = t.children[0], b = t.children[1];
+    const step = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+    if (t.scrollLeft >= max - 2) t.scrollTo({ left: 0, behavior: 'smooth' });
+    else t.scrollBy({ left: step, behavior: 'smooth' });
+  });
+}, DEP_AUTO_MS);
+/* Fecha o menu “Páginas” ao clicar fora ou apertar Esc */
+document.addEventListener('click', e => { $$('.pb-hd__more[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); }); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.pb-hd__more[open]').forEach(d => d.removeAttribute('open')); });
 const railRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(x => railSync(x.target))) : null;
 new MutationObserver(() => { $$('.pb-track:not([data-ro])').forEach(t => { t.dataset.ro = '1'; if (railRO) railRO.observe(t); railSync(t); }); }).observe(document.documentElement, { childList: true, subtree: true });
+/* Depoimentos: 3 modelos de card no mesmo trilho de Produtos (setas no título, arrasta no celular) */
+const QUOTE_SVG = '<svg viewBox="0 0 32 24" width="34" height="26" aria-hidden="true"><path fill="currentColor" d="M0 24V14.4C0 6.6 3.9 1.8 11.4 0l1.4 3.1C8.9 4.4 7 7 6.8 10.6H12V24H0Zm19.2 0V14.4C19.2 6.6 23.1 1.8 30.6 0L32 3.1c-3.9 1.3-5.8 3.9-6 7.5h5.2V24H19.2Z"/></svg>';
+function depAvatar(t, size) {
+  const ini = t.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  return t.photo ? `<img class="pb-t__avatar" src="${esc(t.photo)}" alt="" width="${size}" height="${size}" loading="lazy">` : `<span class="pb-t__avatar pb-t__avatar--ini" style="width:${size}px;height:${size}px" aria-hidden="true">${esc(ini)}</span>`;
+}
+function depCard(t, kind) {
+  const text = `<div class="pb-t__text">${esc(t.text)}</div>`;
+  if (kind === 'foto') return `<article class="pb-t pb-t--foto"><div class="pb-t__photo">${t.photo ? `<img src="${esc(t.photo)}" alt="Foto de ${esc(t.name)}" loading="lazy">` : depAvatar(t, 120)}</div><div class="pb-t__body">${text}<div class="pb-t__name">${esc(t.name)}</div></div></article>`;
+  if (kind === 'compacto') return `<article class="pb-t pb-t--compacto">${depAvatar(t, 64)}<strong class="pb-t__who">${esc(t.name)}</strong>${text}</article>`;
+  return `<article class="pb-t pb-t--aspas"><span class="pb-t__q">${QUOTE_SVG}</span>${text}<div class="pb-t__foot">${depAvatar(t, 44)}<strong class="pb-t__who">${esc(t.name)}</strong></div></article>`;
+}
+function depoimentosNodes(it, nodes) {
+  const kind = depKind(it);
+  const holder = document.createElement('div'); holder.className = 'pb-dep pb-dep--' + kind; holder.append(...nodes);
+  const secEl = $('section', holder) || holder;
+  const slider = $('.slick-slider', secEl);
+  const box = slider ? (slider.parentElement !== secEl ? slider.parentElement : slider) : null;
+  const rail = `<div class="pb-rail pb-rail--dep pb-rail--${kind}${depLayout(it) === 'grade' ? ' pb-rail--grid' : ''}"><div class="pb-track" tabindex="0" aria-label="Depoimentos">${depItems(it).filter(d => d.active !== false && (d.name || d.text)).map(t => depCard(t, kind)).join('')}</div></div>`;
+  if (box) { box.insertAdjacentHTML('beforebegin', rail); box.remove(); } else secEl.insertAdjacentHTML('beforeend', rail);
+  $$('.slick-dots,.slick-arrow', secEl).forEach(x => x.remove());
+  railHead(secEl);
+  return [holder];
+}
 function categoriaHTML(it, p, ctx) {
   /* Mesma estrutura da seção original da Página Principal: título + carrossel (Lista) ou grade de cards */
   const nodes = origNodes('section-259', ctx) || [];
@@ -4346,7 +4705,7 @@ function heroHTML(it, p, ctx) {
       media = src ? `<img class="pb-hero__media" src="${esc(src)}" alt="${esc(s.alt || 'Banner da página ' + (p.name || ''))}"${i ? ' loading="lazy"' : ''}>` : `<div class="pb-hero__video" style="background:#334155"><span class="pb-hero__vtag">Envie a imagem de desktop</span></div>`;
     } else {
       const v = parseVideo(s.url); const cover = s.cover || (v && v.thumb) || '';
-      media = `<div class="pb-hero__video" data-embed="${v ? esc(v.embed) : ''}"${cover ? ` style="background-image:url('${esc(cover)}')"` : ''}><span class="pb-hero__play">${ic(P.play, 26)}</span><span class="pb-hero__vtag">${v ? (v.provider === 'youtube' ? 'YouTube' : 'Vimeo') : 'Vídeo sem link'} · ${s.duration ? s.duration + ' s' : 'sem duração'}</span></div>`;
+      media = `<div class="pb-hero__video" data-embed="${v ? esc(v.embed) : ''}"${cover ? ` style="background-image:url('${esc(cover)}')"` : ''}><span class="pb-hero__vtag">${v ? (v.provider === 'youtube' ? 'YouTube' : 'Vimeo') : 'Vídeo sem link'} · ${s.duration ? s.duration + ' s' : 'sem duração'}</span></div>`;
     }
     const dur = s.kind === 'video' ? (Number(s.duration) || 30) : 5;
     return `<div class="pb-hero__slide${i === idx ? ' is-active' : ''}" data-i="${i}" data-dur="${dur}" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${c.slides.length}"${i === idx ? '' : ' aria-hidden="true"'}>${media}${heroOverlay(s, ctx)}</div>`;
@@ -4428,7 +4787,7 @@ function switchPage(id, force) {
 function createPage() {
   let n = 1, name = 'Nova página'; while (contentPages().some(p => p.name === name)) name = 'Nova página ' + (++n);
   let slug = slugify(name), k = 1; while (contentPages().some(p => p.slug === slug)) slug = slugify(name) + '-' + (++k);
-  const pg = { id: nid('pg'), kind: 'page', name, slug, slugTouched: false, publishedSlug: null, redirects: [], type: 'parceiro', partner: null, menu: { mode: 'texto', color: '#ffffff', logo: '' }, inMenu: true, accent: '#DD6B20', desc: '', seo: { title: '', desc: '', img: '' }, active: true, sections: [sec('hero', heroCfg([]), { isNew: true }), sec('categoria', { category: '', mode: 'list' }, { isNew: true }), sec('produtos', { variant: 'classico', all: true, courses: [] }, { isNew: true }), sec('depoimentos', { format: 'carrossel' }, { isNew: true, empty: true }), sec('sobre', {}, { isNew: true, empty: true })] };
+  const pg = { id: nid('pg'), kind: 'page', name, slug, slugTouched: false, publishedSlug: null, redirects: [], type: 'parceiro', partner: null, menu: { mode: 'texto', color: '#ffffff', logo: '' }, inMenu: true, accent: '#DD6B20', desc: '', seo: { title: '', desc: '', img: '' }, active: true, sections: [sec('hero', heroCfg([]), { isNew: true }), sec('categoria', { category: '', mode: 'list' }, { isNew: true }), sec('produtos', { variant: 'classico', all: true, courses: [] }, { isNew: true }), sec('depoimentos', { format: 'aspas' }, { isNew: true, empty: true }), sec('sobre', {}, { isNew: true, empty: true })] };
   S.pages.push(pg);
   getPage('home').sections.filter(s => s.type === 'paginas').forEach(s => { if (s.cfg.ids.map(getPage).filter(x => x && x.active).length < pagesLimit(s.cfg)) s.cfg.ids.push(pg.id); });
   markDirty(); closeMenus(); S.page = pg.id; S.panel = null; S.drawer = false;
@@ -4450,31 +4809,116 @@ function publish() {
 }
 
 /* ---------- Templates (RF47, RF48, RF54-RF56) ---------- */
+/* Templates da Biblioteca: cada um é uma plataforma montada só com as opções do Construa seu Site
+   (Hero, Páginas, Produtos, Grade de categorias, Sobre e Depoimentos, com modelos de card e cores de cada seção). */
+const demoCourse = (name, c1, c2, price) => ({ name, price, inst: 12, img: coverSvg(name, c1, c2) });
 const TEMPLATES = [
-  { id: 'vitrine', name: 'Vitrine completa', short: 'Catálogo em destaque, com páginas e categorias.', desc: 'Para quem vende muitos cursos. O Hero traz texto à esquerda com botão, seguido das páginas, de todos os produtos e de uma categoria. Fecha com sobre e depoimentos em carrossel.', hero: { align: 'left', pos: 'ml', bg: 'shade' }, sections: [['hero'], ['paginas'], ['produtos', { variant: 'classico' }], ['categoria', { title: 'Mais vendidos' }], ['sobre'], ['depoimentos', { format: 'carrossel' }]] },
-  { id: 'parceiros', name: 'Parceiros em destaque', short: 'Páginas dos parceiros logo depois do Hero.', desc: 'Para plataformas com professores convidados. O Hero fica com o texto centralizado em uma caixa, as páginas aparecem logo em seguida e os depoimentos ficam em grade para reforçar a prova social.', hero: { align: 'center', pos: 'bc', bg: 'box' }, sections: [['hero'], ['paginas'], ['categoria', { title: 'Em destaque' }], ['depoimentos', { format: 'grade' }], ['sobre']] },
-  { id: 'lancamento', name: 'Lançamento', short: 'Foco em uma oferta, com prova social forte.', desc: 'Para campanhas e lançamentos. O Hero tem caixa escura e botão de compra, os produtos usam o card Moldura e um depoimento ganha foco total.', hero: { align: 'left', pos: 'ml', bg: 'box' }, content: { showCta: true, ctaText: 'Garantir minha vaga' }, sections: [['hero'], ['paginas'], ['produtos', { variant: 'moldura' }], ['depoimentos', { format: 'destaque' }], ['sobre']] }
+  {
+    id: 'soares', name: 'Soares', niche: 'Direito Administrativo para concursos',
+    short: 'Professor de Direito Administrativo para concursos.',
+    desc: 'Vitrine com muitos cursos: card Clássico e depoimentos Aspas.',
+    brand: { name: 'Professor Soares', mark: 'S', c1: '#0b1a4a', c2: '#1e3a8a', accent: '#DD6B20', light: '#F3F5FF' },
+    hero: { align: 'left', pos: 'ml', bg: 'shade' },
+    content: { title: 'Sua aprovação em Direito Administrativo', subtitle: 'Teoria direta, questões comentadas e simulados no padrão das bancas.', showCta: true, ctaText: 'Conhecer os cursos' },
+    about: { title: 'Sobre o Professor Soares', text: 'Servidor público há 12 anos e professor de Direito Administrativo, já preparou mais de 20 mil alunos para tribunais e concursos fiscais.', photo: 'https://i.pravatar.cc/640?img=13' },
+    pages: [['Lucas Martins', 'Tribunais e Direito Administrativo', '#172554', '#2563eb'], ['Sérgio Carvalho', 'Contabilidade para Concursos Fiscais', '#064e3b', '#14b8a6'], ['TRT - PI', 'Tudo para o concurso do TRT', '#7c2d12', '#ea580c']],
+    sections: [['hero'], ['paginas', { title: 'Escolha seu caminho', bg: '#F3F5FF', color: '#1a235c' }], ['produtos', { variant: 'classico', bg: '#1a235c', color: '#ffffff' }], ['categoria', { title: 'TRT - PI', mode: 'list', bg: '#FFF7ED', color: '#7c2d12' }], ['sobre', { bg: '#ffffff', color: '#1a235c' }], ['depoimentos', { format: 'aspas', layout: 'carrossel', bg: '#0b1240', color: '#ffffff' }]]
+  },
+  {
+    id: 'giovanny', name: 'Giovanny Dias', niche: 'Concursos policiais',
+    short: 'Preparação para concursos policiais.',
+    desc: 'Visual escuro e direto: card Moldura e depoimentos com foto grande.',
+    brand: { name: 'Giovanny Dias', mark: 'GD', c1: '#0b0f0c', c2: '#1f3d2b', accent: '#E3B341', light: '#F4F6F2' },
+    hero: { align: 'center', pos: 'bc', bg: 'box' },
+    content: { title: 'Sua farda começa aqui', subtitle: 'Preparação completa para PM, PC, PRF e PF com quem já foi aprovado.', showCta: true, ctaText: 'Quero ser aprovado' },
+    about: { title: 'Quem é Giovanny Dias', text: 'Ex-policial militar e aprovado em 4 concursos da área. Ensina com método, disciplina e foco no que mais cai nas provas policiais.', photo: 'https://i.pravatar.cc/640?img=68' },
+    courses: [demoCourse('PM-PI - Soldado', '#1f3d2b', '#4d7c0f', 54.9), demoCourse('PC-PI - Agente de Polícia', '#111827', '#374151', 69.9), demoCourse('PRF - Policial Rodoviário Federal', '#1e3a8a', '#ca8a04', 89.9), demoCourse('PF - Agente Federal', '#0f172a', '#334155', 99.9), demoCourse('Raciocínio Lógico para Policiais', '#3f6212', '#65a30d', 29.9)],
+    testimonials: [
+      { name: 'Rafael Costa', photo: 'https://i.pravatar.cc/640?img=11', text: 'Passei para Soldado da PM-PI na primeira tentativa. O cronograma e os simulados semanais me deram ritmo de prova.' },
+      { name: 'Camila Rocha', photo: 'https://i.pravatar.cc/640?img=44', text: 'As aulas de legislação são muito objetivas. Fui aprovada para Agente da PC-PI estudando duas horas por dia.' },
+      { name: 'Diego Martins', photo: 'https://i.pravatar.cc/640?img=53', text: 'O Giovanny sabe o que a banca cobra. A preparação para o TAF junto com a teoria fez toda a diferença.' },
+      { name: 'Larissa Gomes', photo: '', text: 'Material direto ao ponto e suporte rápido. Hoje estou na PRF e indico para todo mundo que quer farda.' }
+    ],
+    sections: [['hero'], ['produtos', { variant: 'moldura', bg: '#0f1410', color: '#ffffff' }], ['categoria', { title: 'Polícia Militar', mode: 'grid', bg: '#F4F6F2', color: '#1f3d2b' }], ['depoimentos', { format: 'foto', layout: 'carrossel', bg: '#1f3d2b', color: '#ffffff' }], ['sobre', { bg: '#0f1410', color: '#ffffff' }]]
+  },
+  {
+    id: 'livia', name: 'Lívia Brasil', niche: 'Influenciadora digital',
+    short: 'Influenciadora digital com cursos e mentorias.',
+    desc: 'Leve e pessoal: sobre no começo, card Redondo e depoimentos Avatar.',
+    brand: { name: 'Lívia Brasil', mark: 'LB', c1: '#9d174d', c2: '#f472b6', accent: '#E11D74', light: '#FFF1F5' },
+    hero: { align: 'left', pos: 'ml', bg: 'box' },
+    content: { title: 'Transforme seu Instagram em negócio', subtitle: 'Conteúdo, posicionamento e vendas com quem vive disso todos os dias.', showCta: true, ctaText: 'Entrar na comunidade' },
+    about: { title: 'Oi, eu sou a Lívia', text: 'Criadora de conteúdo com 1,2 milhão de seguidores. Ensino criadoras a planejar, gravar e vender com autenticidade.', photo: 'https://i.pravatar.cc/640?img=32' },
+    courses: [demoCourse('Reels que Vendem', '#9d174d', '#f472b6', 39.9), demoCourse('Instagram do Zero ao Lucro', '#be185d', '#fb7185', 59.9), demoCourse('Mentoria Criadoras', '#7e22ce', '#e879f9', 149.9), demoCourse('Kit de Roteiros', '#c2410c', '#fb923c', 19.9)],
+    pages: [['Mentoria Criadoras', 'Acompanhamento ao vivo por 3 meses', '#7e22ce', '#e879f9'], ['Comunidade', 'Encontros e desafios toda semana', '#be185d', '#fb7185'], ['Presets e Kits', 'Materiais prontos para usar', '#c2410c', '#fb923c']],
+    testimonials: [
+      { name: 'Bruna Mello', photo: 'https://i.pravatar.cc/640?img=26', text: 'Saí de 2 mil para 40 mil seguidores em seis meses e fechei minhas primeiras parcerias pagas.' },
+      { name: 'Paula Nunes', photo: 'https://i.pravatar.cc/640?img=29', text: 'Os roteiros prontos me tiraram do bloqueio. Hoje gravo uma semana de Reels em uma tarde.' },
+      { name: 'Thaís Freitas', photo: 'https://i.pravatar.cc/640?img=5', text: 'A mentoria me ajudou a precificar meu trabalho. Vendi meu primeiro infoproduto no lançamento.' },
+      { name: 'Renata Dias', photo: 'https://i.pravatar.cc/640?img=9', text: 'Comunidade acolhedora e conteúdo prático. A Lívia responde de verdade nas lives.' },
+      { name: 'Clara Souza', photo: '', text: 'Aprendi a planejar o conteúdo do mês inteiro e parei de postar no improviso.' }
+    ],
+    sections: [['hero'], ['sobre', { bg: '#FFF1F5', color: '#831843' }], ['produtos', { variant: 'arredondado', bg: '#ffffff', color: '#831843' }], ['depoimentos', { format: 'compacto', layout: 'grade', bg: '#FCE7F3', color: '#831843' }], ['paginas', { title: 'Mentorias e comunidade', bg: '#ffffff', color: '#831843' }]]
+  }
 ];
-function tpPreview(t) {
-  const sample = ['Curso de exemplo 1', 'Curso de exemplo 2', 'Curso de exemplo 3', 'Curso de exemplo 4'];
-  const cards = (cls, n) => `<div class="pb-tp__row${cls}">${sample.slice(0, n).map((s, i) => `<div class="pb-tp__card"><i></i><span>${s}</span><small>R$ ${[97, 147, 197, 297][i]},00</small></div>`).join('')}</div>`;
-  const heroCls = t.hero.bg === 'box' ? (t.hero.align === 'center' ? ' pb-tp__hero--center pb-tp__hero--box' : ' pb-tp__hero--left pb-tp__hero--box') : ' pb-tp__hero--left';
-  const parts = t.sections.map(([type, o]) => {
-    o = o || {};
-    if (type === 'hero') return `<div class="pb-tp__hero${heroCls}"><div><strong>Título do seu Hero</strong><em>Subtítulo com a sua mensagem</em><u>${esc((t.content && t.content.ctaText) || 'Ver cursos')}</u></div></div>`;
-    if (type === 'paginas') return `<div class="pb-tp__sec"><b>Páginas</b><div class="pb-tp__pages"><i></i><i></i><i></i></div></div>`;
-    if (type === 'produtos') return `<div class="pb-tp__sec"><b>Todos os produtos</b>${cards(o.variant === 'moldura' ? ' pb-tp__row--frame' : '', 4)}</div>`;
-    if (type === 'categoria') return `<div class="pb-tp__sec"><b>${esc(o.title || 'Categoria')}</b>${cards('', 4)}</div>`;
-    if (type === 'depoimentos') return `<div class="pb-tp__sec"><b>Depoimentos</b><div class="pb-tp__dep${o.format === 'grade' ? ' pb-tp__dep--grade' : o.format === 'destaque' ? ' pb-tp__dep--feat' : ''}">${o.format === 'destaque' ? '<i></i>' : '<i></i><i></i><i></i>'}</div></div>`;
-    if (type === 'sobre') return `<div class="pb-tp__sec"><b>Sobre</b><div class="pb-tp__about"><i></i><span></span></div></div>`;
+/* Arte do Hero de cada template (só para a prévia) */
+function tpHeroArt(b) {
+  return svgData(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b.c1}"/><stop offset="1" stop-color="${b.c2}"/></linearGradient><pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fff" opacity=".14"/></pattern></defs><rect width="1280" height="520" fill="url(#g)"/><rect x="860" y="40" width="360" height="220" fill="url(#d)"/><circle cx="1040" cy="330" r="190" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="46"/><circle cx="930" cy="150" r="26" fill="${b.accent}" opacity=".9"/><rect x="780" y="300" width="240" height="150" rx="18" fill="#fff" opacity=".1"/></svg>`);
+}
+/* Prévia: a plataforma montada em 1280 px, reduzida para caber no pop-up */
+function tpSite(t) {
+  const b = t.brand, sec = Object.fromEntries(t.sections.map(([k, o]) => [k, o || {}]));
+  const courses = t.courses || PRODUCTS.slice(1, 9);
+  const head = (title, o, nav) => `<div class="pb-rhead pb-x__head"><h3 style="color:${o.color}">${esc(title)}</h3>${nav ? railNav() : ''}</div>`;
+  const parts = t.sections.map(([type]) => {
+    const o = sec[type];
+    if (type === 'hero') {
+      const c = t.content, center = t.hero.align === 'center';
+      return `<div class="pb-x__hero" style="background-image:url('${tpHeroArt(b)}')"><div class="pb-x__herotxt${center ? ' is-center' : ''}${t.hero.bg === 'box' ? ' is-box' : ''}"><h2>${esc(c.title)}</h2><p>${esc(c.subtitle)}</p>${c.showCta ? `<span class="pb-x__cta" style="background:${b.accent}">${esc(c.ctaText)}</span>` : ''}</div></div>`;
+    }
+    if (type === 'paginas') {
+      const pages = (t.pages || []).map(([n, d, c1, c2]) => `<div class="pb-x__page"><img src="${coverSvg(n, c1, c2)}" alt=""><div><strong>${esc(n)}</strong><span>${esc(d)}</span><u>Ver página</u></div></div>`).join('');
+      return `<section class="pb-x__sec" style="background:${o.bg};--pb-text:${o.color}">${head(o.title || 'Páginas', o)}<div class="pb-x__pages">${pages}<div class="pb-x__page pb-x__explore"><b>Explorar tudo</b><span>Veja todas as páginas</span></div></div></section>`;
+    }
+    if (type === 'produtos') return `<section class="pb-x__sec" style="background:${o.bg};--pb-text:${o.color}">${head('Todos os produtos', o, true)}${railHTML(courses, null, o.variant, 'Todos os produtos')}</section>`;
+    if (type === 'categoria') {
+      const list = courses.slice(1, 5);
+      return `<section class="pb-x__sec" style="background:${o.bg};--pb-text:${o.color}">${head(o.title || 'Categoria', o, o.mode !== 'grid')}${o.mode === 'grid' ? `<div class="pb-x__grid">${list.map(pr => productCard(pr, null, sec.produtos ? sec.produtos.variant : 'classico')).join('')}</div>` : railHTML(list, null, sec.produtos ? sec.produtos.variant : 'classico', o.title || 'Categoria')}</section>`;
+    }
+    if (type === 'sobre') return `<section class="pb-x__sec pb-x__about" style="background:${o.bg};--pb-text:${o.color}"><img src="${esc(t.about.photo)}" alt=""><div><h3 style="color:${o.color}">${esc(t.about.title)}</h3><p style="color:${o.color}">${esc(t.about.text)}</p></div></section>`;
+    if (type === 'depoimentos') {
+      const grid = o.layout === 'grade';
+      return `<section class="pb-x__sec" style="background:${o.bg};--pb-text:${o.color}">${head('Depoimentos', o, !grid)}<div class="pb-rail pb-rail--dep pb-rail--${o.format}${grid ? ' pb-rail--grid' : ''}"><div class="pb-track">${(t.testimonials || TESTIMONIALS).map(x => depCard(x, o.format)).join('')}</div></div></section>`;
+    }
     return '';
   }).join('');
-  return `<div class="pb-tp" aria-label="Prévia do template ${esc(t.name)}"><div class="pb-tp__nav"><b>Sua logo</b><i></i><i></i><i></i></div>${parts}<span class="pb-tp__sample">Produtos de exemplo: aparecem só nesta prévia.</span></div>`;
+  const header = `<header class="pb-x__top" style="background:${b.c1}"><span class="pb-x__logo"><i style="background:${b.accent}">${esc(b.mark)}</i>${esc(b.name)}</span><nav><b>Início</b><span>Sobre</span><span>Produtos</span></nav><span class="pb-x__icons"><i></i><i></i><i></i></span></header>`;
+  const footer = `<footer class="pb-x__foot" style="background:${b.c1}"><b>${esc(b.name)}</b><span>Início · Sobre · Produtos</span><span>© 2026 ${esc(b.name)}</span></footer>`;
+  return `<div class="pb-x" style="--pb-card-accent:${b.accent}">${header}${parts}${footer}</div>`;
 }
+const tpPreview = t => `<div class="pb-tp pb-tp--site" aria-label="Prévia do template ${esc(t.name)}"><div class="pb-xwrap">${tpSite(t)}</div></div>`;
+/* Abre o template em uma nova aba, em tela cheia: index.html?template=<id> */
+function openTplFull(id) {
+  const w = window.open(location.origin + location.pathname + '?template=' + encodeURIComponent(id), '_blank');
+  if (w) w.opener = null; else toast('error', 'Não foi possível abrir a nova aba.', 'Permita pop-ups para este site e tente de novo.');
+}
+/* Página do template em tela cheia (mesmo conteúdo da prévia, com as setas funcionando) */
+function initTplView(id) {
+  const t = TEMPLATES.find(x => x.id === id) || TEMPLATES[0];
+  const css = $('#pb-editor-css'); if (css) document.head.appendChild(css);
+  document.title = t.name + ' · prévia do template';
+  document.body.className = 'pb-tplview';
+  document.body.innerHTML = `<div class="pb-xbar">Prévia do template <b>${esc(t.name)}</b><span>${esc(t.niche)} · textos, imagens e produtos de exemplo</span></div>${tpSite(t)}`;
+}
+/* Reduz a prévia (1280 px) para a largura do pop-up */
+function fitTplPreview(root) {
+  $$('.pb-xwrap', root).forEach(w => { const x = $('.pb-x', w); if (!x) return; const sc = w.clientWidth / 1280; x.style.transform = `scale(${sc})`; w.style.height = Math.ceil(x.offsetHeight * sc) + 'px'; });
+}
+window.addEventListener('resize', () => fitTplPreview(document));
 function libHTML(id) {
   const t = TEMPLATES.find(x => x.id === id);
   const names = { hero: 'Hero', paginas: 'Páginas', produtos: 'Produtos', categoria: 'Grade de categorias', sobre: 'Sobre/Biografia', depoimentos: 'Depoimentos' };
-  return `<div class="pb-lib"><div class="pb-lib__list" role="radiogroup" aria-label="Templates">${TEMPLATES.map(x => `<button type="button" role="radio" aria-checked="${x.id === id}" class="pb-lib__item${x.id === id ? ' is-on' : ''}" data-tpl="${x.id}"><strong>${esc(x.name)}</strong><span>${esc(x.short)}</span></button>`).join('')}<p class="pb-help">Templates cadastrados pela equipe da Proluno.</p></div><div class="pb-lib__detail"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${tpPreview(t)}<p><b>Seções, na ordem:</b> ${t.sections.map(([s]) => names[s]).join(' · ')}</p>${UI.alert('O template aplica só a estrutura e o visual. Os produtos não vêm junto: as seções de produto ficam vazias para você escolher.', true)}</div></div>`;
+  return `<div class="pb-lib"><div class="pb-lib__list" role="radiogroup" aria-label="Templates">${TEMPLATES.map(x => `<button type="button" role="radio" aria-checked="${x.id === id}" class="pb-lib__item${x.id === id ? ' is-on' : ''}" data-tpl="${x.id}"><strong>${esc(x.name)}</strong><span>${esc(x.niche)}</span></button>`).join('')}<p class="pb-help">Templates cadastrados pela equipe da Proluno.</p></div><div class="pb-lib__detail"><div class="pb-lib__top"><div><h3>${esc(t.name)} <small>${esc(t.niche)}</small></h3><p>${esc(t.desc)}</p></div><button type="button" class="pb-lib__full" data-tpl-full="${t.id}">${ic('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>', 15)}Ver em tela cheia</button></div>${tpPreview(t)}<p class="pb-lib__meta"><b>Seções:</b> ${t.sections.map(([s]) => names[s]).join(' · ')}. Conteúdo de exemplo: o template aplica a estrutura, os cards e as cores.</p></div></div>`;
 }
 function openStart() {
   openModal({
@@ -4488,7 +4932,8 @@ function openTemplates() {
   openModal({
     title: 'Biblioteca de templates', size: 'lg', body: libHTML(curId),
     buttons: [{ label: 'Cancelar' }, { label: 'Aplicar template', kind: 'primary', act: () => applyTemplateFlow(curId) }],
-    onClick: (e, box) => { const it = e.target.closest('[data-tpl]'); if (it) { curId = it.dataset.tpl; $('.pb-modal__body', box).innerHTML = libHTML(curId); const sel = $(`[data-tpl="${curId}"]`, box); if (sel) sel.focus(); } }
+    onOpen: box => { requestAnimationFrame(() => fitTplPreview(box)); setTimeout(() => fitTplPreview(box), 250); },
+    onClick: (e, box) => { const full = e.target.closest('[data-tpl-full]'); if (full) { openTplFull(full.dataset.tplFull); return; } const it = e.target.closest('[data-tpl]'); if (it) { curId = it.dataset.tpl; $('.pb-modal__body', box).innerHTML = libHTML(curId); fitTplPreview(box); setTimeout(() => fitTplPreview(box), 200); const sel = $(`[data-tpl="${curId}"]`, box); if (sel) sel.focus(); } }
   });
 }
 function applyTemplateFlow(id) {
@@ -4511,10 +4956,11 @@ function applyTemplate(t) {
     o = o || {}; const prev = prevOf(type); let it;
     if (type === 'hero') { it = sec('hero', heroCfg(prev ? clone(prev.cfg.slides) : [])); it.cfg.slides.forEach(sl => { Object.assign(sl.style, t.hero); if (t.content) Object.assign(sl.content, t.content); }); }
     else if (type === 'produtos') it = sec('produtos', { variant: o.variant || 'classico', all: false, courses: [] });
-    else if (type === 'categoria') it = sec('categoria', { category: '', mode: 'list' });
-    else if (type === 'paginas') it = sec('paginas', prev ? clone(prev.cfg) : { title: 'Páginas', subtitle: '', ids: contentPages().map(p => p.id), showExplorar: true });
-    else if (type === 'depoimentos') it = sec('depoimentos', { format: o.format || 'carrossel' }, { empty: !prev });
+    else if (type === 'categoria') { const pv = t.sections.find(([k]) => k === 'produtos'); it = sec('categoria', { category: '', mode: o.mode || 'list', variant: (pv && pv[1] && pv[1].variant) || 'classico' }); }
+    else if (type === 'paginas') { it = sec('paginas', prev ? clone(prev.cfg) : { title: 'Páginas', subtitle: '', ids: contentPages().map(p => p.id).slice(0, PAGES_MAX - 1), showExplorar: true }); if (o.title) it.cfg.title = o.title; }
+    else if (type === 'depoimentos') it = sec('depoimentos', { format: o.format || 'aspas', layout: o.layout || 'carrossel' }, { empty: !prev });
     else it = sec(type, {}, { empty: !prev });
+    if (o.bg) it.cfg.bg = o.bg; if (o.color) it.cfg.color = o.color;
     it.isNew = true; return it;
   });
   S.templateLog = { name: t.name, at: Date.now() }; S.panel = null; S.page = 'home'; markDirty(); renderAll();
@@ -4593,6 +5039,19 @@ function slideAct(act, id, el) {
   if (act === 'slide-copy') { const cp = clone(sl[i]); cp.id = nid('sl'); sl.splice(i + 1, 0, cp); setPanelDirty(); renderSidebar(true); schedulePreview(); const c = $(`[data-slide="${cp.id}"]`); if (c) { c.firstElementChild.classList.add('sec-flash'); setTimeout(() => c.firstElementChild && c.firstElementChild.classList.remove('sec-flash'), 1000); } return; }
   if (act === 'slide-add') { const s = imgSlide('', ''); sl.push(s); S.panel.openSlide = s.id; S.heroIdx[f.item.uid] = sl.length - 1; setPanelDirty(); renderSidebar(); schedulePreview(); }
 }
+function depAct(act, id) {
+  const f = findItem(S.panel.uid); if (!f) return; const items = depItems(f.item); const i = items.findIndex(d => d.id === id);
+  if (act === 'dep-open') { S.openAcc = null; S.panel.openDep = id; renderSidebar(); return; }
+  if (act === 'dep-back') { S.panel.openDep = null; S.openAcc = 't-Depoimentos'; renderSidebar(); return; }
+  if (act === 'dep-del') {
+    const d = items[i];
+    confirmModal({ title: 'Excluir depoimento', text: `Tem certeza que deseja excluir o depoimento de ${d && d.name ? d.name : 'este aluno'}? Esta ação não pode ser desfeita.`, ok: 'Excluir', danger: true,
+      onOk: () => { items.splice(i, 1); if (S.panel.openDep === id) { S.panel.openDep = null; S.openAcc = 't-Depoimentos'; } setPanelDirty(); renderSidebar(); schedulePreview(); } });
+    return;
+  }
+  if (act === 'dep-copy') { const cp = clone(items[i]); cp.id = nid('dp'); items.splice(i + 1, 0, cp); setPanelDirty(); renderSidebar(true); schedulePreview(); const c = $(`[data-slide="${cp.id}"]`); if (c) { c.firstElementChild.classList.add('sec-flash'); setTimeout(() => c.firstElementChild && c.firstElementChild.classList.remove('sec-flash'), 1000); } return; }
+  if (act === 'dep-add') { const d = { id: nid('dp'), name: '', photo: '', text: '', active: true }; items.push(d); S.panel.openDep = d.id; S.openAcc = null; setPanelDirty(); renderSidebar(); schedulePreview(); }
+}
 function openFromCard(el) {
   const k = el.dataset.open;
   if (k === 'header' || k === 'footer') openPanel({ kind: 'global', which: k });
@@ -4618,6 +5077,7 @@ function handleAct(el, e) {
     case 'drawer': S.drawer = !S.drawer; renderMain(true); break;
     case 'course-add': case 'course-remove': case 'course-up': case 'course-down': case 'pg-up': case 'pg-down': listAct(act, id); break;
     case 'slide-add': case 'slide-open': case 'slide-back': case 'slide-copy': case 'slide-del': slideAct(act, id, el); break;
+    case 'dep-add': case 'dep-open': case 'dep-back': case 'dep-copy': case 'dep-del': depAct(act, id); break;
     default: return false;
   }
   return true;
@@ -4741,6 +5201,11 @@ function bindEditorEvents() {
     if (!drag) return; const el = drag.el, was = drag.active; drag = null; if (!was) return;
     justDragged = true; setTimeout(() => { justDragged = false; }, 0);
     el.style.transition = 'transform 150ms ease'; el.style.transform = ''; document.body.style.cursor = ''; document.body.style.userSelect = '';
+    if (el.dataset.dep && S.panel) {
+      const f = findItem(S.panel.uid); const order = sortables().map(w => w.dataset.slide);
+      if (f) depItems(f.item).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+      setPanelDirty(); renderMain(true); setTimeout(() => renderSidebar(true), 170); return;
+    }
     if (el.dataset.slide && S.panel) {
       const f = findItem(S.panel.uid); const order = sortables().map(w => w.dataset.slide);
       if (f) { f.item.cfg.slides.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); S.heroIdx[f.item.uid] = 0; }
@@ -4824,7 +5289,8 @@ function initEditor() {
   let shown = false; try { shown = !!sessionStorage.getItem('pb-start'); sessionStorage.setItem('pb-start', '1'); } catch (e) { }
   if (!shown) setTimeout(openStart, 400);
 }
-if (PUBLIC) initPublic(); else initEditor();
+const TPL_VIEW = new URLSearchParams(location.search).get('template');
+if (TPL_VIEW) initTplView(TPL_VIEW); else if (PUBLIC) initPublic(); else initEditor();
 })();
 
 /*PB-EDITOR-END*/</script>
