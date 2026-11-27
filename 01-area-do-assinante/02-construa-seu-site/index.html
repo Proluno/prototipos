@@ -2702,6 +2702,14 @@ html, body { overflow-x: hidden !important; }
 .pb-pagerow .chakra-form-control{width:auto!important;margin:0}
 .pb-pagerow__logo{height:20px;max-width:72px;object-fit:contain}
 .pb-check{width:16px;height:16px;accent-color:var(--pb-primary);flex-shrink:0;cursor:pointer}
+/* Valores no card: parcelado e/ou cheio, com o exemplo de como aparece */
+.pb-pricechk{display:flex;flex-direction:column;gap:8px}
+.pb-pricechk__opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--pb-gray-200);border-radius:6px;background:#fff;cursor:pointer;transition:border-color .12s,background-color .12s}
+.pb-pricechk__opt:hover{border-color:var(--pb-gray-300)}
+.pb-pricechk__opt:has(input:checked){border-color:var(--pb-primary);background:#FFF9F5}
+.pb-pricechk__opt .pb-check{margin-top:2px}
+.pb-pricechk__txt{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--pb-gray-800);line-height:1.3}
+.pb-pricechk__txt small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--pb-gray-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb-globals{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
 
 /* --- Modal --- */
@@ -3822,13 +3830,15 @@ function buildList(page) {
     const sub = $$('p', headBlock)[1];
     if (page.kind === 'explorar') { if (sub) sub.textContent = 'Cabeçalho e rodapé são globais. Edite aqui a grade de páginas.'; }
     else if (sub) sub.textContent = 'Arraste para ordenar, duplique ou oculte as seções.';
-    if (page.kind === 'home') {
-      headBlock.insertAdjacentHTML('beforeend', `<button type="button" class="pb-linkbtn" data-act="templates" style="margin-top:6px">${ic(P.layout)} Usar um template</button>${S.templateLog ? `<p class="pb-audit">Template “${esc(S.templateLog.name)}” aplicado por você em ${fmtWhen(S.templateLog.at)}.</p>` : ''}`);
+    /* Toda página (Página Principal e páginas criadas) pode partir de um template */
+    if (page.kind === 'home' || page.kind === 'page') {
+      const log = page.templateLog;
+      headBlock.insertAdjacentHTML('beforeend', `<button type="button" class="pb-linkbtn" data-act="templates" style="margin-top:6px">${ic(P.layout)} Usar um template</button>${log ? `<p class="pb-audit">Template “${esc(log.name)}” aplicado por você em ${fmtWhen(log.at)}.</p>` : ''}`);
     }
   }
   if (page.kind === 'page') {
     const st = page.active ? '<span class="pb-tag pb-tag--on">Ativa</span>' : '<span class="pb-tag pb-tag--off">Inativa</span>';
-    const block = `<div class="chakra-stack css-1erood9"><p class="chakra-text css-3ol09p">Página</p><p class="chakra-text css-mzhxvj">plataforma.com/pagina/${esc(page.slug)}</p></div><div class="chakra-stack css-58k9sq" style="flex-grow:0">${fixedCard('dados', 'Dados da página', 'Nome, URL, menu, cor de destaque e SEO', { icon: 'dados', tag: st })}</div><hr aria-orientation="horizontal" class="chakra-divider css-fn0t25">`;
+    const block = `<div class="chakra-stack css-1erood9"><p class="chakra-text css-3ol09p">Página</p><p class="chakra-text css-mzhxvj">plataforma.com/pagina/${esc(page.slug)}</p></div><div class="chakra-stack css-58k9sq" style="flex-grow:0">${fixedCard('dados', 'Dados da página', 'Nome, URL, menu e SEO', { icon: 'dados', tag: st })}</div><hr aria-orientation="horizontal" class="chakra-divider css-fn0t25">`;
     headBlock.insertAdjacentHTML('beforebegin', block);
   }
   const tips = $('.css-182qw8p', n);
@@ -4073,14 +4083,22 @@ function variantPicker(bind, val, opts) {
   return `<div class="pb-opts" role="radiogroup">${opts.map(([v, l, art]) => `<button type="button" role="radio" aria-checked="${v === val}" class="pb-opt${v === val ? ' is-on' : ''}" data-set="${bind}" data-val="${v}"><span class="pb-art pb-art--${art}"><i></i><i></i><i></i></span>${esc(l)}</button>`).join('')}</div>`;
 }
 function cardField(it) {
-  return UI.field('Modelo do card', variantPicker('cfg.variant', cardKind(it), CARD_KINDS), { help: 'Vale para todos os cards desta seção.' });
+  return UI.field('Modelo do card', variantPicker('cfg.variant', cardKind(it), CARD_KINDS), { help: 'Vale para todos os cards desta seção.' }) + priceField(it);
+}
+/* Valores que o card mostra: parcelado, cheio ou os dois (pelo menos um fica marcado) */
+const priceShow = it => ({ inst: !it || it.cfg.showInst !== false, full: !it || it.cfg.showFull !== false });
+function priceField(it) {
+  const sh = priceShow(it), ex = PRODUCTS.find(x => x.price && x.inst) || { price: 41.42, inst: 12 };
+  const opt = (bind, on, label, sample) => `<label class="pb-pricechk__opt"><input type="checkbox" class="pb-check" data-bind="${bind}"${on ? ' checked' : ''}><span class="pb-pricechk__txt">${label}<small>${esc(sample)}</small></span></label>`;
+  return UI.field('Valores no card', `<div class="pb-pricechk" role="group" aria-label="Valores no card">${opt('cfg.showInst', sh.inst, 'Parcelado', 'Ex.: ' + instOf(ex))}${opt('cfg.showFull', sh.full, 'Cheio', 'Ex.: ' + fmtPrice(totalOf(ex)))}</div>`,
+    { help: 'Marque um ou os dois. Produtos gratuitos aparecem como “Grátis”.' });
 }
 function produtosPanel(it, page) {
   const n = adaptTemplatePanel(tplNode('panel:sec:Produtos'), { badge: itemName(it), hidden: it.hidden, deletable: true });
   const fp = firstAccPanel(n);
-  let h = cardField(it);
-  h += UI.sw('cfg.all', it.cfg.all, 'Mostrar todos os produtos');
-  if (!it.cfg.all) h += UI.field('Produtos e ordem', coursePicker(it, page));
+  /* Sem escolha de produtos no painel: a seção mostra todos os produtos da página */
+  it.cfg.all = true;
+  const h = cardField(it);
   fp.insertAdjacentHTML('afterbegin', `<div class="pb-stack" style="margin-bottom:16px">${h}</div>`);
   contentIntoStyle(n);
   return n;
@@ -4274,6 +4292,11 @@ function applyBind(el, fromSet) {
     $$(`[data-bind="${path}"]`, M().children[0]).forEach(x => { if (x !== el) x.value = val; });
   }
   const before = getPath(t, path);
+  if ((path === 'cfg.showInst' || path === 'cfg.showFull') && val === false && getPath(t, path === 'cfg.showInst' ? 'cfg.showFull' : 'cfg.showInst') === false) {
+    el.checked = true;
+    toast('error', 'Escolha pelo menos um valor.', 'O card precisa mostrar o valor parcelado, o cheio ou os dois.');
+    return;
+  }
   setPath(t, path, val);
   // efeitos colaterais
   if (pn.kind === 'dados') {
@@ -4352,7 +4375,7 @@ function isEmpty(it) {
   switch (it.type) {
     case 'hero': return !it.cfg.slides.length;
     case 'categoria': return !catProducts(it).length;
-    case 'produtos': return !it.cfg.all && !it.cfg.courses.length;
+    case 'produtos': return false;
     case 'paginas': return !it.cfg.ids.map(getPage).some(p => p && p.active) && !it.cfg.showExplorar;
     case 'grade': return false;
     default: return !!it.empty;
@@ -4537,10 +4560,18 @@ function renderSection(it, p, ctx, i) {
   }
   return d;
 }
-function productCard(pr, ctx, kind) {
+function cardPrice(pr, show) {
+  show = show || priceShow(null);
+  if (!pr.price) return '<div class="pb-k__pricebox"><span class="pb-k__price is-free">Grátis</span></div>';
+  const inst = instOf(pr), full = fmtPrice(totalOf(pr));
+  /* Só parcelado: a parcela vira o valor principal. Só cheio: só o total. Os dois: total e “ou 12x de”. */
+  if (show.inst && !show.full && inst) return `<div class="pb-k__pricebox"><span class="pb-k__price">${inst}</span></div>`;
+  return `<div class="pb-k__pricebox"><span class="pb-k__price">${full}</span>${show.inst && show.full && inst ? `<span class="pb-k__inst">ou ${inst}</span>` : ''}</div>`;
+}
+function productCard(pr, ctx, kind, show) {
   kind = CARD_W[kind] ? kind : 'classico';
   const n = esc(pr.name), img = `<img src="${esc(pr.img)}" loading="lazy" alt="${n}">`;
-  const name = `<h4 class="pb-k__name">${n}</h4>`, price = `<div class="pb-k__pricebox"><span class="pb-k__price${pr.price ? '' : ' is-free'}">${pr.price ? fmtPrice(totalOf(pr)) : 'Grátis'}</span>${instOf(pr) ? `<span class="pb-k__inst">ou ${instOf(pr)}</span>` : ''}</div>`;
+  const name = `<h4 class="pb-k__name">${n}</h4>`, price = cardPrice(pr, show);
   const cart = cls => pr.price ? `<button type="button" class="${cls}" aria-label="Adicionar ${n} ao carrinho">${ic(HD_IC.cart, 18)}</button>` : '';
   const more = cls => `<button type="button" class="${cls}" data-nav="product">Ver mais</button>`;
   let body;
@@ -4550,7 +4581,7 @@ function productCard(pr, ctx, kind) {
   return `<div class="pb-card pb-k pb-k--${kind}">${body}</div>`;
 }
 /* Trilho de cards (Proposta 1): cards dividem a largura (4 / 3 / 2), setas na linha do título, arrasta no celular */
-const railHTML = (prods, ctx, kind, label) => `<div class="pb-rail"><div class="pb-track" tabindex="0" aria-label="${esc(label)}">${prods.map(pr => productCard(pr, ctx, kind)).join('')}</div></div>`;
+const railHTML = (prods, ctx, kind, label, show) => `<div class="pb-rail"><div class="pb-track" tabindex="0" aria-label="${esc(label)}">${prods.map(pr => productCard(pr, ctx, kind, show)).join('')}</div></div>`;
 const railNav = () => `<div class="pb-rnav"><button type="button" class="pb-rarr" data-rail="-1" aria-label="Anterior" disabled>${ic(P.left, 20)}</button><button type="button" class="pb-rarr" data-rail="1" aria-label="Próximo">${ic(P.right, 20)}</button></div>`;
 /* Coloca as setas ao lado do título (o título pode estar dentro de um link, como no original) */
 function railHead(secEl) {
@@ -4630,9 +4661,10 @@ function categoriaHTML(it, p, ctx) {
   const prods = catProducts(it); const slider = $('.slick-slider', secEl); const area = $('.css-1bh54fs', secEl) || (slider && slider.parentElement !== secEl ? slider.parentElement : slider);
   if (!prods.length) { if (area) area.outerHTML = placeholder(it.cfg.category ? 'Não existe nenhum produto nesta categoria' : 'Nenhuma categoria selecionada', it.cfg.category ? 'Escolha outra categoria no painel da seção.' : 'Selecione uma categoria no painel da seção.', P.grid); return [...holder.childNodes]; }
   const kind = cardKind(it);
-  if (it.cfg.mode === 'grid') { if (area) area.innerHTML = `<div class="pb-cards">${prods.map(pr => productCard(pr, ctx, kind)).join('')}</div>`; return [...holder.childNodes]; }
+  const show = priceShow(it);
+  if (it.cfg.mode === 'grid') { if (area) area.innerHTML = `<div class="pb-cards">${prods.map(pr => productCard(pr, ctx, kind, show)).join('')}</div>`; return [...holder.childNodes]; }
   const box = area || slider;
-  if (box) { box.insertAdjacentHTML('beforebegin', railHTML(prods, ctx, kind, itemName(it))); box.remove(); railHead(secEl); }
+  if (box) { box.insertAdjacentHTML('beforebegin', railHTML(prods, ctx, kind, itemName(it), show)); box.remove(); railHead(secEl); }
   return [...holder.childNodes];
 }
 function produtosNodes(it, p, ctx) {
@@ -4644,11 +4676,11 @@ function produtosNodes(it, p, ctx) {
     $$('#main-card', h).forEach(card => { const n = $('.css-1osysxp', card); const pr = n && PRODUCTS.find(x => x.name === n.textContent.trim()); if (pr && !found.includes(pr)) found.push(pr); });
     const secEl = $('section', h) || h; const slider = $('.slick-slider', secEl);
     const box = $('.css-1bh54fs', secEl) || slider;
-    if (box) { box.insertAdjacentHTML('beforebegin', railHTML(coursePool(p), ctx, kind, 'Todos os produtos')); box.remove(); railHead(secEl); }
+    if (box) { box.insertAdjacentHTML('beforebegin', railHTML(coursePool(p), ctx, kind, 'Todos os produtos', priceShow(it))); box.remove(); railHead(secEl); }
     return [h];
   }
-  const list = it.cfg.all ? coursePool(p) : it.cfg.courses.map(productById).filter(Boolean);
-  h.innerHTML = `<section class="css-1q84yas" style="background-color:#ffffff">${list.length ? `<div class="pb-rhead"><h3 class="chakra-heading css-rb9la5">Todos os produtos</h3>${railNav()}</div>${railHTML(list, ctx, kind, 'Todos os produtos')}` : `<h3 class="chakra-heading css-rb9la5">Todos os produtos</h3>` + placeholder('Nenhum produto nesta seção ainda', 'Escolha os produtos e a ordem no painel da seção.', P.grid)}</section>`;
+  const list = it.cfg.all || !it.cfg.courses.length ? coursePool(p) : it.cfg.courses.map(productById).filter(Boolean);
+  h.innerHTML = `<section class="css-1q84yas" style="background-color:#ffffff">${list.length ? `<div class="pb-rhead"><h3 class="chakra-heading css-rb9la5">Todos os produtos</h3>${railNav()}</div>${railHTML(list, ctx, kind, 'Todos os produtos', priceShow(it))}` : `<h3 class="chakra-heading css-rb9la5">Todos os produtos</h3>` + placeholder('Nenhum produto nesta seção ainda', 'Escolha os produtos e a ordem no painel da seção.', P.grid)}</section>`;
   return [h];
 }
 function pageCard(pg, ctx) {
@@ -4794,6 +4826,8 @@ function createPage() {
   renderMain();
   openPanel({ kind: 'dados', pageId: pg.id });
   toast('success', 'Página criada!', 'Preencha os dados da página e personalize as seções.');
+  /* Toda página nova pergunta como começar: do zero (modelo padrão) ou com um template */
+  setTimeout(() => openStart(pg), 350);
 }
 
 /* ---------- Publicação (RF37) ---------- */
@@ -4916,21 +4950,27 @@ function fitTplPreview(root) {
 }
 window.addEventListener('resize', () => fitTplPreview(document));
 function libHTML(id) {
-  const t = TEMPLATES.find(x => x.id === id);
+  /* Em uma página criada, a prévia mostra o template sem a seção “Páginas” (ela só existe na Página Principal) */
+  const t0 = TEMPLATES.find(x => x.id === id);
+  const t = tplTarget().kind === 'home' ? t0 : Object.assign({}, t0, { sections: t0.sections.filter(([k]) => k !== 'paginas') });
   const names = { hero: 'Hero', paginas: 'Páginas', produtos: 'Produtos', categoria: 'Grade de categorias', sobre: 'Sobre/Biografia', depoimentos: 'Depoimentos' };
   return `<div class="pb-lib"><div class="pb-lib__list" role="radiogroup" aria-label="Templates">${TEMPLATES.map(x => `<button type="button" role="radio" aria-checked="${x.id === id}" class="pb-lib__item${x.id === id ? ' is-on' : ''}" data-tpl="${x.id}"><strong>${esc(x.name)}</strong><span>${esc(x.niche)}</span></button>`).join('')}<p class="pb-help">Templates cadastrados pela equipe da Proluno.</p></div><div class="pb-lib__detail"><div class="pb-lib__top"><div><h3>${esc(t.name)} <small>${esc(t.niche)}</small></h3><p>${esc(t.desc)}</p></div><button type="button" class="pb-lib__full" data-tpl-full="${t.id}">${ic('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>', 15)}Ver em tela cheia</button></div>${tpPreview(t)}<p class="pb-lib__meta"><b>Seções:</b> ${t.sections.map(([s]) => names[s]).join(' · ')}. Conteúdo de exemplo: o template aplica a estrutura, os cards e as cores.</p></div></div>`;
 }
-function openStart() {
+function openStart(pg) {
+  const intro = pg ? `A página “${esc(pg.name)}” foi criada com o modelo padrão. Siga com ele ou parta de um template pronto da Proluno.` : 'Continue com as seções atuais da Página Principal ou parta de um template pronto da Proluno.';
+  const zero = pg ? 'Comece pelo modelo padrão e ajuste seção por seção.' : 'Mantenha a página como está e ajuste seção por seção.';
   openModal({
     title: 'Como você quer começar?', size: 'md',
-    body: `<p style="color:#4A5568;font-size:15px">Continue com as seções atuais da Página Principal ou parta de um template pronto da Proluno.</p><div class="pb-startgrid"><button type="button" class="pb-addopt" data-start="zero"><span class="pb-addopt__icon">${ic(P.sliders, 22)}</span><span class="pb-addopt__text"><strong>Editar do zero</strong><span>Mantenha a página como está e ajuste seção por seção.</span></span></button><button type="button" class="pb-addopt" data-start="tpl"><span class="pb-addopt__icon">${ic(P.layout, 22)}</span><span class="pb-addopt__text"><strong>Usar um template</strong><span>Escolha um dos 3 modelos prontos, com prévia e explicação.</span></span></button></div>`,
+    body: `<p style="color:#4A5568;font-size:15px">${intro}</p><div class="pb-startgrid"><button type="button" class="pb-addopt" data-start="zero"><span class="pb-addopt__icon">${ic(P.sliders, 22)}</span><span class="pb-addopt__text"><strong>Editar do zero</strong><span>${zero}</span></span></button><button type="button" class="pb-addopt" data-start="tpl"><span class="pb-addopt__icon">${ic(P.layout, 22)}</span><span class="pb-addopt__text"><strong>Usar um template</strong><span>Escolha um dos 3 modelos prontos, com prévia e explicação.</span></span></button></div>`,
     onClick: e => { const b = e.target.closest('[data-start]'); if (!b) return; closeModal(); if (b.dataset.start === 'tpl') openTemplates(); }
   });
 }
+/* Página que recebe o template: a que está aberta no editor (Página Principal ou uma página criada) */
+const tplTarget = () => { const p = cur(); return p && (p.kind === 'home' || p.kind === 'page') ? p : getPage('home'); };
 function openTemplates() {
   let curId = TEMPLATES[0].id;
   openModal({
-    title: 'Biblioteca de templates', size: 'lg', body: libHTML(curId),
+    title: tplTarget().kind === 'home' ? 'Biblioteca de templates' : `Biblioteca de templates · ${tplTarget().name}`, size: 'lg', body: libHTML(curId),
     buttons: [{ label: 'Cancelar' }, { label: 'Aplicar template', kind: 'primary', act: () => applyTemplateFlow(curId) }],
     onOpen: box => { requestAnimationFrame(() => fitTplPreview(box)); setTimeout(() => fitTplPreview(box), 250); },
     onClick: (e, box) => { const full = e.target.closest('[data-tpl-full]'); if (full) { openTplFull(full.dataset.tplFull); return; } const it = e.target.closest('[data-tpl]'); if (it) { curId = it.dataset.tpl; $('.pb-modal__body', box).innerHTML = libHTML(curId); fitTplPreview(box); setTimeout(() => fitTplPreview(box), 200); const sel = $(`[data-tpl="${curId}"]`, box); if (sel) sel.focus(); } }
@@ -4938,7 +4978,7 @@ function openTemplates() {
 }
 function applyTemplateFlow(id) {
   const t = TEMPLATES.find(x => x.id === id);
-  openModal({ title: `Aplicar o template “${t.name}”?`, role: 'alertdialog', body: `${UI.alert('<b>O formato atual da Página Principal não poderá ser recuperado.</b> A ordem, as seções e o visual de hoje serão substituídos.', true)}<p style="margin-top:12px">Os produtos não vêm com o template: as seções de produto ficarão vazias, com um aviso do que falta preencher. Banners, textos e depoimentos são mantidos quando a seção existe no template.</p>`, buttons: [{ label: 'Cancelar' }, { label: 'Continuar', kind: 'danger', act: () => setTimeout(() => typeConfirm(t), 0) }] });
+  openModal({ title: `Aplicar o template “${t.name}”?`, role: 'alertdialog', body: `${UI.alert(`<b>O formato atual ${tplTarget().kind === 'home' ? 'da Página Principal' : `da página “${esc(tplTarget().name)}”`} não poderá ser recuperado.</b>`+' A ordem, as seções e o visual de hoje serão substituídos.', true)}<p style="margin-top:12px">Os produtos não vêm com o template: as seções de produto ficarão vazias, com um aviso do que falta preencher. Banners, textos e depoimentos são mantidos quando a seção existe no template.</p>`, buttons: [{ label: 'Cancelar' }, { label: 'Continuar', kind: 'danger', act: () => setTimeout(() => typeConfirm(t), 0) }] });
 }
 function typeConfirm(t) {
   openModal({
@@ -4950,9 +4990,10 @@ function typeConfirm(t) {
   });
 }
 function applyTemplate(t) {
-  const home = getPage('home'); const old = home.sections;
+  const home = tplTarget(); const isHome = home.kind === 'home'; const old = home.sections;
   const prevOf = type => old.find(s => s.type === type);
-  home.sections = t.sections.map(([type, o]) => {
+  /* A seção “Páginas” (vitrine) só existe na Página Principal */
+  home.sections = t.sections.filter(([type]) => isHome || type !== 'paginas').map(([type, o]) => {
     o = o || {}; const prev = prevOf(type); let it;
     if (type === 'hero') { it = sec('hero', heroCfg(prev ? clone(prev.cfg.slides) : [])); it.cfg.slides.forEach(sl => { Object.assign(sl.style, t.hero); if (t.content) Object.assign(sl.content, t.content); }); }
     else if (type === 'produtos') it = sec('produtos', { variant: o.variant || 'classico', all: false, courses: [] });
@@ -4963,7 +5004,7 @@ function applyTemplate(t) {
     if (o.bg) it.cfg.bg = o.bg; if (o.color) it.cfg.color = o.color;
     it.isNew = true; return it;
   });
-  S.templateLog = { name: t.name, at: Date.now() }; S.panel = null; S.page = 'home'; markDirty(); renderAll();
+  home.templateLog = { name: t.name, at: Date.now() }; S.panel = null; S.page = home.id; markDirty(); renderAll();
   toast('success', 'Template aplicado!', 'As seções de produto estão vazias: escolha os produtos em cada uma.');
 }
 
