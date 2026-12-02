@@ -2,15 +2,375 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cupons · Protótipos Proluno</title>
-<link rel="stylesheet" href="../../../assets/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cupons de desconto · Proluno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../../04-design-system/proluno.css">
+<style>
+  .cp-head .pl-page-lead { max-width: 720px; margin: 10px 0 0; font-size: 16px; }
+
+  .cp-count { margin: 0 0 12px; font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .cp-count strong { font-weight: 600; color: var(--ink-heading); }
+  .cp-footer { display: flex; justify-content: center; margin-top: 20px; }
+
+  /* Tabela */
+  .cp-table td { padding-top: 14px; padding-bottom: 14px; }
+  .cp-table th:first-child { width: 24%; }
+  .cp-name { display: block; max-width: 260px; overflow: hidden; font-weight: 600; color: var(--ink-heading); white-space: nowrap; text-overflow: ellipsis; }
+  .cp-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cp-value { font-weight: 700; color: var(--ink-heading); }
+  .cp-uses { min-width: 92px; }
+  .cp-uses .pl-progress--sm { width: 92px; height: 4px; margin: 7px 0 0; }
+  .cp-row-off td { color: var(--ink-muted); }
+  .cp-row-off .cp-name, .cp-row-off .cp-value { color: var(--ink-muted); }
+
+  /* Cards no mobile */
+  .cp-cards { display: flex; flex-direction: column; gap: 12px; }
+  .cp-card { padding: 14px 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius-14); background: var(--bg); }
+  .cp-card-top { display: flex; align-items: flex-start; gap: 12px; }
+  .cp-card-top > div { flex: 1 1 auto; min-width: 0; }
+  .cp-card-title { margin: 0 0 6px; overflow: hidden; font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--ink-heading); white-space: nowrap; text-overflow: ellipsis; }
+  .cp-card-top .pl-icon-btn { width: 40px; height: 40px; margin: -6px -6px 0 0; }
+  .cp-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line-soft); }
+  .cp-card-grid dt { margin: 0 0 3px; font-size: 12px; color: var(--ink-muted); }
+  .cp-card-grid dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-heading); font-variant-numeric: tabular-nums; }
+  .cp-card-period { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+  /* Modal do cupom */
+  .cp-modal { max-width: 560px; max-height: calc(100vh - 40px); overflow-y: auto; }
+  .cp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .cp-form .is-full { grid-column: 1 / -1; }
+  .cp-form .pl-input { padding-top: 0; padding-bottom: 0; height: var(--size-control); }
+  .cp-form .pl-input input { font-size: 14px; color: var(--ink); }
+  .cp-form input[type=number]::-webkit-inner-spin-button { opacity: 0.4; }
+  .cp-value-field { padding-right: 4px !important; }
+  .cp-value-field .pl-segmented { flex-shrink: 0; padding: 2px; gap: 2px; }
+  .cp-value-field .pl-segment { padding: 4px 11px; font-size: 12.5px; }
+  .cp-native { appearance: none; -webkit-appearance: none; height: var(--size-control); padding-right: 36px; font-size: 14px; color: var(--ink); }
+  .cp-select > svg { position: absolute; top: 50%; right: 12px; width: 15px; height: 15px; color: var(--ink-faint); transform: translateY(-50%); pointer-events: none; }
+  .cp-ms { position: relative; }
+  .cp-ms .pl-select { height: var(--size-control); font-size: 14px; color: var(--ink-faint); cursor: pointer; }
+  .cp-ms .pl-multiselect-panel { margin-top: 6px; box-shadow: none; }
+  .cp-ms .pl-multiselect-options { max-height: 196px; }
+  .cp-value-field input::-webkit-inner-spin-button, .cp-value-field input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .cp-value-field input { -moz-appearance: textfield; }
+  .cp-modal .pl-modal-head { margin-bottom: 22px; }
+  .cp-ms .pl-multiselect-panel[hidden] { display: none; }
+  .cp-ms-empty { padding: 14px; font-size: 13px; color: var(--ink-faint); }
+
+  @media (max-width: 768px) {
+    .cp-head .pl-page-lead { font-size: 14.5px; }
+    .cp-modal { align-self: flex-end; max-width: none; max-height: 92vh; border-radius: var(--radius-16) var(--radius-16) 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+    #couponModal { padding: 0; align-items: flex-end; }
+    .cp-form { grid-template-columns: 1fr; }
+    .cp-form .pl-input input, .cp-native, .cp-ms .pl-select { font-size: 16px; }
+    .cp-modal .pl-modal-actions .pl-btn { min-height: var(--size-control-lg); }
+  }
+</style>
 </head>
-<body>
-<main>
-<nav class="crumbs"><a href="../../../index.html">Início</a> / <a href="../../index.html">Área do Assinante</a> / <a href="../index.html">Marketing</a></nav>
-<span class="badge">Protótipo em construção</span>
-<h1>Cupons</h1>
-</main>
+<body data-page="06-marketing/01-cupons/">
+
+<div class="pl-app">
+  <!-- Menu principal (vira gaveta abaixo de 768px) -->
+  <aside class="pl-app-sidebar" id="appNav" aria-label="Menu principal">
+    <div class="pl-app-brand">
+      <a href="../../01-inicio/index.html" aria-label="Proluno — Início"><span class="pl-logo">Prol<span class="pl-logo-dots"><i class="d-teal"></i><i class="d-pink"></i><i class="d-orange"></i><i class="d-blue"></i></span><span class="pl-logo-accent">uno.</span></span></a>
+      <button class="pl-icon-btn pl-icon-btn--close pl-drawer-close" type="button" data-nav-close aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+    </div>
+    <nav class="pl-nav" id="appNavList"></nav>
+  </aside>
+  <div class="pl-backdrop" id="navBackdrop" data-nav-close></div>
+
+  <div class="pl-app-main">
+    <header class="pl-mobile-topbar">
+      <button class="pl-menu-toggle" type="button" id="navOpen" aria-label="Abrir menu" aria-controls="appNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-menu"/></svg></button>
+      <span class="pl-logo">Prol<span class="pl-logo-dots"><i class="d-teal"></i><i class="d-pink"></i><i class="d-orange"></i><i class="d-blue"></i></span><span class="pl-logo-accent">uno.</span></span>
+      <button class="pl-header-btn" type="button" aria-label="Notificações, 10 novas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bell"/></svg><span class="pl-count-dot">10</span></button>
+    </header>
+    <header class="pl-app-header">
+      <button class="pl-header-btn" type="button" aria-label="Notificações, 10 novas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bell"/></svg><span class="pl-count-dot">10</span></button>
+      <a class="pl-user-btn" href="../../08-configuracoes/01-editar-perfil/index.html" aria-label="Meu perfil"><span class="pl-avatar pl-avatar--sm pl-avatar--orange">JF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-chevron-down"/></svg></a>
+    </header>
+
+    <main class="pl-page pl-app-content pl-has-action-bar">
+      <div class="pl-stack">
+        <div class="cp-head">
+          <div class="pl-title-row">
+            <h1 class="pl-page-title">Cupons de desconto</h1>
+            <div class="pl-title-actions is-desktop">
+              <button class="pl-btn pl-btn--primary" type="button" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-plus"/></svg>Novo cupom</button>
+            </div>
+          </div>
+          <p class="pl-page-lead">Crie e gerencie cupons para promover seus produtos e aumentar as vendas.</p>
+        </div>
+
+        <div class="pl-stack pl-stack--sm">
+          <div class="pl-toolbar" id="toolbar">
+            <label class="pl-input pl-toolbar-search" id="searchBox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="search" placeholder="Pesquisar por nome ou status" autocomplete="off" aria-label="Pesquisar por nome ou status">
+              <button class="pl-input-clear" type="button" id="searchClear" aria-label="Limpar busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+            </label>
+          </div>
+          <div id="results" aria-live="polite"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Ação principal no mobile -->
+<div class="pl-action-bar">
+  <button class="pl-btn pl-btn--primary" type="button" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-plus"/></svg>Novo cupom</button>
+</div>
+
+<!-- Ações da linha -->
+<div class="pl-menu pl-menu-pop" id="rowMenu" role="menu" hidden>
+  <button class="pl-menu-item" type="button" role="menuitem" data-act="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-edit"/></svg>Editar</button>
+  <button class="pl-menu-item" type="button" role="menuitem" data-act="toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-zap"/></svg><span>Inativar</span></button>
+</div>
+
+<!-- Novo / editar cupom -->
+<div class="pl-dialog-layer" id="couponModal" aria-hidden="true">
+  <div class="pl-modal cp-modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="pl-modal-head">
+      <h2 class="pl-modal-title" id="mTitle">Novo cupom de desconto</h2>
+      <button class="pl-icon-btn pl-icon-btn--close" type="button" data-modal-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+    </div>
+    <form class="cp-form" id="couponForm" novalidate>
+      <div class="pl-field">
+        <label for="fName">Nome do cupom <span class="pl-required">*</span></label>
+        <div class="pl-input"><input id="fName" type="text" placeholder="Nome do cupom" autocomplete="off"></div>
+      </div>
+      <div class="pl-field">
+        <label for="fStatus">Status <span class="pl-required">*</span></label>
+        <div class="pl-select-wrap cp-select">
+          <select class="pl-select cp-native" id="fStatus"><option value="1">Ativo</option><option value="0">Inativo</option></select>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </div>
+      </div>
+      <div class="pl-field">
+        <label for="fValue">Valor <span class="pl-required">*</span></label>
+        <div class="pl-input cp-value-field">
+          <input id="fValue" type="number" min="0" step="0.01" placeholder="99.99">
+          <div class="pl-segmented" role="radiogroup" aria-label="Tipo de desconto">
+            <button class="pl-segment" type="button" role="radio" data-kind="fixed" aria-label="Valor fixo">$</button>
+            <button class="pl-segment" type="button" role="radio" data-kind="percent" aria-label="Porcentagem">%</button>
+          </div>
+        </div>
+        <span class="pl-hint">Porcentagem do preço total ou valor fixo.</span>
+      </div>
+      <div class="pl-field">
+        <label for="fMax">Quantidade máxima <span class="pl-required">*</span></label>
+        <div class="pl-input"><input id="fMax" type="number" min="0" step="1"></div>
+      </div>
+      <div class="pl-field">
+        <label for="fStart">Data inicial <span class="pl-required">*</span></label>
+        <div class="pl-input"><input id="fStart" type="date"></div>
+      </div>
+      <div class="pl-field">
+        <label for="fEnd">Data final <span class="pl-required">*</span></label>
+        <div class="pl-input"><input id="fEnd" type="date"></div>
+      </div>
+      <div class="pl-field is-full">
+        <label id="fProductsLabel">Produtos</label>
+        <div class="cp-ms" id="ms">
+          <button class="pl-select" type="button" id="msBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fProductsLabel msText"><span id="msText">Escolha os produtos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="pl-multiselect-panel" id="msPanel" hidden>
+            <div class="pl-multiselect-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg><input id="msSearch" placeholder="Buscar produto" aria-label="Buscar produto" autocomplete="off"></div>
+            <div class="pl-multiselect-options" id="msOptions"></div>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="pl-modal-actions">
+      <button class="pl-btn pl-btn--secondary pl-btn--modal" type="button" data-modal-close>Cancelar</button>
+      <button class="pl-btn pl-btn--primary pl-btn--modal" type="button" id="mOk">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<div class="pl-toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="../../assets/app-shell.js"></script>
+<script>
+(function () {
+  var S = window.PLShell, icon = S.icon, esc = S.esc, norm = S.norm, plural = S.plural, toast = S.toast;
+
+  var PRODUCTS = ['Preparatório Farmácia para Concursos e Residências', 'Direito Constitucional na Prática', 'Festival das Imparáveis', 'Treino Discursivas',
+    'Direito Constitucional para Iniciantes', 'Gold Face', 'A Verdadeira Harmonia', 'Além do Óbvio', 'Presets - Posts Incríveis', 'Imagem de Influência',
+    'Mentoria Imparável', 'Direitos e Garantias Fundamentais em Questões', 'Controle de Constitucionalidade na Prática', 'Mentoria Imparável + Bônus',
+    'Turma Além do Óbvio + Bônus', 'Aprova Concursos', 'Oficial de Justiça - TJCE 2026', 'Blusa Aulão GCM', 'Gravação Aulão GCM', 'AULÃO GCM',
+    'Cronograma', 'Nebulosa', 'Sunshine', 'Star', 'Galaxy', 'Universe', 'Aurora - Teste', 'Curso Intermediário', 'Aurora Proluno', 'Teste de Produto',
+    'Curso Exemplo', 'IA para Iniciantes'];
+
+  /* Cupons da conta (mesmos dados da tela anterior) */
+  var coupons = [
+    { id: 1, name: 'testeall', kind: 'percent', value: 50, products: 1, start: '2026-11-27', end: '2026-11-29', uses: 0, max: 4, revenue: 0, active: true },
+    { id: 2, name: 'teste', kind: 'percent', value: 50, products: 19, start: '2026-08-27', end: '2050-08-29', uses: 0, max: 142, revenue: 0, active: true },
+    { id: 3, name: 'combo', kind: 'percent', value: 60, products: 1, start: '2026-08-20', end: '2026-08-30', uses: 0, max: 8, revenue: 0, active: true },
+    { id: 4, name: 'monetario', kind: 'fixed', value: 2, products: 0, start: '2026-03-05', end: '2029-03-05', uses: 0, max: 500, revenue: 0, active: true },
+    { id: 5, name: 'testecupom', kind: 'percent', value: 10, products: 4, start: '2026-08-12', end: '2029-03-05', uses: 0, max: 488, revenue: 0, active: true },
+    { id: 6, name: 'cartao', kind: 'fixed', value: 5, products: 1, start: '2026-01-14', end: '2026-01-16', uses: 0, max: 8, revenue: 0, active: true },
+    { id: 7, name: 'teste correção cupom', kind: 'percent', value: 13, products: 0, start: '2026-01-05', end: '2026-01-26', uses: 0, max: 20, revenue: 0, active: true },
+    { id: 8, name: 'testeteste', kind: 'percent', value: 50, products: 9, start: '2026-06-22', end: '2027-06-19', uses: 0, max: 2, revenue: 0, active: true }
+  ];
+  coupons.forEach(function (c) { c.selected = PRODUCTS.slice(0, c.products); });
+  function byId(id) { for (var i = 0; i < coupons.length; i++) if (coupons[i].id === id) return coupons[i]; }
+
+  function money(v) { return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function discount(c) { return c.kind === 'percent' ? String(c.value).replace('.', ',') + '%' : money(c.value); }
+  function br(d) { var p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function statusTag(c) { return c.active ? '<span class="pl-status pl-status--ativo">Ativo</span>' : '<span class="pl-status pl-status--neutro">Inativo</span>'; }
+  function menuBtn(c) { return '<button class="pl-icon-btn" type="button" data-menu="' + c.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Ações de ' + esc(c.name) + '">' + icon('more') + '</button>'; }
+
+  /* ---------- Lista ---------- */
+  var state = { q: '' };
+  var results = document.getElementById('results');
+  var mobile = window.matchMedia('(max-width: 768px)');
+
+  function visible() {
+    var q = norm(state.q);
+    return coupons.filter(function (c) { return !q || norm(c.name).indexOf(q) >= 0 || norm(c.active ? 'ativo' : 'inativo').indexOf(q) === 0; });
+  }
+
+  function rowHtml(c) {
+    var pct = c.max ? Math.min(100, Math.round(c.uses / c.max * 100)) : 0;
+    return '<tr' + (c.active ? '' : ' class="cp-row-off"') + '><td><span class="cp-name" title="' + esc(c.name) + '">' + esc(c.name) + '</span></td>' +
+      '<td><span class="cp-value cp-num">' + discount(c) + '</span></td>' +
+      '<td class="cp-num">' + plural(c.products, 'produto', 'produtos') + '</td>' +
+      '<td><span class="cp-num">' + br(c.start) + '</span><span class="pl-cell-sub cp-num">até ' + br(c.end) + '</span></td>' +
+      '<td class="cp-uses"><span class="cp-num">' + c.uses + ' de ' + c.max + '</span><div class="pl-progress pl-progress--sm" aria-hidden="true"><span style="width:' + pct + '%"></span></div></td>' +
+      '<td><span class="pl-cell-amount">' + money(c.revenue) + '</span></td>' +
+      '<td>' + statusTag(c) + '</td>' +
+      '<td class="is-right">' + menuBtn(c) + '</td></tr>';
+  }
+
+  function cardHtml(c) {
+    return '<article class="cp-card"><div class="cp-card-top"><div><h3 class="cp-card-title">' + esc(c.name) + '</h3>' + statusTag(c) + '</div>' + menuBtn(c) + '</div>' +
+      '<dl class="cp-card-grid"><div><dt>Desconto</dt><dd>' + discount(c) + '</dd></div><div><dt>Produtos</dt><dd>' + c.products + '</dd></div>' +
+      '<div><dt>Usos</dt><dd>' + c.uses + ' de ' + c.max + '</dd></div><div><dt>Faturamento</dt><dd>' + money(c.revenue) + '</dd></div></dl>' +
+      '<p class="cp-card-period">Válido de ' + br(c.start) + ' até ' + br(c.end) + '</p></article>';
+  }
+
+  function render() {
+    closeMenu();
+    var list = visible();
+    if (!list.length) {
+      results.innerHTML = '<div class="pl-empty pl-empty--dashed"><div class="pl-empty-icon">' + icon('search', '', 1.8) + '</div>' +
+        '<h3 class="pl-empty-title">Nenhum cupom encontrado</h3><p class="pl-empty-text">Confira o nome digitado ou pesquise por status (ativo ou inativo).</p></div>';
+      return;
+    }
+    var body = mobile.matches
+      ? '<div class="cp-cards">' + list.map(cardHtml).join('') + '</div>'
+      : '<div class="pl-table-wrap"><table class="pl-table cp-table"><thead><tr><th>Nome</th><th>Valor</th><th>Produtos</th><th>Período</th><th>Usos</th><th>Faturamento</th><th>Status</th><th class="is-right"><span class="pl-sr-only">Ações</span></th></tr></thead><tbody>' +
+        list.map(rowHtml).join('') + '</tbody></table></div>';
+    var pager = '<div class="cp-footer"><nav class="pl-pagination" aria-label="Paginação">' +
+      '<button class="pl-page-btn pl-page-btn--nav" type="button" disabled aria-label="Página anterior">' + icon('chevron-left') + '</button>' +
+      '<button class="pl-page-btn is-active" type="button" aria-current="page">1</button>' +
+      '<button class="pl-page-btn pl-page-btn--nav" type="button" disabled aria-label="Próxima página">' + icon('chevron-right') + '</button></nav></div>';
+    results.innerHTML = '<p class="cp-count"><strong>' + plural(list.length, 'cupom', 'cupons') + '</strong></p>' + body + pager;
+  }
+  if (mobile.addEventListener) mobile.addEventListener('change', render); else mobile.addListener(render);
+
+  /* Busca por nome ou status */
+  var search = document.getElementById('search'), searchBox = document.getElementById('searchBox');
+  search.addEventListener('input', function () { state.q = search.value; searchBox.classList.toggle('has-value', !!search.value); render(); });
+  document.getElementById('searchClear').addEventListener('click', function (e) { e.preventDefault(); search.value = ''; state.q = ''; searchBox.classList.remove('has-value'); render(); search.focus(); });
+
+  /* Toolbar fixa no mobile ganha borda quando gruda no topo */
+  var toolbar = document.getElementById('toolbar');
+  window.addEventListener('scroll', function () { toolbar.classList.toggle('is-stuck', mobile.matches && toolbar.getBoundingClientRect().top <= 57); }, { passive: true });
+
+  /* ---------- Menu de ações ---------- */
+  var menu = document.getElementById('rowMenu'), menuFor = null, menuBtnEl = null;
+  function closeMenu() { if (menu.hidden) return; menu.hidden = true; if (menuBtnEl) menuBtnEl.setAttribute('aria-expanded', 'false'); menuFor = null; }
+  function openMenu(btn) {
+    menuFor = +btn.getAttribute('data-menu'); menuBtnEl = btn; btn.setAttribute('aria-expanded', 'true');
+    menu.querySelector('[data-act="toggle"] span').textContent = byId(menuFor).active ? 'Inativar' : 'Ativar';
+    menu.hidden = false;
+    var r = btn.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    var top = r.bottom + 6; if (top + h > window.innerHeight - 8) top = r.top - h - 6;
+    menu.style.top = Math.max(8, top) + 'px'; menu.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + 'px';
+    menu.querySelector('.pl-menu-item').focus();
+  }
+  window.addEventListener('resize', closeMenu); window.addEventListener('scroll', closeMenu, true);
+  menu.addEventListener('click', function (e) {
+    var it = e.target.closest('[data-act]'); if (!it) return;
+    var c = byId(menuFor), btn = menuBtnEl; closeMenu();
+    if (!c) return;
+    if (it.getAttribute('data-act') === 'edit') openModal(c, btn);
+    else {
+      c.active = !c.active; render(); toast(c.active ? 'Cupom ativado!' : 'Cupom inativado!');
+      var again = results.querySelector('[data-menu="' + c.id + '"]'); if (again) again.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-menu]');
+    if (t) { e.stopPropagation(); if (menuFor === +t.getAttribute('data-menu') && !menu.hidden) closeMenu(); else openMenu(t); return; }
+    if (!menu.hidden && !menu.contains(e.target)) closeMenu();
+  });
+
+  /* ---------- Novo / editar cupom ---------- */
+  var modal = document.getElementById('couponModal'), ok = document.getElementById('mOk'), lastFocus = null, editing = null, kind = 'fixed', chosen = [];
+  var f = { name: document.getElementById('fName'), value: document.getElementById('fValue'), max: document.getElementById('fMax'),
+    start: document.getElementById('fStart'), end: document.getElementById('fEnd'), status: document.getElementById('fStatus') };
+  var segs = modal.querySelectorAll('[data-kind]');
+  function setKind(k) { kind = k; segs.forEach(function (s) { var on = s.getAttribute('data-kind') === k; s.classList.toggle('is-active', on); s.setAttribute('aria-checked', on); }); }
+  segs.forEach(function (s) { s.addEventListener('click', function () { setKind(s.getAttribute('data-kind')); }); });
+
+  function openModal(c, from) {
+    editing = c || null; lastFocus = from || document.activeElement;
+    document.getElementById('mTitle').textContent = c ? 'Editar cupom de desconto' : 'Novo cupom de desconto';
+    ok.textContent = c ? 'Salvar' : 'Adicionar';
+    f.name.value = c ? c.name : ''; f.value.value = c ? c.value : ''; f.max.value = c ? c.max : '';
+    f.start.value = c ? c.start : ''; f.end.value = c ? c.end : ''; f.status.value = c && !c.active ? '0' : '1';
+    setKind(c ? c.kind : 'fixed'); chosen = c ? c.selected.slice() : []; msSync(); msClose();
+    modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
+    f.name.focus();
+  }
+  function closeModal() {
+    msClose(); modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); editing = null;
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-new]').forEach(function (b) { b.addEventListener('click', function () { openModal(null, b); }); });
+  modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('[data-modal-close]')) closeModal(); });
+  ok.addEventListener('click', function () { var was = !!editing; closeModal(); toast(was ? 'Cupom atualizado!' : 'Cupom adicionado!'); });
+
+  /* Produtos: MultiSelect com busca */
+  var ms = document.getElementById('ms'), msBtn = document.getElementById('msBtn'), msPanel = document.getElementById('msPanel'),
+    msSearch = document.getElementById('msSearch'), msOptions = document.getElementById('msOptions'), msText = document.getElementById('msText');
+  function msSync() {
+    msText.textContent = !chosen.length ? 'Escolha os produtos' : chosen.length === 1 ? chosen[0] : plural(chosen.length, 'produto selecionado', 'produtos selecionados');
+    msText.classList.toggle('has-value', chosen.length > 0);
+  }
+  function msRender() {
+    var q = norm(msSearch.value), list = PRODUCTS.filter(function (p) { return !q || norm(p).indexOf(q) >= 0; });
+    msOptions.innerHTML = list.length ? list.map(function (p) {
+      return '<label class="pl-multiselect-option"><input class="pl-check" type="checkbox" value="' + esc(p) + '"' + (chosen.indexOf(p) >= 0 ? ' checked' : '') + '><span>' + esc(p) + '</span></label>';
+    }).join('') : '<div class="cp-ms-empty">Nenhum produto encontrado</div>';
+  }
+  function msOpen() { msSearch.value = ''; msRender(); msPanel.hidden = false; msBtn.classList.add('is-open'); msBtn.setAttribute('aria-expanded', 'true'); msSearch.focus(); }
+  function msClose() { if (msPanel.hidden) return; msPanel.hidden = true; msBtn.classList.remove('is-open'); msBtn.setAttribute('aria-expanded', 'false'); }
+  msBtn.addEventListener('click', function () { if (msPanel.hidden) msOpen(); else msClose(); });
+  msSearch.addEventListener('input', msRender);
+  msOptions.addEventListener('change', function (e) {
+    var p = e.target.value, i = chosen.indexOf(p);
+    if (e.target.checked && i < 0) chosen.push(p); else if (!e.target.checked && i >= 0) chosen.splice(i, 1);
+    msSync();
+  });
+  document.addEventListener('click', function (e) { if (!msPanel.hidden && !ms.contains(e.target)) msClose(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!menu.hidden) { closeMenu(); if (menuBtnEl) menuBtnEl.focus(); return; }
+    if (!msPanel.hidden) { msClose(); msBtn.focus(); return; }
+    if (modal.classList.contains('is-open')) closeModal();
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
