@@ -10,11 +10,32 @@
 <style>
   .cp-head .pl-page-lead { max-width: 720px; margin: 10px 0 0; font-size: 16px; }
 
+  /* Totais */
+  .cp-metrics .pl-metric { flex: 1 1 0; }
+
+  /* Filtros: Selects nativos com o chevron do Design System */
+  .cp-toolbar-end { flex: 1 1 520px; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+  .cp-filter { flex: 1 1 150px; min-width: 0; max-width: 190px; }
+  .cp-filter--sm { max-width: 170px; }
+  .cp-filter--lg { flex-basis: 200px; max-width: 260px; }
+  .cp-filter select { appearance: none; -webkit-appearance: none; padding-right: 36px; overflow: hidden; color: var(--ink-body); white-space: nowrap; text-overflow: ellipsis; }
+  .cp-filter select.is-set { border-color: var(--primary); background: var(--primary-selected); color: var(--primary-ink-strong); font-weight: 600; }
+  .cp-filter > svg { position: absolute; top: 50%; right: 12px; width: 15px; height: 15px; color: var(--ink-faint); transform: translateY(-50%); pointer-events: none; }
+  .cp-range { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 14px; border: 1px solid var(--line-soft); border-radius: var(--radius-10); background: var(--bg-subtle); }
+  .cp-range[hidden], .cp-active[hidden] { display: none; }
+  .cp-range-label { font-size: 13.5px; font-weight: 600; color: var(--ink-body); }
+  .cp-range-sep { font-size: 13.5px; color: var(--ink-muted); }
+  .cp-range .pl-input { width: 170px; padding-top: 8px; padding-bottom: 8px; }
+  .cp-range .pl-input input { font-size: 13.5px; color: var(--ink); }
+  .cp-active { display: flex; align-items: flex-start; gap: 16px; }
+  .cp-clear { flex-shrink: 0; padding: 6px 0 0; border: 0; background: none; font-family: var(--font-sans); font-size: 13px; cursor: pointer; }
+
   .cp-count { margin: 0 0 12px; font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
   .cp-count strong { font-weight: 600; color: var(--ink-heading); }
   .cp-footer { display: flex; justify-content: center; margin-top: 20px; }
 
   /* Tabela */
+  .cp-table-wrap { position: relative; }
   .cp-table td { padding-top: 14px; padding-bottom: 14px; }
   .cp-table th:first-child { width: 24%; }
   .cp-name { display: block; max-width: 260px; overflow: hidden; font-weight: 600; color: var(--ink-heading); white-space: nowrap; text-overflow: ellipsis; }
@@ -61,6 +82,18 @@
 
   @media (max-width: 768px) {
     .cp-head .pl-page-lead { font-size: 14.5px; }
+    .cp-toolbar-end { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; }
+    .cp-filter { flex: 0 0 auto; width: 170px; max-width: none; }
+    .cp-filter--lg { width: 220px; }
+    .cp-filter select { font-size: 16px; }
+    .cp-metrics .pl-metric-value { font-size: 17px; white-space: nowrap; }
+    .cp-range { gap: 8px; }
+    .cp-range-label { width: 100%; }
+    .cp-range .pl-input { flex: 1 1 0; width: auto; min-width: 0; }
+    .cp-range .pl-input input { font-size: 16px; }
+    .cp-active { flex-direction: column; gap: 8px; }
+    .cp-active .pl-active-filters { flex-direction: column; gap: 8px; }
+    .cp-clear { padding: 0; }
     .cp-modal { align-self: flex-end; max-width: none; max-height: 92vh; border-radius: var(--radius-16) var(--radius-16) 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
     #couponModal { padding: 0; align-items: flex-end; }
     .cp-form { grid-template-columns: 1fr; }
@@ -105,6 +138,13 @@
           <p class="pl-page-lead">Crie e gerencie cupons para promover seus produtos e aumentar as vendas.</p>
         </div>
 
+        <!-- Totais (acompanham os filtros) -->
+        <section class="pl-metrics pl-metrics--split cp-metrics" aria-label="Totais dos cupons">
+          <div class="pl-metric"><span class="pl-metric-icon pl-metric-icon--orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wallet"/></svg></span><div><div class="pl-metric-value" id="mRevenue">R$ 0,00</div><div class="pl-metric-label">Total de faturamento</div></div></div>
+          <div class="pl-metric"><span class="pl-metric-icon pl-metric-icon--blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-receipt"/></svg></span><div><div class="pl-metric-value" id="mCount">0</div><div class="pl-metric-label">Total de cupons</div></div></div>
+          <div class="pl-metric"><span class="pl-metric-icon pl-metric-icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-trending"/></svg></span><div><div class="pl-metric-value" id="mUses">0</div><div class="pl-metric-label">Total de usos</div></div></div>
+        </section>
+
         <div class="pl-stack pl-stack--sm">
           <div class="pl-toolbar" id="toolbar">
             <label class="pl-input pl-toolbar-search" id="searchBox">
@@ -112,6 +152,48 @@
               <input type="search" id="search" placeholder="Pesquisar por nome ou status" autocomplete="off" aria-label="Pesquisar por nome ou status">
               <button class="pl-input-clear" type="button" id="searchClear" aria-label="Limpar busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
             </label>
+            <div class="pl-toolbar-end cp-toolbar-end">
+              <div class="pl-select-wrap cp-filter">
+                <select class="pl-select" id="fPeriod" aria-label="Período">
+                  <option value="">Todo o período</option>
+                  <option value="today">Válidos hoje</option>
+                  <option value="30">Últimos 30 dias</option>
+                  <option value="90">Últimos 90 dias</option>
+                  <option value="year">Este ano</option>
+                  <option value="custom">Personalizado</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </div>
+              <div class="pl-select-wrap cp-filter cp-filter--sm">
+                <select class="pl-select" id="fState" aria-label="Status">
+                  <option value="">Todos os status</option>
+                  <option value="1">Ativos</option>
+                  <option value="0">Inativos</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </div>
+              <div class="pl-select-wrap cp-filter cp-filter--lg">
+                <select class="pl-select" id="fProduct" aria-label="Produto"><option value="">Todos os produtos</option></select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Período personalizado -->
+          <div class="cp-range" id="range" hidden>
+            <span class="cp-range-label">Válidos entre</span>
+            <label class="pl-input"><input type="date" id="fFrom" aria-label="Data inicial do período"></label>
+            <span class="cp-range-sep">e</span>
+            <label class="pl-input"><input type="date" id="fTo" aria-label="Data final do período"></label>
+          </div>
+
+          <!-- Filtros aplicados -->
+          <div class="cp-active" id="active" hidden>
+            <div class="pl-active-filters">
+              <span class="pl-active-filters-label">Filtrar por:</span>
+              <div class="pl-active-filters-tags" id="activeTags"></div>
+            </div>
+            <button class="pl-link pl-link--muted cp-clear" type="button" id="clearFilters">Limpar filtros</button>
           </div>
           <div id="results" aria-live="polite"></div>
         </div>
@@ -226,13 +308,54 @@
   function menuBtn(c) { return '<button class="pl-icon-btn" type="button" data-menu="' + c.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Ações de ' + esc(c.name) + '">' + icon('more') + '</button>'; }
 
   /* ---------- Lista ---------- */
-  var state = { q: '' };
+  var state = { q: '', period: '', from: '', to: '', status: '', product: '' };
   var results = document.getElementById('results');
   var mobile = window.matchMedia('(max-width: 768px)');
+  var TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function daysAgo(n) { var d = new Date(TODAY); d.setDate(d.getDate() - n); return iso(d); }
+
+  /* Período: o cupom entra quando a validade dele cruza o intervalo escolhido */
+  var PERIODS = { today: 'Válidos hoje', '30': 'Últimos 30 dias', '90': 'Últimos 90 dias', year: 'Este ano', custom: 'Personalizado' };
+  function periodRange() {
+    var t = iso(TODAY);
+    if (state.period === 'today') return [t, t];
+    if (state.period === '30') return [daysAgo(30), t];
+    if (state.period === '90') return [daysAgo(90), t];
+    if (state.period === 'year') return [TODAY.getFullYear() + '-01-01', TODAY.getFullYear() + '-12-31'];
+    if (state.period === 'custom' && (state.from || state.to)) return [state.from || '0000-01-01', state.to || '9999-12-31'];
+    return null;
+  }
 
   function visible() {
-    var q = norm(state.q);
-    return coupons.filter(function (c) { return !q || norm(c.name).indexOf(q) >= 0 || norm(c.active ? 'ativo' : 'inativo').indexOf(q) === 0; });
+    var q = norm(state.q), r = periodRange();
+    return coupons.filter(function (c) {
+      return (!q || norm(c.name).indexOf(q) >= 0 || norm(c.active ? 'ativo' : 'inativo').indexOf(q) === 0) &&
+        (!state.status || String(+c.active) === state.status) &&
+        (!state.product || c.selected.indexOf(state.product) >= 0) &&
+        (!r || (c.start <= r[1] && c.end >= r[0]));
+    });
+  }
+
+  /* Totais e filtros aplicados */
+  function renderSummary(list) {
+    document.getElementById('mRevenue').textContent = money(list.reduce(function (s, c) { return s + c.revenue; }, 0));
+    document.getElementById('mCount').textContent = list.length;
+    document.getElementById('mUses').textContent = list.reduce(function (s, c) { return s + c.uses; }, 0);
+
+    var chips = [];
+    if (state.period && (state.period !== 'custom' || state.from || state.to)) {
+      var label = state.period === 'custom' ? (state.from ? br(state.from) : '…') + ' a ' + (state.to ? br(state.to) : '…') : PERIODS[state.period];
+      chips.push(['period', 'Período:', label]);
+    }
+    if (state.status) chips.push(['status', 'Status:', state.status === '1' ? 'Ativos' : 'Inativos']);
+    if (state.product) chips.push(['product', 'Produto:', state.product]);
+    document.getElementById('activeTags').innerHTML = chips.map(function (c) {
+      return '<span class="pl-filter-chip"><span class="pl-filter-chip-label">' + c[1] + '</span><span class="pl-filter-chip-value">' + esc(c[2]) + '</span>' +
+        '<button type="button" data-clear="' + c[0] + '" aria-label="Remover filtro ' + esc(c[1].replace(':', '')) + '">' + icon('x') + '</button></span>';
+    }).join('');
+    document.getElementById('active').hidden = !chips.length;
+    fPeriod.classList.toggle('is-set', !!state.period); fState.classList.toggle('is-set', !!state.status); fProduct.classList.toggle('is-set', !!state.product);
   }
 
   function rowHtml(c) {
@@ -257,14 +380,15 @@
   function render() {
     closeMenu();
     var list = visible();
+    renderSummary(list);
     if (!list.length) {
       results.innerHTML = '<div class="pl-empty pl-empty--dashed"><div class="pl-empty-icon">' + icon('search', '', 1.8) + '</div>' +
-        '<h3 class="pl-empty-title">Nenhum cupom encontrado</h3><p class="pl-empty-text">Confira o nome digitado ou pesquise por status (ativo ou inativo).</p></div>';
+        '<h3 class="pl-empty-title">Nenhum cupom encontrado</h3><p class="pl-empty-text">Confira o nome digitado ou mude os filtros de período, status e produto.</p></div>';
       return;
     }
     var body = mobile.matches
       ? '<div class="cp-cards">' + list.map(cardHtml).join('') + '</div>'
-      : '<div class="pl-table-wrap"><table class="pl-table cp-table"><thead><tr><th>Nome</th><th>Valor</th><th>Produtos</th><th>Período</th><th>Usos</th><th>Faturamento</th><th>Status</th><th class="is-right"><span class="pl-sr-only">Ações</span></th></tr></thead><tbody>' +
+      : '<div class="pl-table-wrap cp-table-wrap"><table class="pl-table cp-table"><thead><tr><th>Nome</th><th>Valor</th><th>Produtos</th><th>Período</th><th>Usos</th><th>Faturamento</th><th>Status</th><th class="is-right"><span class="pl-sr-only">Ações</span></th></tr></thead><tbody>' +
         list.map(rowHtml).join('') + '</tbody></table></div>';
     var pager = '<div class="cp-footer"><nav class="pl-pagination" aria-label="Paginação">' +
       '<button class="pl-page-btn pl-page-btn--nav" type="button" disabled aria-label="Página anterior">' + icon('chevron-left') + '</button>' +
@@ -278,6 +402,30 @@
   var search = document.getElementById('search'), searchBox = document.getElementById('searchBox');
   search.addEventListener('input', function () { state.q = search.value; searchBox.classList.toggle('has-value', !!search.value); render(); });
   document.getElementById('searchClear').addEventListener('click', function (e) { e.preventDefault(); search.value = ''; state.q = ''; searchBox.classList.remove('has-value'); render(); search.focus(); });
+
+  /* Filtros de período, status e produto */
+  var fPeriod = document.getElementById('fPeriod'), fState = document.getElementById('fState'), fProduct = document.getElementById('fProduct'),
+    fFrom = document.getElementById('fFrom'), fTo = document.getElementById('fTo'), range = document.getElementById('range');
+  fProduct.innerHTML += PRODUCTS.map(function (p) { return '<option>' + esc(p) + '</option>'; }).join('');
+  fPeriod.addEventListener('change', function () {
+    state.period = fPeriod.value; range.hidden = state.period !== 'custom';
+    if (state.period === 'custom') fFrom.focus();
+    render();
+  });
+  function syncRange() {
+    if (fFrom.value && fTo.value && fFrom.value > fTo.value) { var t = fFrom.value; fFrom.value = fTo.value; fTo.value = t; }
+    state.from = fFrom.value; state.to = fTo.value; render();
+  }
+  fFrom.addEventListener('change', syncRange); fTo.addEventListener('change', syncRange);
+  fState.addEventListener('change', function () { state.status = fState.value; render(); });
+  fProduct.addEventListener('change', function () { state.product = fProduct.value; render(); });
+  function clearFilter(k) {
+    if (k === 'period') { state.period = state.from = state.to = ''; fPeriod.value = fFrom.value = fTo.value = ''; range.hidden = true; }
+    if (k === 'status') { state.status = ''; fState.value = ''; }
+    if (k === 'product') { state.product = ''; fProduct.value = ''; }
+  }
+  document.getElementById('activeTags').addEventListener('click', function (e) { var b = e.target.closest('[data-clear]'); if (b) { clearFilter(b.getAttribute('data-clear')); render(); } });
+  document.getElementById('clearFilters').addEventListener('click', function () { ['period', 'status', 'product'].forEach(clearFilter); render(); });
 
   /* Toolbar fixa no mobile ganha borda quando gruda no topo */
   var toolbar = document.getElementById('toolbar');
