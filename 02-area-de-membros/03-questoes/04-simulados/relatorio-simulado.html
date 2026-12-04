@@ -253,12 +253,11 @@
   /* ─── MAIN CONTENT ─── */
   main { flex: 1 1 auto; padding: 56px 15% 60px; }
 
+  /* Título com seta de voltar à esquerda (mesmo padrão do Hub de Questões) */
   .page-header-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
+    gap: 14px;
     margin-bottom: 18px;
   }
 
@@ -269,25 +268,18 @@
     letter-spacing: -0.01em;
   }
 
-  .btn-voltar {
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: #ffffff;
-    background: none;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 8px;
-    padding: 10px 20px;
-    cursor: pointer;
-    text-decoration: none;
+  .title-back {
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #ffffff;
+    cursor: pointer;
   }
 
-  .btn-voltar:hover { border-color: rgba(255, 255, 255, 0.3); }
-  .btn-voltar svg { width: 15px; height: 15px; }
+  .title-back svg { width: 26px; height: 26px; }
+  .title-back:hover { color: #E8761A; }
 
   .page-subtitle {
     font-size: 16px;
@@ -624,31 +616,32 @@
     margin-bottom: 24px;
   }
 
-  /* ─── QUESTION MODAL ─── */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.6);
+  /* ─── PÁGINA DA QUESTÃO (substitui o relatório ao clicar numa questão) ─── */
+  [hidden] { display: none !important; }
+
+  .q-meta { font-size: 14.5px; color: #9a9a9f; margin: -6px 0 16px; }
+
+  .q-answer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 28px; }
+
+  .q-answer-item {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 24px;
-    z-index: 100;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #cfcfcf;
   }
 
-  .modal-overlay.open { display: flex; }
+  .q-answer-item strong { font-weight: 700; color: #ffffff; }
+  .q-answer-item svg { width: 12px; height: 12px; }
+  .q-answer-item.correta { background-color: rgba(34, 197, 94, 0.15); color: #22C55E; }
+  .q-answer-item.errada { background-color: rgba(239, 68, 68, 0.15); color: #EF4444; }
+  .q-answer-item.correta strong, .q-answer-item.errada strong { color: inherit; }
 
-  .modal-box {
-    width: 100%;
-    max-width: 720px;
-    max-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    background-color: #1e1e20;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    overflow: hidden;
-  }
+  .card.q-card { padding: 0; overflow: hidden; }
 
   .modal-header {
     display: flex;
@@ -656,7 +649,7 @@
     justify-content: space-between;
     gap: 16px;
     border-bottom: 1px solid #2c2c2e;
-    padding: 0 20px;
+    padding: 0 28px;
     flex-shrink: 0;
   }
 
@@ -664,7 +657,10 @@
     display: flex;
     gap: 28px;
     overflow-x: auto;
+    scrollbar-width: none;
   }
+
+  .modal-tabs::-webkit-scrollbar { display: none; }
 
   .modal-tab {
     display: inline-flex;
@@ -686,19 +682,7 @@
 
   .modal-tab.active { color: #E8761A; border-bottom-color: #E8761A; }
 
-  .modal-close {
-    background: none;
-    border: none;
-    color: #9a9a9f;
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 8px;
-  }
-
-  .modal-close:hover { color: #ffffff; }
-  .modal-close svg { width: 18px; height: 18px; }
-
-  .modal-body { padding: 24px; overflow-y: auto; }
+  .modal-body { padding: 28px; }
 
   .modal-pane { display: none; }
   .modal-pane.active { display: block; }
@@ -781,6 +765,9 @@
   .comment-form { display: flex; gap: 12px; align-items: flex-start; }
 
   .comment-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 110px !important;
     flex: 1 1 auto;
     background-color: #242426;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -856,6 +843,48 @@
   .info-icon { display: inline-flex; color: #6d6d72; cursor: help; }
   .info-icon svg { width: 13px; height: 13px; }
 
+  /* Estatísticas (resoluções de todos os alunos do simulado) */
+  .stats-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 24px;
+    border-radius: 10px;
+    background-color: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    color: #93B4F5;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .stats-note svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+  .stats-note strong { font-weight: 700; color: #BFD3FA; }
+
+  .stats-section-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #ffffff; margin-bottom: 12px; }
+
+  .rendimento-legend { display: flex; gap: 20px; font-size: 13px; font-weight: 600; color: #e5e5e5; margin-bottom: 10px; }
+  .rendimento-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .legend-dot.green { background-color: #22C55E; }
+  .legend-dot.red { background-color: #EF4444; }
+
+  .rendimento-bar { display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden; margin-bottom: 28px; background-color: rgba(255, 255, 255, 0.08); }
+  .rendimento-bar .seg-green { background-color: #22C55E; }
+  .rendimento-bar .seg-red { background-color: #EF4444; }
+
+  .alt-bar-row { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .alt-bar-label { font-size: 13px; font-weight: 600; color: #9a9a9f; }
+  .alt-bar-label.is-correct { color: #22C55E; }
+  .alt-bar-track { position: relative; height: 22px; background-color: rgba(255, 255, 255, 0.06); border-radius: 6px; overflow: hidden; }
+  .alt-bar-fill { height: 100%; background-color: #E8761A; border-radius: 6px; }
+  .alt-bar-fill.is-correct { background-color: #22C55E; }
+  .alt-bar-value { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); font-size: 11.5px; font-weight: 700; color: #e5e5e5; }
+
+  .alt-bar-axis { display: grid; grid-template-columns: 56px 1fr; gap: 12px; }
+  .alt-bar-axis-labels { display: flex; justify-content: space-between; font-size: 11px; color: #6d6d72; }
+
   /* Aula */
   .aula-title { font-size: 15px; font-weight: 700; color: #ffffff; margin-bottom: 16px; }
 
@@ -904,6 +933,8 @@
     main { padding: 32px 20px 40px; }
 
     h1.page-title { font-size: 24px; }
+    .page-header-row { gap: 10px; }
+    .title-back svg { width: 22px; height: 22px; }
     .page-subtitle { font-size: 14.5px; margin-bottom: 28px; }
 
     .card { padding: 18px; }
@@ -937,8 +968,8 @@
     .modal-tabs { gap: 14px; }
     .modal-tab { font-size: 12px; gap: 5px; }
     .modal-tab svg { width: 14px; height: 14px; }
-    .modal-close { padding: 6px; }
     .modal-body { padding: 16px; }
+    .alt-bar-row, .alt-bar-axis { grid-template-columns: 44px 1fr; }
   }
 </style>
 </head>
@@ -1024,12 +1055,12 @@
 
   <!-- MAIN -->
   <main>
+   <div id="report-view">
     <div class="page-header-row">
-      <h1 class="page-title">Relatórios Detalhados do Simulado</h1>
-      <a class="btn-voltar" href="index.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Voltar aos simulados
+      <a class="title-back" href="index.html" aria-label="Voltar aos simulados" title="Voltar aos simulados">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       </a>
+      <h1 class="page-title">Relatórios Detalhados do Simulado</h1>
     </div>
     <p class="page-subtitle" id="page-subtitle">Resultado do <strong>Simulado</strong>.</p>
 
@@ -1200,11 +1231,20 @@
       </div>
 
     </div>
-  </main>
+   </div>
 
-  <!-- QUESTION MODAL -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal-box">
+   <!-- PÁGINA DA QUESTÃO -->
+   <section id="question-view" hidden>
+    <div class="page-header-row">
+      <button class="title-back" type="button" onclick="closeQuestionModal()" aria-label="Voltar ao relatório" title="Voltar ao relatório">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <h1 class="page-title" id="q-title">Questão</h1>
+    </div>
+    <p class="q-meta" id="q-meta"></p>
+    <div class="q-answer" id="q-answer"></div>
+
+    <div class="card q-card">
       <div class="modal-header">
         <div class="modal-tabs">
           <button class="modal-tab" data-tab="comentarios" onclick="switchModalTab('comentarios')">
@@ -1215,14 +1255,15 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             Professor
           </button>
+          <button class="modal-tab" data-tab="estatisticas" onclick="switchModalTab('estatisticas')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            Estatísticas
+          </button>
           <button class="modal-tab" data-tab="aula" onclick="switchModalTab('aula')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
             Aula (1)
           </button>
         </div>
-        <button class="modal-close" onclick="closeQuestionModal()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
       </div>
 
       <div class="modal-body">
@@ -1246,11 +1287,15 @@
         <!-- PROFESSOR -->
         <div class="modal-pane" data-pane="professor" id="pane-professor"></div>
 
+        <!-- ESTATÍSTICAS -->
+        <div class="modal-pane" data-pane="estatisticas" id="pane-estatisticas"></div>
+
         <!-- AULA -->
         <div class="modal-pane" data-pane="aula" id="pane-aula"></div>
       </div>
     </div>
-  </div>
+   </section>
+  </main>
 
   <script>
     function openMobileMenu() {
@@ -1365,29 +1410,61 @@
       return resultado.detalhe[currentQuestionIndex];
     }
 
+    /* ─── PÁGINA DA QUESTÃO ───
+       Clicar numa questão troca o relatório pela página dela (endereço #questao-N),
+       então o "voltar" do navegador e o link direto funcionam. */
+    const STATUS_TEXTO = { correta: 'Acertou', errada: 'Errou', 'nao-respondida': 'Não respondeu' };
+    let cameFromReport = false;
+
     function openQuestionModal(index) {
-      currentQuestionIndex = index;
-      document.getElementById('modal-overlay').classList.add('open');
-      switchModalTab('comentarios');
+      location.hash = 'questao-' + (index + 1);
     }
 
     function closeQuestionModal() {
-      document.getElementById('modal-overlay').classList.remove('open');
+      if (cameFromReport && history.length > 1) history.back();
+      else location.hash = '';
     }
 
-    document.getElementById('modal-overlay').addEventListener('click', (e) => {
-      if (e.target.id === 'modal-overlay') closeQuestionModal();
-    });
+    function showQuestion(index) {
+      const q = resultado && resultado.detalhe[index];
+      if (!q) { showReport(); return; }
+      currentQuestionIndex = index;
+      document.getElementById('q-title').textContent = `Questão ${q.numero}`;
+      document.getElementById('q-meta').textContent = ['ID ' + q.id, q.materia, q.assunto].filter(Boolean).join(' · ');
+      document.getElementById('q-answer').innerHTML = `
+        <span class="q-answer-item ${q.status}" title="${STATUS_TEXTO[q.status]}">${STATUS_ICON[q.status]}Sua resposta: <strong>${q.selecionada || 'não respondeu'}</strong></span>
+        <span class="q-answer-item">Gabarito: <strong>${q.correta}</strong></span>`;
+      document.title = `Questão ${q.numero} · Relatório do simulado`;
+      document.getElementById('report-view').hidden = true;
+      document.getElementById('question-view').hidden = false;
+      switchModalTab('comentarios');
+      window.scrollTo(0, 0);
+    }
+
+    function showReport() {
+      currentQuestionIndex = null;
+      document.title = 'Relatório Detalhado do Simulado';
+      document.getElementById('question-view').hidden = true;
+      document.getElementById('report-view').hidden = false;
+    }
+
+    function route() {
+      const m = location.hash.match(/^#questao-(\d+)$/);
+      if (m) showQuestion(Number(m[1]) - 1); else showReport();
+    }
+    window.addEventListener('hashchange', () => { cameFromReport = currentQuestionIndex === null; route(); });
 
     function switchModalTab(tab) {
       document.querySelectorAll('.modal-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
       document.querySelectorAll('.modal-pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === tab));
 
+      // No celular as abas rolam para o lado: mantém a aba escolhida visível sem rolar a página
       const activeBtn = document.querySelector(`.modal-tab[data-tab="${tab}"]`);
-      if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (activeBtn) activeBtn.parentElement.scrollLeft = activeBtn.offsetLeft - activeBtn.parentElement.offsetLeft - 16;
 
       if (tab === 'comentarios') renderComments();
       if (tab === 'professor') renderProfessor();
+      if (tab === 'estatisticas') renderEstatisticas();
       if (tab === 'aula') renderAula();
     }
 
@@ -1432,7 +1509,7 @@
             <div class="comment-actions">
               <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14Z"/></svg>Útil</button>
               <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17l-5-5 5-5M4 12h11a4 4 0 0 1 4 4v1"/></svg>Responder</button>
-              <button class="danger" onclick="deleteComment(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>Excluir</button>
+              ${c.mine ? `<button class="danger" onclick="deleteComment(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>Excluir</button>` : ''}
             </div>
           </div>
         `).join('');
@@ -1452,7 +1529,8 @@
       if (!text) return;
       const q = getCurrentQuestion();
       if (!commentsStore[q.numero]) commentsStore[q.numero] = [];
-      commentsStore[q.numero].push({ name: 'Você', avatar: 'JT', time: 'agora', text });
+      // Só os comentários do próprio aluno podem ser excluídos por ele
+      commentsStore[q.numero].push({ name: 'Você', avatar: 'JT', time: 'agora', text, mine: true });
       renderComments();
     }
 
@@ -1506,6 +1584,71 @@
       `;
     }
 
+    /* Estatísticas: resoluções de todos os alunos que fizeram este simulado (dados de exemplo, fixos por questão) */
+    const TOTAL_ALUNOS = 2436;
+
+    function estatisticasDaTurma(q) {
+      const nAlt = (q.alternativas && q.alternativas.length) || 5;
+      const correctIndex = typeof q.correctIndex === 'number' ? q.correctIndex : q.correta.charCodeAt(0) - 65;
+      const responderam = TOTAL_ALUNOS - (40 + (q.numero * 37) % 120);
+      const acertos = Math.round(responderam * (0.42 + ((q.numero * 17) % 40) / 100));
+      const erros = responderam - acertos;
+      // Distribui os erros entre as alternativas incorretas
+      const pesos = Array.from({ length: nAlt }, (_, i) => (i === correctIndex ? 0 : 1 + ((q.numero + i * 5) % 4)));
+      const somaPesos = pesos.reduce((a, b) => a + b, 0);
+      const counts = pesos.map((p) => Math.floor((erros * p) / somaPesos));
+      let resto = erros - counts.reduce((a, b) => a + b, 0);
+      for (let i = 0; resto > 0; i = (i + 1) % nAlt) if (i !== correctIndex) { counts[i]++; resto--; }
+      counts[correctIndex] = acertos;
+      return { responderam, acertos, erros, counts, correctIndex };
+    }
+
+    function renderEstatisticas() {
+      const q = getCurrentQuestion();
+      const { responderam, acertos, erros, counts, correctIndex } = estatisticasDaTurma(q);
+      const fmt = (n) => n.toLocaleString('pt-BR');
+      const pctGreen = responderam ? (acertos / responderam) * 100 : 0;
+
+      const altBars = counts.map((c, i) => {
+        const pct = responderam ? Math.round((c / responderam) * 100) : 0;
+        const ok = i === correctIndex;
+        return `
+          <div class="alt-bar-row">
+            <span class="alt-bar-label ${ok ? 'is-correct' : ''}">Item ${letterFor(i)}</span>
+            <div class="alt-bar-track"><div class="alt-bar-fill ${ok ? 'is-correct' : ''}" style="width:${pct}%"></div><span class="alt-bar-value">${pct}%</span></div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('pane-estatisticas').innerHTML = `
+        <div class="stats-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="11"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Estas estatísticas são referentes às resoluções de <strong>todos os alunos deste simulado</strong>: ${fmt(responderam)} de ${fmt(TOTAL_ALUNOS)} alunos responderam esta questão.</span>
+        </div>
+
+        <p class="stats-section-title">Rendimento</p>
+        <div class="rendimento-legend">
+          <span><span class="legend-dot green"></span>Acertos: ${fmt(acertos)}</span>
+          <span><span class="legend-dot red"></span>Erros: ${fmt(erros)}</span>
+        </div>
+        <div class="rendimento-bar">
+          <div class="seg-green" style="width:${pctGreen}%"></div>
+          <div class="seg-red" style="width:${100 - pctGreen}%"></div>
+        </div>
+
+        <p class="stats-section-title">
+          Respostas por alternativa
+          <span class="info-icon" title="Percentual de alunos deste simulado que marcou cada alternativa. Em verde, a alternativa correta.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="11"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </span>
+        </p>
+        ${altBars}
+        <div class="alt-bar-axis">
+          <span></span>
+          <div class="alt-bar-axis-labels"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
+        </div>
+      `;
+    }
+
     function renderAula() {
       const q = getCurrentQuestion();
       const titulo = q.materia ? `${q.materia} - ${q.assunto} - Aula 01.mp4` : `${q.assunto} - Aula 01.mp4`;
@@ -1518,6 +1661,9 @@
         </div>
       `;
     }
+
+    // Abre direto na questão quando o endereço tem #questao-N
+    route();
   </script>
 
 </body>

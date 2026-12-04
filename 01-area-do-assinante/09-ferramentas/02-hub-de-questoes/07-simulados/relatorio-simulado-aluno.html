@@ -229,32 +229,34 @@
 
   .card-subtitle { font-size: 13.5px; font-weight: 400; color: #71717a; margin-top: -14px; margin-bottom: 24px; }
 
-  /* ─── QUESTION MODAL ─── */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.45);
+  /* ─── PÁGINA DA QUESTÃO (substitui o relatório ao clicar numa questão) ─── */
+  [hidden] { display: none !important; }
+
+  .title-back-btn { display: inline-flex; background: none; border: none; padding: 0; color: #18181b; cursor: pointer; }
+
+  .q-meta { font-size: 14px; color: #71717a; margin: 10px 0 18px 36px; }
+
+  .q-answer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 26px 36px; }
+
+  .q-answer-item {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 24px;
-    z-index: 100;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: #F6F6F7;
+    color: #3f3f46;
   }
 
-  .modal-overlay.open { display: flex; }
+  .q-answer-item strong { font-weight: 700; color: #18181b; }
+  .q-answer-item svg { width: 12px; height: 12px; }
+  .q-answer-item.correta { background-color: rgba(34, 197, 94, 0.15); color: #16803D; }
+  .q-answer-item.errada { background-color: rgba(239, 68, 68, 0.15); color: #DC2626; }
+  .q-answer-item.correta strong, .q-answer-item.errada strong { color: inherit; }
 
-  .modal-box {
-    width: 100%;
-    max-width: 720px;
-    max-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    background-color: #ffffff;
-    border: 1px solid #e4e4e7;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-  }
+  .card.q-card { padding: 0; overflow: hidden; }
 
   .modal-header {
     display: flex;
@@ -262,11 +264,12 @@
     justify-content: space-between;
     gap: 16px;
     border-bottom: 1px solid #ececee;
-    padding: 0 20px;
+    padding: 0 28px;
     flex-shrink: 0;
   }
 
-  .modal-tabs { display: flex; gap: 28px; overflow-x: auto; }
+  .modal-tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+  .modal-tabs::-webkit-scrollbar { display: none; }
 
   .modal-tab {
     display: inline-flex;
@@ -288,11 +291,7 @@
 
   .modal-tab.active { color: #E8761A; border-bottom-color: #E8761A; }
 
-  .modal-close { background: none; border: none; color: #71717a; cursor: pointer; flex-shrink: 0; padding: 8px; }
-  .modal-close:hover { color: #18181b; }
-  .modal-close svg { width: 18px; height: 18px; }
-
-  .modal-body { padding: 24px; overflow-y: auto; }
+  .modal-body { padding: 28px; }
 
   .modal-pane { display: none; }
   .modal-pane.active { display: block; }
@@ -365,6 +364,9 @@
   .comment-form { display: flex; gap: 12px; align-items: flex-start; }
 
   .comment-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 110px !important;
     flex: 1 1 auto;
     background-color: #ffffff;
     border: 1px solid #e4e4e7;
@@ -466,20 +468,25 @@
   .alt-bar-axis { display: grid; grid-template-columns: 56px 1fr; gap: 12px; margin-bottom: 24px; }
   .alt-bar-axis-labels { display: flex; justify-content: space-between; font-size: 11px; color: #a1a1aa; }
 
-  .historico-row {
+  .alt-bar-label.is-correct { color: #16803D; }
+  .alt-bar-fill.is-correct { background-color: #16803D; }
+  .alt-bar-value { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); font-size: 11.5px; font-weight: 700; color: #3f3f46; }
+
+  .stats-note {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid #ececee;
+    padding: 12px 14px;
+    margin-bottom: 24px;
+    border-radius: 10px;
+    background-color: #EFF4FC;
+    color: #2C5EA8;
     font-size: 13.5px;
-    color: #27272a;
+    line-height: 1.5;
   }
 
-  .historico-row:last-child { border-bottom: none; }
-  .historico-row .legend-dot { flex-shrink: 0; }
-  .historico-row .historico-text { flex: 1 1 auto; }
-  .historico-row .historico-date { color: #a1a1aa; font-size: 12.5px; flex-shrink: 0; }
+  .stats-note svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+  .stats-note strong { font-weight: 700; }
 
   /* Aula */
   .aula-title { font-size: 15px; font-weight: 700; color: #18181b; margin-bottom: 16px; }
@@ -662,9 +669,7 @@
       grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
     }
 
-    .modal-box {
-      max-height: 92vh;
-    }
+    .modal-header { padding: 0 18px; }
 
     .modal-tabs {
       gap: 18px;
@@ -673,6 +678,8 @@
     .modal-body {
       padding: 18px;
     }
+
+    .q-meta, .q-answer { margin-left: 0; }
 
     .comment-form {
       flex-direction: column;
@@ -748,6 +755,7 @@
       <header class="topbar"></header>
 
       <main class="main">
+       <div id="report-view">
         <div class="title-row">
           <a href="estatisticas-simulado.html">
             <svg class="title-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -836,14 +844,20 @@
           </div>
 
         </div>
-      </main>
-    </div>
+       </div>
 
-  </div>
+       <!-- PÁGINA DA QUESTÃO -->
+       <section id="question-view" hidden>
+        <div class="title-row">
+          <button class="title-back-btn" type="button" onclick="closeQuestionModal()" aria-label="Voltar ao relatório">
+            <svg class="title-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <h2 class="page-title" id="q-title">Questão</h2>
+        </div>
+        <p class="q-meta" id="q-meta"></p>
+        <div class="q-answer" id="q-answer"></div>
 
-  <!-- QUESTION MODAL -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal-box">
+        <div class="card q-card">
       <div class="modal-header">
         <div class="modal-tabs">
           <button class="modal-tab" data-tab="comentarios" onclick="switchModalTab('comentarios')">
@@ -863,9 +877,6 @@
             Aula (1)
           </button>
         </div>
-        <button class="modal-close" onclick="closeQuestionModal()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
       </div>
 
       <div class="modal-body">
@@ -895,7 +906,11 @@
         <!-- AULA -->
         <div class="modal-pane" data-pane="aula" id="pane-aula"></div>
       </div>
+        </div>
+       </section>
+      </main>
     </div>
+
   </div>
 
   <script>
@@ -970,32 +985,65 @@
       </div>
     `).join('');
 
-    /* ─── QUESTION MODAL ─── */
+    /* ─── PÁGINA DA QUESTÃO ───
+       Clicar numa questão troca o relatório pela página dela (endereço #questao-N),
+       então o "voltar" do navegador e o link direto funcionam. */
     const commentsStore = {};
-    const historicoStore = {};
     let currentQuestionIndex = null;
 
     function getCurrentQuestion() {
       return resultado.detalhe[currentQuestionIndex];
     }
 
+    const STATUS_TEXTO = { correta: 'Acertou', errada: 'Errou', 'nao-respondida': 'Não respondeu' };
+
     function openQuestionModal(index) {
-      currentQuestionIndex = index;
-      document.getElementById('modal-overlay').classList.add('open');
-      switchModalTab('comentarios');
+      location.hash = 'questao-' + (index + 1);
     }
 
     function closeQuestionModal() {
-      document.getElementById('modal-overlay').classList.remove('open');
+      if (/^#questao-\d+$/.test(location.hash) && history.length > 1 && cameFromReport) history.back();
+      else location.hash = '';
     }
 
-    document.getElementById('modal-overlay').addEventListener('click', (e) => {
-      if (e.target.id === 'modal-overlay') closeQuestionModal();
-    });
+    let cameFromReport = false;
+
+    function showQuestion(index) {
+      const q = resultado.detalhe[index];
+      if (!q) { showReport(); return; }
+      currentQuestionIndex = index;
+      document.getElementById('q-title').textContent = `Questão ${q.numero}`;
+      document.getElementById('q-meta').textContent = `ID ${q.id} · ${q.materia} · ${q.assunto}`;
+      document.getElementById('q-answer').innerHTML = `
+        <span class="q-answer-item ${q.status}" title="${STATUS_TEXTO[q.status]}">${STATUS_ICON[q.status]}Resposta do aluno: <strong>${q.selecionada || 'não respondeu'}</strong></span>
+        <span class="q-answer-item">Gabarito: <strong>${q.correta}</strong></span>`;
+      document.title = `Questão ${q.numero} · Relatório do simulado`;
+      document.getElementById('report-view').hidden = true;
+      document.getElementById('question-view').hidden = false;
+      switchModalTab('comentarios');
+      window.scrollTo(0, 0);
+    }
+
+    function showReport() {
+      currentQuestionIndex = null;
+      document.title = 'Relatório do simulado';
+      document.getElementById('question-view').hidden = true;
+      document.getElementById('report-view').hidden = false;
+    }
+
+    function route() {
+      const m = location.hash.match(/^#questao-(\d+)$/);
+      if (m) showQuestion(Number(m[1]) - 1); else showReport();
+    }
+    window.addEventListener('hashchange', () => { cameFromReport = currentQuestionIndex === null; route(); });
 
     function switchModalTab(tab) {
       document.querySelectorAll('.modal-tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
       document.querySelectorAll('.modal-pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === tab));
+
+      // No celular as abas rolam para o lado: mantém a aba escolhida visível
+      const activeBtn = document.querySelector(`.modal-tab[data-tab="${tab}"]`);
+      if (activeBtn) activeBtn.parentElement.scrollLeft = activeBtn.offsetLeft - activeBtn.parentElement.offsetLeft - 16;
 
       if (tab === 'comentarios') renderComments();
       if (tab === 'professor') renderProfessor();
@@ -1113,57 +1161,45 @@
       `;
     }
 
-    function buildHistorico(q) {
-      if (historicoStore[q.numero]) return historicoStore[q.numero];
-      const count = 2 + Math.floor((q.numero * 37) % 3);
-      const entries = [];
-      for (let i = 0; i < count; i++) {
-        const isCorrect = (q.numero + i) % 3 !== 0;
-        const idx = isCorrect ? q.correctIndex : (q.correctIndex + 1) % q.alternativas.length;
-        const daysAgo = (i + 1) * (18 + ((q.numero * 13) % 45));
-        const d = new Date(Date.parse('2026-08-20') - daysAgo * 86400000);
-        entries.push({
-          correct: isCorrect,
-          letter: letterFor(idx),
-          timestamp: d.getTime(),
-          date: `${d.toLocaleDateString('pt-BR')} ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
-        });
-      }
-      entries.sort((a, b) => a.timestamp - b.timestamp);
-      historicoStore[q.numero] = entries;
-      return entries;
+    /* Estatísticas: resoluções de todos os alunos que fizeram este simulado (dados de exemplo, fixos por questão) */
+    const TOTAL_ALUNOS = 128;
+
+    function estatisticasDaTurma(q) {
+      const responderam = TOTAL_ALUNOS - (3 + (q.numero * 7) % 9);
+      const acertos = Math.round(responderam * (0.42 + ((q.numero * 17) % 40) / 100));
+      const erros = responderam - acertos;
+      // Distribui os erros entre as alternativas incorretas
+      const pesos = q.alternativas.map((_, i) => (i === q.correctIndex ? 0 : 1 + ((q.numero + i * 5) % 4)));
+      const somaPesos = pesos.reduce((a, b) => a + b, 0);
+      const counts = pesos.map((p) => Math.floor((erros * p) / somaPesos));
+      let resto = erros - counts.reduce((a, b) => a + b, 0);
+      for (let i = 0; resto > 0; i = (i + 1) % counts.length) if (i !== q.correctIndex) { counts[i]++; resto--; }
+      counts[q.correctIndex] = acertos;
+      return { responderam, acertos, erros, counts };
     }
 
     function renderEstatisticas() {
       const q = getCurrentQuestion();
-      const historico = buildHistorico(q);
-      const acertos = historico.filter((h) => h.correct).length;
-      const erros = historico.length - acertos;
-      const total = historico.length;
-      const pctGreen = total ? (acertos / total) * 100 : 0;
+      const { responderam, acertos, erros, counts } = estatisticasDaTurma(q);
+      const pctGreen = responderam ? (acertos / responderam) * 100 : 0;
       const pctRed = 100 - pctGreen;
 
-      const counts = q.alternativas.map(() => 0);
-      historico.forEach((h) => { counts[h.letter.charCodeAt(0) - 65]++; });
-
       const altBars = q.alternativas.map((alt, i) => {
-        const pct = total ? Math.round((counts[i] / total) * 100) : 0;
+        const pct = responderam ? Math.round((counts[i] / responderam) * 100) : 0;
+        const ok = i === q.correctIndex;
         return `
           <div class="alt-bar-row">
-            <span class="alt-bar-label">Item ${letterFor(i)}</span>
-            <div class="alt-bar-track"><div class="alt-bar-fill" style="width:${pct}%"></div></div>
+            <span class="alt-bar-label ${ok ? 'is-correct' : ''}">Item ${letterFor(i)}</span>
+            <div class="alt-bar-track"><div class="alt-bar-fill ${ok ? 'is-correct' : ''}" style="width:${pct}%"></div><span class="alt-bar-value">${pct}%</span></div>
           </div>`;
       }).join('');
 
-      const historicoRows = historico.slice().reverse().map((h) => `
-        <div class="historico-row">
-          <span class="legend-dot ${h.correct ? 'green' : 'red'}"></span>
-          <span class="historico-text">Respondeu ${h.correct ? 'corretamente' : 'incorretamente'}, selecionou o item ${h.letter}</span>
-          <span class="historico-date">${h.date}</span>
-        </div>
-      `).join('');
-
       document.getElementById('pane-estatisticas').innerHTML = `
+        <div class="stats-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="11"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Estas estatísticas são referentes às resoluções de <strong>todos os alunos deste simulado</strong>: ${responderam} de ${TOTAL_ALUNOS} alunos responderam esta questão.</span>
+        </div>
+
         <p class="stats-section-title">Rendimento</p>
         <div class="rendimento-legend">
           <span><span class="legend-dot green"></span>Acertos: ${acertos}</span>
@@ -1176,7 +1212,7 @@
 
         <p class="stats-section-title">
           Respostas por alternativa
-          <span class="info-icon" title="Percentual de vezes que essa alternativa foi selecionada nas tentativas anteriores desta questão.">
+          <span class="info-icon" title="Percentual de alunos deste simulado que marcou cada alternativa. Em verde, a alternativa correta.">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="11"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           </span>
         </p>
@@ -1185,9 +1221,6 @@
           <span></span>
           <div class="alt-bar-axis-labels"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
         </div>
-
-        <p class="stats-section-title">Histórico de respostas</p>
-        ${historicoRows}
       `;
     }
 
@@ -1223,6 +1256,9 @@
     mobileMenuToggle.addEventListener('click', openMobileMenu);
     sidebarClose.addEventListener('click', closeMobileMenu);
     sidebarBackdrop.addEventListener('click', closeMobileMenu);
+
+    // Abre direto na questão quando o endereço tem #questao-N
+    route();
   </script>
 
 </body>
