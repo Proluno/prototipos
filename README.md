@@ -16,5 +16,20 @@ Endereço de cada página: `https://<usuario>.github.io/<repositorio>/<caminho-d
 
 Estilo compartilhado das páginas-índice: `assets/style.css`.
 
+## Baixar uma tela
+
+Cada protótipo abre sozinho, mesmo baixado fora do repositório: o CSS do Design System, o menu (`app-shell.js`),
+os dados (`order-bumps.js`, `categorias.js`) e as imagens locais vão embutidos no próprio HTML, em blocos marcados
+com `data-embutido="caminho/do/original"`. No GitHub, abra o arquivo e use **Download raw file**; para baixar
+tudo, **Code → Download ZIP**.
+
+Os arquivos originais continuam sendo a fonte. Depois de editar `04-design-system/proluno.css`,
+`01-area-do-assinante/assets/app-shell.js` ou outro arquivo compartilhado (ou ao criar uma tela que use um deles),
+rode na raiz do repositório:
+
+```
+python assets/embutir.py
+```
+
 Visual das telas (tokens e componentes do Design System): `04-design-system/proluno.css`. Telas novas carregam esse arquivo
 em vez de copiar estilos; componente novo entra nele e ganha uma seção em `04-design-system/index.html`.

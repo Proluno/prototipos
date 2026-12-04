@@ -1,5 +1,7 @@
 /* Área do Assinante — moldura das telas: ícones, menu principal (gaveta no mobile) e toast.
-   Uso: <body data-page="05-financeiro/01-dashboard/"> + <script src="../../assets/app-shell.js"></script> antes do script da tela. */
+   Uso: <body data-page="05-financeiro/01-dashboard/"> + este script antes do script da tela.
+   As telas trazem uma cópia embutida dele (bloco com data-embutido). Depois de editar este arquivo,
+   rode "python assets/embutir.py" na raiz do repositório para atualizar as cópias. */
 (function () {
   var SPRITE = {
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -62,8 +64,10 @@
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
   /* ---------- Moldura: menu principal, gaveta e cabeçalho ---------- */
-  var ROOT = new URL('../', (document.currentScript && document.currentScript.src) || location.href).href;
   var HERE = document.body.getAttribute('data-page') || '';
+  /* Raiz da Área do Assinante: sobe uma pasta para cada nível de data-page. Funciona com o script
+     externo ou embutido na própria tela (o caso dos arquivos baixados soltos). */
+  var ROOT = new URL(HERE.split('/').filter(Boolean).map(function () { return '../'; }).join('') || './', location.href).href;
   var NAV = [
     { label: 'Início', icon: 'home', href: '01-inicio/' },
     { label: 'Construa seu site', icon: 'layout', href: '02-construa-seu-site/' },
