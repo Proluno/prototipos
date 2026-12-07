@@ -5,7 +5,7 @@ Uso (na raiz do repositório):  python assets/embutir.py
 1. Troca <link rel="stylesheet" href="arquivo-local.css"> e <script src="arquivo-local.js"></script>
    por uma cópia embutida, marcada com data-embutido="caminho/no/repositório".
 2. Atualiza as cópias já embutidas com o conteúdo atual do arquivo original
-   (rode depois de editar 04-design-system/proluno.css, assets/app-shell.js, order-bumps.js etc.).
+   (rode depois de editar Design-system/proluno.css, assets/app-shell.js, order-bumps.js etc.).
 3. Troca imagens locais (../../assets/imagens/x.png) pelo conteúdo da imagem (data:).
 
 Os arquivos originais continuam sendo a fonte: edite-os e rode este script.
@@ -14,7 +14,7 @@ Links e fontes da internet (Google Fonts, sandbox) não mudam.
 import base64, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOLDERS = ['01-area-do-assinante', '02-area-de-membros', '03-sip']
+FOLDERS = ['01-area-do-assinante', '02-area-de-membros', '03-sip', '04-home']
 MIME = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.webp': 'image/webp'}
 
 

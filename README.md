@@ -1,12 +1,14 @@
 # Protótipos Proluno
 
-Protótipos navegáveis dos três projetos da Proluno, publicados via GitHub Pages.
+Protótipos navegáveis dos projetos da Proluno, publicados via GitHub Pages.
 
 | Projeto | Pasta |
 |---|---|
 | Área do Assinante | `01-area-do-assinante/` |
 | Área de Membros | `02-area-de-membros/` |
 | SIP — Sistema Integrado da Proluno | `03-sip/` |
+| Home (site público da escola) | `04-home/` |
+| Design System | `Design-system/` |
 
 Cada item de menu tem a própria pasta (numerada na ordem do menu) com um `index.html`. Para colocar um protótipo
 no ar, substitua o `index.html` da pasta correspondente pelo HTML do protótipo.
@@ -23,7 +25,7 @@ os dados (`order-bumps.js`, `categorias.js`) e as imagens locais vão embutidos 
 com `data-embutido="caminho/do/original"`. No GitHub, abra o arquivo e use **Download raw file**; para baixar
 tudo, **Code → Download ZIP**.
 
-Os arquivos originais continuam sendo a fonte. Depois de editar `04-design-system/proluno.css`,
+Os arquivos originais continuam sendo a fonte. Depois de editar `Design-system/proluno.css`,
 `01-area-do-assinante/assets/app-shell.js` ou outro arquivo compartilhado (ou ao criar uma tela que use um deles),
 rode na raiz do repositório:
 
@@ -31,5 +33,5 @@ rode na raiz do repositório:
 python assets/embutir.py
 ```
 
-Visual das telas (tokens e componentes do Design System): `04-design-system/proluno.css`. Telas novas carregam esse arquivo
-em vez de copiar estilos; componente novo entra nele e ganha uma seção em `04-design-system/index.html`.
+Visual das telas (tokens e componentes do Design System): `Design-system/proluno.css`. Telas novas carregam esse arquivo
+em vez de copiar estilos; componente novo entra nele e ganha uma seção em `Design-system/index.html`.
