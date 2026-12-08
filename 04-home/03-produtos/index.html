@@ -1217,7 +1217,6 @@ html, body { overflow-x: hidden !important; }
         Mais filtros <span class="ct-pill-badge" id="ctMoreBadge" hidden></span>
       </button>
       <button class="ct-pill" type="button" data-quick="pagamento:gratuito">Gratuitos</button>
-      <button class="ct-pill" type="button" data-pop="categoria" aria-haspopup="true" aria-expanded="false"><span>Categoria</span><svg class="ct-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <button class="ct-pill" type="button" data-pop="preco" aria-haspopup="true" aria-expanded="false"><span>Preço</span><svg class="ct-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <button class="ct-pill" type="button" data-quick="conteudo:questoes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
@@ -1423,8 +1422,6 @@ html, body { overflow-x: hidden !important; }
     var n = totalAtivos(), badge = document.getElementById('ctMoreBadge');
     badge.hidden = !n; badge.textContent = n;
     document.querySelectorAll('[data-quick]').forEach(function (b) { var q = b.getAttribute('data-quick').split(':'); var on = state.sel[q[0]].indexOf(q[1]) >= 0; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
-    var cat = state.sel.categoria[0], bc = document.querySelector('[data-pop="categoria"]');
-    bc.classList.toggle('is-on', !!cat); bc.querySelector('span').textContent = cat || 'Categoria';
     var np = state.sel.preco.length + (state.min !== '' || state.max !== '' ? 1 : 0), bp = document.querySelector('[data-pop="preco"]');
     bp.classList.toggle('is-on', np > 0); bp.querySelector('span').textContent = np === 1 && state.sel.preco.length === 1 ? label('preco', state.sel.preco[0]) : np ? 'Preço (' + np + ')' : 'Preço';
     if (popKey) popRender();
