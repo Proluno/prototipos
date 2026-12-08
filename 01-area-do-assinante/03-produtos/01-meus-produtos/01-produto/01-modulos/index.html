@@ -4225,4 +4225,107 @@ document.getElementById('proto-back').addEventListener('click',function(){if(sta
 document.getElementById('proto-hide').addEventListener('click',function(){document.getElementById('proto-bar').classList.toggle('min')});
 var start=location.hash.slice(1);show(document.getElementById('st-'+start)?start:D.first,false);
 })();</script>
+
+<!-- Campos extras do módulo: Tipo de produto, Banca e Órgão/Instituição (caixas de seleção com busca) -->
+<style id="mx-css">
+  .mx-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
+  .mx-row > .chakra-form-control { width: 100%; margin: 0; }
+  .mx-field { position: relative; width: 100%; }
+  .mx-trigger { display: flex !important; align-items: center; width: 100%; text-align: left; cursor: pointer; padding-right: 2rem !important; }
+  .mx-trigger .mx-text { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .mx-trigger.is-empty .mx-text { color: #718096; }
+  .mx-field.is-open .chakra-select__icon-wrapper svg { transform: rotate(180deg); }
+  .chakra-select__icon-wrapper svg { transition: transform .15s; }
+  .mx-panel { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 1500; overflow: hidden; background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+  .mx-panel[hidden] { display: none; }
+  .mx-search { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #EDF2F7; background: #F7FAFC; }
+  .mx-search svg { width: 15px; height: 15px; color: #A0AEC0; flex-shrink: 0; }
+  .mx-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 14px; color: #1A202C; }
+  .mx-list { max-height: 220px; overflow-y: auto; padding: 4px; }
+  .mx-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 10px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: 14px; color: #2D3748; text-align: left; cursor: pointer; }
+  .mx-opt:hover, .mx-opt.is-active { background: #EDF2F7; }
+  .mx-opt.is-sel { color: var(--chakra-colors-default-500, #DD6B20); font-weight: 600; }
+  .mx-opt.is-sel::after { content: ""; width: 14px; height: 14px; flex-shrink: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .mx-opt--clear { color: #718096; }
+  .mx-empty { padding: 12px 10px; font-size: 13px; color: #A0AEC0; }
+  @media (max-width: 640px) { .mx-row { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script id="mx-js">
+(function () {
+  var CAMPOS = [
+    { key: 'tipo', label: 'Tipo de produto', vazio: 'Selecione o tipo', busca: 'Buscar tipo de produto', ops: ['Curso', 'Combo', 'Mentoria', 'Assinatura', 'Evento / Aulão', 'Material digital'] },
+    /* Mesmas bancas e órgãos do Banco de questões (Hub de questões) */
+    { key: 'banca', label: 'Banca', vazio: 'Selecione a banca', busca: 'Buscar banca', ops: ['CEBRASPE', 'FGV', 'FCC', 'CESGRANRIO', 'VUNESP', 'IBFC', 'AOCP', 'IADES'] },
+    { key: 'orgao', label: 'Órgão/Instituição', vazio: 'Selecione o órgão ou instituição', busca: 'Buscar órgão ou instituição', ops: ['INSS', 'Receita Federal', 'Polícia Federal', 'Tribunal de Justiça', 'TRF', 'TRT', 'TCU', 'Prefeitura Municipal'] }
+  ];
+  var SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
+  var CHEV = '<svg viewBox="0 0 24 24" role="presentation" class="chakra-select__icon" focusable="false" aria-hidden="true" style="width:1em;height:1em;color:currentColor"><path fill="currentColor" d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"></path></svg>';
+  var uid = 0;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+
+  /* Valores guardados por módulo (módulo 1, 2 ou 3) nesta aba */
+  function modulo() { var m = (location.hash || '').match(/modulo(\d)/); return m ? m[1] : 'x'; }
+  function getVal(k) { try { return sessionStorage.getItem('mx-' + modulo() + '-' + k) || ''; } catch (e) { return ''; } }
+  function setVal(k, v) { try { sessionStorage.setItem('mx-' + modulo() + '-' + k, v); } catch (e) {} }
+
+  function campo(c, ref) {
+    var id = 'mx-' + c.key + '-' + (++uid), lab = ref.querySelector('label'), sel = ref.querySelector('select'), wrap = ref.querySelector('.chakra-select__wrapper'), icon = ref.querySelector('.chakra-select__icon-wrapper');
+    var fc = document.createElement('div');
+    fc.setAttribute('role', 'group'); fc.className = ref.className;
+    fc.innerHTML = '<label class="' + lab.className + '" id="' + id + '-l" for="' + id + '">' + esc(c.label) + '</label>' +
+      '<div class="' + wrap.className + ' mx-field">' +
+      '<button type="button" id="' + id + '" class="' + sel.className + ' mx-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="' + id + '-l ' + id + '"><span class="mx-text"></span></button>' +
+      '<div class="' + (icon ? icon.className : '') + '">' + CHEV + '</div>' +
+      '<div class="mx-panel" hidden><div class="mx-search">' + SEARCH + '<input type="text" placeholder="' + esc(c.busca) + '" aria-label="' + esc(c.busca) + '" autocomplete="off"></div><div class="mx-list" role="listbox" aria-label="' + esc(c.label) + '"></div></div></div>';
+    var field = fc.querySelector('.mx-field'), btn = fc.querySelector('.mx-trigger'), panel = fc.querySelector('.mx-panel'), input = panel.querySelector('input'), list = panel.querySelector('.mx-list'), active = -1;
+    function sync() { var v = getVal(c.key); btn.querySelector('.mx-text').textContent = v || c.vazio; btn.classList.toggle('is-empty', !v); }
+    function render() {
+      var q = norm(input.value), v = getVal(c.key), ops = c.ops.filter(function (o) { return !q || norm(o).indexOf(q) >= 0; });
+      list.innerHTML = (q ? '' : '<button type="button" class="mx-opt mx-opt--clear" data-v="">' + esc(c.vazio) + '</button>') +
+        (ops.length ? ops.map(function (o, i) { return '<button type="button" class="mx-opt' + (o === v ? ' is-sel' : '') + (i === active ? ' is-active' : '') + '" role="option" aria-selected="' + (o === v) + '" data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') : '<div class="mx-empty">Nada encontrado</div>');
+    }
+    function open() { closeAll(); input.value = ''; active = -1; render(); panel.hidden = false; field.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); input.focus(); }
+    function close(focus) { if (panel.hidden) return; panel.hidden = true; field.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); if (focus) btn.focus(); }
+    function pick(v) { setVal(c.key, v); sync(); close(true); }
+    fc._close = close;
+    // Cliques do campo não chegam ao script do protótipo (que troca de tela)
+    fc.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (e.target.closest('.mx-trigger')) { if (panel.hidden) open(); else close(); return; }
+      var o = e.target.closest('[data-v]'); if (o) pick(o.getAttribute('data-v'));
+    });
+    input.addEventListener('input', function () { active = -1; render(); });
+    input.addEventListener('keydown', function (e) {
+      var items = list.querySelectorAll('.mx-opt:not(.mx-opt--clear)');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(0, Math.min(items.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1))); render(); var a = list.querySelector('.is-active'); if (a) a.scrollIntoView({ block: 'nearest' }); }
+      else if (e.key === 'Enter') { e.preventDefault(); var t = items[active >= 0 ? active : 0]; if (t) pick(t.getAttribute('data-v')); }
+      else if (e.key === 'Escape') { e.stopPropagation(); close(true); }
+    });
+    sync();
+    return fc;
+  }
+  function closeAll() { document.querySelectorAll('.mx-done-field').forEach(function (f) { if (f._close) f._close(); }); }
+  document.addEventListener('click', function (e) { if (!e.target.closest('.mx-field')) closeAll(); }, true);
+
+  /* Procura o "Responsável pelo módulo" na tela atual e coloca os campos ao lado/abaixo */
+  function enhance() {
+    var labels = document.querySelectorAll('#proto-app label');
+    for (var i = 0; i < labels.length; i++) {
+      var l = labels[i]; if (l.textContent.trim().indexOf('Responsável pelo módulo') !== 0) continue;
+      var ref = l.closest('[role=group]'); if (!ref || ref.dataset.mx) continue;
+      ref.dataset.mx = '1';
+      var row1 = document.createElement('div'); row1.className = 'mx-row';
+      var row2 = document.createElement('div'); row2.className = 'mx-row';
+      ref.parentNode.insertBefore(row1, ref); row1.appendChild(ref);
+      var fs = CAMPOS.map(function (c) { var f = campo(c, ref); f.classList.add('mx-done-field'); return f; });
+      row1.appendChild(fs[0]); row2.appendChild(fs[1]); row2.appendChild(fs[2]);
+      row1.parentNode.insertBefore(row2, row1.nextSibling);
+    }
+  }
+  var app = document.getElementById('proto-app');
+  if (app) { new MutationObserver(enhance).observe(app, { childList: true, subtree: true }); }
+  enhance();
+})();
+</script>
 </body></html>
