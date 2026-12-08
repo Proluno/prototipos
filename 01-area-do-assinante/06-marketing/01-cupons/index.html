@@ -1049,7 +1049,14 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   .cp-card-period { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 
   /* Modal do cupom */
-  .cp-modal { max-width: 560px; max-height: calc(100vh - 40px); overflow-y: auto; }
+  /* Modal de tamanho fixo: título e botões parados, só os campos rolam (a lista de produtos abre dentro sem mudar o tamanho) */
+  .cp-modal { display: flex; flex-direction: column; width: 100%; max-width: 560px; height: min(640px, calc(100vh - 40px)); overflow: hidden; }
+  .cp-modal .pl-modal-head { flex-shrink: 0; }
+  .cp-modal .cp-form { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; margin: 0 -28px; padding: 2px 28px 8px; align-content: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cp-ms .pl-multiselect-options { overflow-x: hidden; }
+  .cp-modal .pl-modal-actions { flex-shrink: 0; margin-top: 0; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+  .cp-ms-all { font-weight: 600; border-bottom: 1px solid var(--line-soft); background: var(--bg) !important; }
+  .cp-ms-all small { margin-left: auto; font-weight: 500; color: var(--ink-faint); }
   .cp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
   .cp-form .is-full { grid-column: 1 / -1; }
   .cp-form .pl-input { padding-top: 0; padding-bottom: 0; height: var(--size-control); }
@@ -1083,9 +1090,9 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
     .cp-range-label { width: 100%; }
     .cp-range .pl-input { flex: 1 1 0; width: auto; min-width: 0; }
     .cp-range .pl-input input { font-size: 16px; }
-    .cp-modal { align-self: flex-end; max-width: none; max-height: 92vh; border-radius: var(--radius-16) var(--radius-16) 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+    .cp-modal { align-self: flex-end; max-width: none; height: 92vh; border-radius: var(--radius-16) var(--radius-16) 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
     #couponModal { padding: 0; align-items: flex-end; }
-    .cp-form { grid-template-columns: 1fr; }
+    .cp-form, .cp-modal .cp-form { grid-template-columns: minmax(0, 1fr); }
     .cp-form .pl-input input, .cp-native, .cp-ms .pl-select { font-size: 16px; }
     .cp-modal .pl-modal-actions .pl-btn { min-height: var(--size-control-lg); }
   }
@@ -1669,22 +1676,38 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   var ms = document.getElementById('ms'), msBtn = document.getElementById('msBtn'), msPanel = document.getElementById('msPanel'),
     msSearch = document.getElementById('msSearch'), msOptions = document.getElementById('msOptions'), msText = document.getElementById('msText');
   function msSync() {
-    msText.textContent = !chosen.length ? 'Escolha os produtos' : chosen.length === 1 ? chosen[0] : plural(chosen.length, 'produto selecionado', 'produtos selecionados');
+    msText.textContent = !chosen.length ? 'Escolha os produtos' : chosen.length === PRODUCTS.length ? 'Todos os produtos (' + PRODUCTS.length + ')'
+      : chosen.length === 1 ? chosen[0] : plural(chosen.length, 'produto selecionado', 'produtos selecionados');
     msText.classList.toggle('has-value', chosen.length > 0);
   }
+  function msVisible() { var q = norm(msSearch.value); return PRODUCTS.filter(function (p) { return !q || norm(p).indexOf(q) >= 0; }); }
   function msRender() {
-    var q = norm(msSearch.value), list = PRODUCTS.filter(function (p) { return !q || norm(p).indexOf(q) >= 0; });
-    msOptions.innerHTML = list.length ? list.map(function (p) {
-      return '<label class="pl-multiselect-option"><input class="pl-check" type="checkbox" value="' + esc(p) + '"' + (chosen.indexOf(p) >= 0 ? ' checked' : '') + '><span>' + esc(p) + '</span></label>';
-    }).join('') : '<div class="cp-ms-empty">Nenhum produto encontrado</div>';
+    var list = msVisible(), q = msSearch.value.trim();
+    if (!list.length) { msOptions.innerHTML = '<div class="cp-ms-empty">Nenhum produto encontrado</div>'; return; }
+    /* "Todos os produtos": marca/desmarca todos (ou todos os encontrados na busca) */
+    var marcados = list.filter(function (p) { return chosen.indexOf(p) >= 0; }).length;
+    msOptions.innerHTML = '<label class="pl-multiselect-option cp-ms-all"><input class="pl-check" type="checkbox" data-all' + (marcados === list.length ? ' checked' : '') + '><span>' + (q ? 'Todos os resultados' : 'Todos os produtos') + '</span><small>' + list.length + '</small></label>' +
+      list.map(function (p) {
+        return '<label class="pl-multiselect-option"><input class="pl-check" type="checkbox" value="' + esc(p) + '"' + (chosen.indexOf(p) >= 0 ? ' checked' : '') + '><span>' + esc(p) + '</span></label>';
+      }).join('');
+    msOptions.querySelector('[data-all]').indeterminate = marcados > 0 && marcados < list.length;
   }
   function msOpen() { msSearch.value = ''; msRender(); msPanel.hidden = false; msBtn.classList.add('is-open'); msBtn.setAttribute('aria-expanded', 'true'); msSearch.focus(); }
   function msClose() { if (msPanel.hidden) return; msPanel.hidden = true; msBtn.classList.remove('is-open'); msBtn.setAttribute('aria-expanded', 'false'); }
   msBtn.addEventListener('click', function () { if (msPanel.hidden) msOpen(); else msClose(); });
   msSearch.addEventListener('input', msRender);
   msOptions.addEventListener('change', function (e) {
+    if (e.target.hasAttribute('data-all')) {
+      var list = msVisible(), on = e.target.checked;
+      list.forEach(function (p) { var i = chosen.indexOf(p); if (on && i < 0) chosen.push(p); else if (!on && i >= 0) chosen.splice(i, 1); });
+      var y = msOptions.scrollTop; msRender(); msOptions.scrollTop = y; msOptions.querySelector('[data-all]').focus({ preventScroll: true });
+      msSync(); return;
+    }
     var p = e.target.value, i = chosen.indexOf(p);
     if (e.target.checked && i < 0) chosen.push(p); else if (!e.target.checked && i >= 0) chosen.splice(i, 1);
+    // Atualiza o estado do "Todos os produtos" (marcado, parcial ou vazio)
+    var all = msOptions.querySelector('[data-all]'), vis = msVisible(), m = vis.filter(function (x) { return chosen.indexOf(x) >= 0; }).length;
+    if (all) { all.checked = m === vis.length; all.indeterminate = m > 0 && m < vis.length; }
     msSync();
   });
   document.addEventListener('click', function (e) { if (!msPanel.hidden && !ms.contains(e.target)) msClose(); });
