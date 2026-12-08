@@ -4272,7 +4272,7 @@ var start=location.hash.slice(1);show(document.getElementById('st-'+start)?start
   function campo(c, ref) {
     var id = 'mx-' + c.key + '-' + (++uid), lab = ref.querySelector('label'), sel = ref.querySelector('select'), wrap = ref.querySelector('.chakra-select__wrapper'), icon = ref.querySelector('.chakra-select__icon-wrapper');
     var fc = document.createElement('div');
-    fc.setAttribute('role', 'group'); fc.className = ref.className;
+    fc.setAttribute('role', 'group'); fc.className = ref.className; fc.dataset.mx = '1'; // não é processado de novo
     fc.innerHTML = '<label class="' + lab.className + '" id="' + id + '-l" for="' + id + '">' + esc(c.label) + '</label>' +
       '<div class="' + wrap.className + ' mx-field">' +
       '<button type="button" id="' + id + '" class="' + sel.className + ' mx-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="' + id + '-l ' + id + '"><span class="mx-text"></span></button>' +
@@ -4287,7 +4287,7 @@ var start=location.hash.slice(1);show(document.getElementById('st-'+start)?start
     }
     function open() { closeAll(); input.value = ''; active = -1; render(); panel.hidden = false; field.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); input.focus(); }
     function close(focus) { if (panel.hidden) return; panel.hidden = true; field.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); if (focus) btn.focus(); }
-    function pick(v) { setVal(c.key, v); sync(); close(true); }
+    function pick(v) { setVal(c.key, v); if (c.onPick) c.onPick(v); sync(); close(true); }
     fc._close = close;
     // Cliques do campo não chegam ao script do protótipo (que troca de tela)
     fc.addEventListener('click', function (e) {
@@ -4318,7 +4318,14 @@ var start=location.hash.slice(1);show(document.getElementById('st-'+start)?start
       var row1 = document.createElement('div'); row1.className = 'mx-row';
       var row2 = document.createElement('div'); row2.className = 'mx-row';
       ref.parentNode.insertBefore(row1, ref); row1.appendChild(ref);
+      /* Responsável pelo módulo: mesma caixa com busca, com as opções da caixa original (que fica escondida e acompanha o valor) */
+      var orig = ref.querySelector('select');
+      var opsResp = [].slice.call(orig.options).filter(function (o) { return o.value; }).map(function (o) { return o.text.trim(); });
+      var resp = campo({ key: 'resp', label: 'Responsável pelo módulo', vazio: 'Selecione responsável', busca: 'Buscar responsável', ops: opsResp,
+        onPick: function (txt) { var o = [].slice.call(orig.options).filter(function (x) { return x.text.trim() === txt; })[0]; orig.value = o ? o.value : ''; } }, ref);
+      resp.classList.add('mx-done-field');
       var fs = CAMPOS.map(function (c) { var f = campo(c, ref); f.classList.add('mx-done-field'); return f; });
+      row1.insertBefore(resp, ref); ref.hidden = true;
       row1.appendChild(fs[0]); row2.appendChild(fs[1]); row2.appendChild(fs[2]);
       row1.parentNode.insertBefore(row2, row1.nextSibling);
     }
