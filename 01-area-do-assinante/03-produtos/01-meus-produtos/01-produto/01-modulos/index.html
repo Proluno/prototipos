@@ -4223,7 +4223,7 @@ sel.addEventListener('change',function(){go(sel.value)});
 var start=location.hash.slice(1);show(document.getElementById('st-'+start)?start:D.first,false);
 })();</script>
 
-<!-- Campos extras do módulo: Tipo de produto, Banca e Órgão/Instituição (caixas de seleção com busca) -->
+<!-- Responsável pelo módulo com busca -->
 <style id="mx-css">
   .mx-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
   .mx-row > .chakra-form-control { width: 100%; margin: 0; }
@@ -4249,12 +4249,6 @@ var start=location.hash.slice(1);show(document.getElementById('st-'+start)?start
 </style>
 <script id="mx-js">
 (function () {
-  var CAMPOS = [
-    { key: 'tipo', label: 'Tipo de produto', vazio: 'Selecione o tipo', busca: 'Buscar tipo de produto', ops: ['Curso', 'Combo', 'Mentoria', 'Assinatura', 'Evento / Aulão', 'Material digital'] },
-    /* Mesmas bancas e órgãos do Banco de questões (Hub de questões) */
-    { key: 'banca', label: 'Banca', vazio: 'Selecione a banca', busca: 'Buscar banca', ops: ['CEBRASPE', 'FGV', 'FCC', 'CESGRANRIO', 'VUNESP', 'IBFC', 'AOCP', 'IADES'] },
-    { key: 'orgao', label: 'Órgão/Instituição', vazio: 'Selecione o órgão ou instituição', busca: 'Buscar órgão ou instituição', ops: ['INSS', 'Receita Federal', 'Polícia Federal', 'Tribunal de Justiça', 'TRF', 'TRT', 'TCU', 'Prefeitura Municipal'] }
-  ];
   var SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
   var CHEV = '<svg viewBox="0 0 24 24" role="presentation" class="chakra-select__icon" focusable="false" aria-hidden="true" style="width:1em;height:1em;color:currentColor"><path fill="currentColor" d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"></path></svg>';
   var uid = 0;
@@ -4305,26 +4299,20 @@ var start=location.hash.slice(1);show(document.getElementById('st-'+start)?start
   function closeAll() { document.querySelectorAll('.mx-done-field').forEach(function (f) { if (f._close) f._close(); }); }
   document.addEventListener('click', function (e) { if (!e.target.closest('.mx-field')) closeAll(); }, true);
 
-  /* Procura o "Responsável pelo módulo" na tela atual e coloca os campos ao lado/abaixo */
+  /* Procura o "Responsável pelo módulo" na tela atual e troca pela caixa com busca */
   function enhance() {
     var labels = document.querySelectorAll('#proto-app label');
     for (var i = 0; i < labels.length; i++) {
       var l = labels[i]; if (l.textContent.trim().indexOf('Responsável pelo módulo') !== 0) continue;
       var ref = l.closest('[role=group]'); if (!ref || ref.dataset.mx) continue;
       ref.dataset.mx = '1';
-      var row1 = document.createElement('div'); row1.className = 'mx-row';
-      var row2 = document.createElement('div'); row2.className = 'mx-row';
-      ref.parentNode.insertBefore(row1, ref); row1.appendChild(ref);
       /* Responsável pelo módulo: mesma caixa com busca, com as opções da caixa original (que fica escondida e acompanha o valor) */
       var orig = ref.querySelector('select');
       var opsResp = [].slice.call(orig.options).filter(function (o) { return o.value; }).map(function (o) { return o.text.trim(); });
       var resp = campo({ key: 'resp', label: 'Responsável pelo módulo', vazio: 'Selecione responsável', busca: 'Buscar responsável', ops: opsResp,
         onPick: function (txt) { var o = [].slice.call(orig.options).filter(function (x) { return x.text.trim() === txt; })[0]; orig.value = o ? o.value : ''; } }, ref);
       resp.classList.add('mx-done-field');
-      var fs = CAMPOS.map(function (c) { var f = campo(c, ref); f.classList.add('mx-done-field'); return f; });
-      row1.insertBefore(resp, ref); ref.hidden = true;
-      row1.appendChild(fs[0]); row2.appendChild(fs[1]); row2.appendChild(fs[2]);
-      row1.parentNode.insertBefore(row2, row1.nextSibling);
+      ref.parentNode.insertBefore(resp, ref); ref.hidden = true;
     }
   }
   var app = document.getElementById('proto-app');
