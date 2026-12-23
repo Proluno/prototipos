@@ -1931,7 +1931,7 @@ a.bq-user-mail:hover{text-decoration:underline}
 <section class="bq-view" id="view-gerenciamento" data-view="gerenciamento">
   <div class="bq-head"><div>
     <h2 class="bq-title">Gerenciamento</h2>
-    <p class="bq-desc">Pacotes à venda, custo de cada ação, franquia dos planos e regras dos créditos</p>
+    <p class="bq-desc">Pacotes à venda, custo de cada ação e regras dos créditos</p>
   </div></div>
   <div class="bq-card">
     <div class="bq-setting">
@@ -1962,15 +1962,6 @@ a.bq-user-mail:hover{text-decoration:underline}
       <tbody id="ctBody"></tbody></table></div>
   </div>
   <div class="bq-card">
-    <div class="bq-card-head"><div>
-      <p class="bq-card-title">Franquia por plano</p>
-      <p class="bq-card-desc">Créditos entregues a cada ciclo. Vale para o ciclo atual e não acumula para o próximo.</p>
-    </div></div>
-    <div class="bq-table-box"><table class="bq-table">
-      <thead><tr><th>Plano</th><th class="num">Plataformas</th><th>Franquia por ciclo</th><th class="num">Equivale a</th><th>Última alteração</th></tr></thead>
-      <tbody id="frBody"></tbody></table></div>
-  </div>
-  <div class="bq-card">
     <div class="bq-card-head" style="margin-bottom:0"><div><p class="bq-card-title">Regras</p></div></div>
     <div class="bq-setting">
       <div>
@@ -1992,9 +1983,9 @@ a.bq-user-mail:hover{text-decoration:underline}
     <div class="bq-setting">
       <div>
         <p class="bq-setting-label">Aviso de saldo baixo</p>
-        <p class="bq-setting-desc">O cliente recebe o aviso quando o saldo fica abaixo deste percentual do total recebido no ciclo.</p>
+        <p class="bq-setting-desc">O cliente recebe o aviso quando o saldo fica abaixo desta quantidade de créditos.</p>
       </div>
-      <div class="bq-input-inline"><input class="bq-input" id="rgLow" type="number" min="1" max="100" step="1" aria-label="Aviso de saldo baixo, em percentual"><span>%</span></div>
+      <div class="bq-input-inline"><input class="bq-input" id="rgLow" type="number" min="1" step="1" aria-label="Aviso de saldo baixo, em créditos"><span>créditos</span></div>
     </div>
   </div>
   <div class="bq-savebar cr-savebar">
@@ -2366,7 +2357,7 @@ a.bq-user-mail:hover{text-decoration:underline}
 
   // ================= CONFIGURAÇÃO =================
   var saved = {
-    ref: 0.1, valid: 12, pay: ['Cartão', 'Pix'], low: 20,
+    ref: 0.1, valid: 12, pay: ['Cartão', 'Pix'], low: 100,
     packs: [{ id: 1, qty: 500, disc: 10, on: true, promo: false }, { id: 2, qty: 1000, disc: 15, on: true, promo: false }, { id: 3, qty: 2500, disc: 20, on: true, promo: false }, { id: 4, qty: 5000, disc: 30, on: true, promo: true }],
     costs: [{ id: 'produto', name: 'Criar produto', cost: 25, on: true }, { id: 'aulas', name: 'Cadastrar aulas', cost: 10, on: true }, { id: 'cupom', name: 'Criar cupom', cost: 2, on: true }, { id: 'bump', name: 'Criar order bump', cost: 5, on: true }, { id: 'auto', name: 'Criar automações', cost: 15, on: true }],
     plans: [{ id: 1537, name: 'Plano Gratuito', q: 0 }, { id: 1538, name: 'Plano Start', q: 200 }, { id: 1539, name: 'Plano Profissional', q: 500 }, { id: 1540, name: 'Plano Premium', q: 1000 }]
@@ -2542,7 +2533,7 @@ a.bq-user-mail:hover{text-decoration:underline}
   function situation(c) {
     if (c.state !== 'Ativa') return 'Congelado';
     var b = bal(c); if (b < 0) return 'Negativo';
-    return c.got && b < c.got * saved.low / 100 ? 'Saldo baixo' : 'Normal';
+    return c.got && b < saved.low ? 'Saldo baixo' : 'Normal';
   }
   var SIT = { 'Normal': 'green', 'Saldo baixo': 'orange', 'Negativo': 'red', 'Congelado': 'gray' };
   var MOV = { 'Consumo': 'gray', 'Franquia': 'green', 'Compra': 'green', 'Ajuste manual': 'orange', 'Expiração': 'red', 'Reembolso': 'red' };
@@ -2872,7 +2863,7 @@ a.bq-user-mail:hover{text-decoration:underline}
     if (i > -1) draft.pay.splice(i, 1); else { draft.pay.push(p); draft.pay.sort(); } renderPacks();
   });
 
-  // ================= CUSTOS E FRANQUIAS =================
+  // ================= CUSTOS =================
   function onoff(on) { return on ? 'Ativa' : 'Inativa'; }
   function renderCosts() {
     var t = totals([].concat.apply([], CLIENTS.map(function (c) { return inside(c.moves, { start: addDays(startOfDay(TODAY), -29), end: addDays(startOfDay(TODAY), 1) }); })));
@@ -2880,19 +2871,14 @@ a.bq-user-mail:hover{text-decoration:underline}
       return '<tr><td class="cr-strong">' + c.name + '</td><td><div class="bq-input-inline"><input class="bq-input" type="number" min="1" step="1" value="' + c.cost + '" data-cost="' + i + '" aria-label="Custo de ' + c.name + '"><span>créditos</span></div></td><td class="num" data-eq="' + i + '"></td><td class="num">' + NUM.format(t.acts[c.name] || 0) + '</td>' +
         '<td class="bq-mono">' + lastChange(function (a) { return a.area === 'Custos' && a.item.indexOf(c.name + ':') === 0; }) + '</td><td><span class="cr-onoff"><button type="button" class="bq-switch" role="switch" aria-checked="' + c.on + '" data-con="' + i + '" aria-label="' + c.name + '"></button><span>' + onoff(c.on) + '</span></span></td></tr>';
     }).join('');
-    $('#frBody').innerHTML = draft.plans.map(function (p, i) {
-      return '<tr><td class="cr-strong">' + p.name + '<span class="bq-sub">ID: ' + p.id + '</span></td><td class="num">' + CLIENTS.filter(function (c) { return c.plan === p.id; }).length + '</td><td><div class="bq-input-inline"><input class="bq-input" type="number" min="0" step="1" value="' + p.q + '" data-plan="' + i + '" aria-label="Franquia do ' + p.name + '"><span>créditos</span></div></td><td class="num" data-fq="' + i + '"></td>' +
-        '<td class="bq-mono">' + lastChange(function (a) { return a.area === 'Franquias' && a.item.indexOf(p.name + ':') === 0; }) + '</td></tr>';
-    }).join('');
     $('#rgLow').value = draft.low; equiv();
   }
   function equiv() {
     draft.costs.forEach(function (c, i) { $('[data-eq="' + i + '"]').textContent = BRL.format(c.cost * draft.ref); });
-    draft.plans.forEach(function (p, i) { $('[data-fq="' + i + '"]').textContent = BRL.format(p.q * draft.ref); }); dirty();
+    dirty();
   }
   $('#ctBody').addEventListener('input', function (e) { var i = e.target.getAttribute('data-cost'); if (i) { draft.costs[i].cost = num(e.target.value); equiv(); } });
   $('#ctBody').addEventListener('click', function (e) { var b = e.target.closest('[data-con]'); if (!b) return; var c = draft.costs[b.getAttribute('data-con')]; c.on = !c.on; b.setAttribute('aria-checked', c.on); b.nextSibling.textContent = onoff(c.on); dirty(); });
-  $('#frBody').addEventListener('input', function (e) { var i = e.target.getAttribute('data-plan'); if (i) { draft.plans[i].q = num(e.target.value); equiv(); } });
   $('#rgLow').addEventListener('input', function () { draft.low = num(this.value); dirty(); });
 
   // ================= SALVAR: mostra o que muda, confirma e registra =================
@@ -2911,8 +2897,7 @@ a.bq-user-mail:hover{text-decoration:underline}
       add('Regras', 'Validade dos créditos comprados', plural(s.valid, 'mês', 'meses'), plural(d.valid, 'mês', 'meses'));
       add('Regras', 'Meios de pagamento', s.pay.join(' e '), d.pay.join(' e '));
       d.costs.forEach(function (c, i) { add('Custos', c.name + ': custo', creds(s.costs[i].cost), creds(c.cost)); add('Custos', c.name + ': status', onoff(s.costs[i].on), onoff(c.on)); });
-      d.plans.forEach(function (p, i) { add('Franquias', p.name + ': franquia por ciclo', creds(s.plans[i].q), creds(p.q)); });
-      add('Regras', 'Aviso de saldo baixo', s.low + '%', d.low + '%');
+      add('Regras', 'Aviso de saldo baixo', creds(s.low), creds(d.low));
     return o;
   }
   function int(v, a, b) { return v % 1 === 0 && v >= a && v <= b; }
@@ -2931,8 +2916,7 @@ a.bq-user-mail:hover{text-decoration:underline}
       }
       if (!int(d.valid, 1, 60)) return ['#pkValid', 'A validade precisa ficar entre 1 e 60 meses.'];
       for (i = 0; i < d.costs.length; i++) if (!int(d.costs[i].cost, 1, 1e5)) return ['[data-cost="' + i + '"]', 'O custo de "' + d.costs[i].name + '" precisa ser um número inteiro maior que zero.'];
-      for (i = 0; i < d.plans.length; i++) if (!int(d.plans[i].q, 0, 1e6)) return ['[data-plan="' + i + '"]', 'A franquia do ' + d.plans[i].name + ' precisa ser um número inteiro, a partir de zero.'];
-      if (!int(d.low, 1, 100)) return ['#rgLow', 'O aviso de saldo baixo precisa ficar entre 1% e 100%.'];
+      if (!int(d.low, 1, 1e6)) return ['#rgLow', 'O aviso de saldo baixo precisa ser um número inteiro de créditos, maior que zero.'];
     return null;
   }
   function dirty() {
@@ -2941,27 +2925,26 @@ a.bq-user-mail:hover{text-decoration:underline}
     $('#grSave').disabled = $('#grReset').disabled = !n;
     $$('.bq-input.is-err', $('#view-gerenciamento')).forEach(function (x) { x.classList.remove('is-err'); });
   }
-  // valor de referência: só salva depois de digitar a frase, que traz o valor novo
+  // valor de referência: só salva depois de digitar a palavra de confirmação
   function plain(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function refConfirm() {
     var a = saved.ref, b = draft.ref, v = (b / a - 1) * 100, n = draft.packs.filter(function (p) { return p.on; }).length;
-    var phrase = 'Alterar crédito para ' + BRL.format(b).replace(/\s/g, ' ');
+    var phrase = 'ALTERAR';
     return { phrase: phrase, html: '<div class="cr-crit"><p class="cr-crit-title">Você está mudando o valor de 1 crédito</p>' +
       '<p class="cr-crit-val"><span class="cr-old">' + BRL.format(a) + '</span><span class="cr-arrow">→</span><strong>' + BRL.format(b) + '</strong><span>' + (v > 0 ? '+' : '−') + PCT.format(Math.round(Math.abs(v) * 10) / 10) + '%</span></p>' +
-      '<p class="cr-crit-text">O novo valor entra no cálculo do preço de todos os pacotes (' + plural(n, 'ativo', 'ativos') + ' agora) e no valor em reais das ações e franquias.</p>' +
+      '<p class="cr-crit-text">O novo valor entra no cálculo do preço de todos os pacotes (' + plural(n, 'ativo', 'ativos') + ' agora) e no valor em reais das ações.</p>' +
       '<div class="cr-field"><label for="svRef">Para confirmar, digite: <span class="cr-phrase">' + phrase + '</span></label><input class="bq-input" id="svRef" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="svRefE" data-focus><p class="cr-err" id="svRefE" role="alert"></p></div></div>' };
   }
   function save() {
     var p = problem();
     if (p) { var f = $(p[0]), st = $('#grStatus'); f.classList.add('is-err'); f.focus(); st.className = 'cr-status is-err'; st.textContent = p[1]; toast(p[1]); return; }
-    var list = diff(), fr = list.some(function (x) { return x.area === 'Franquias'; }), cost = list.some(function (x) { return x.area === 'Custos'; }), pk = list.some(function (x) { return x.area === 'Pacotes'; });
+    var list = diff(), cost = list.some(function (x) { return x.area === 'Custos'; }), pk = list.some(function (x) { return x.area === 'Pacotes'; });
     var ref = list.some(function (x) { return x.item === 'Valor de referência de 1 crédito'; }) ? refConfirm() : null;
     var m = modal({
       lg: true, title: 'Confirmar alterações', sub: 'Confira o que muda antes de salvar. Tudo fica registrado com o seu nome.',
       body: '<div class="bq-table-box cr-diff"><table class="bq-table"><thead><tr><th>O que muda</th><th>De</th><th>Para</th></tr></thead><tbody>' + list.map(function (x) { return '<tr><td class="wrap">' + esc(x.item) + '</td><td class="cr-old">' + esc(x.from) + '</td><td class="cr-strong">' + esc(x.to) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         (pk ? '<p class="cr-help" style="margin:0">Quem já comprou mantém os créditos, o preço pago e a validade da compra.</p>' : '') +
-        (cost ? '<p class="cr-help" style="margin:0">Os custos valem para as próximas ações.</p>' : '') +
-        (fr ? '<p class="cr-help" style="margin:0">A franquia muda no ciclo atual: o saldo das plataformas ativas desses planos é atualizado agora. Créditos já usados não são cobrados de volta.</p>' : '') + (ref ? ref.html : ''),
+        (cost ? '<p class="cr-help" style="margin:0">Os custos valem para as próximas ações.</p>' : '') + (ref ? ref.html : ''),
       foot: CANCEL + '<button type="button" class="bq-btn bq-btn--primary" id="svOk"' + (ref ? ' disabled' : '') + '>Confirmar e salvar</button>'
     });
     function okRef() { return !ref || plain($('#svRef').value) === plain(ref.phrase); }
@@ -2969,21 +2952,14 @@ a.bq-user-mail:hover{text-decoration:underline}
       var ri = $('#svRef'), re = $('#svRefE');
       var bad = function (t) { re.textContent = t; ri.classList.toggle('is-err', !!t); };
       ri.addEventListener('input', function () { bad(''); $('#svOk').disabled = !okRef(); });
-      ['paste', 'drop'].forEach(function (ev) { ri.addEventListener(ev, function (e) { e.preventDefault(); bad('Digite a frase. Colar não é permitido nesta confirmação.'); }); });
-      ri.addEventListener('blur', function () { if (ri.value.trim() && !okRef()) bad('A frase está diferente. Confira o texto e o valor.'); });
-      ri.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; e.preventDefault(); if (okRef()) $('#svOk').click(); else bad('A frase está diferente. Confira o texto e o valor.'); });
+      ['paste', 'drop'].forEach(function (ev) { ri.addEventListener(ev, function (e) { e.preventDefault(); bad('Digite a palavra. Colar não é permitido nesta confirmação.'); }); });
+      ri.addEventListener('blur', function () { if (ri.value.trim() && !okRef()) bad('A palavra está diferente. Digite ALTERAR para confirmar.'); });
+      ri.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; e.preventDefault(); if (okRef()) $('#svOk').click(); else bad('A palavra está diferente. Digite ALTERAR para confirmar.'); });
     }
     $('#svOk').addEventListener('click', function () {
       if (!okRef()) return;
-      var t = now(), old = saved; list.forEach(function (x) { log(t, ME, x.area, x.item, x.from, x.to); });
-      var before = clone(old.plans); saved = clone(draft);
-      if (fr) CLIENTS.forEach(function (c) {
-        var a = before.filter(function (x) { return x.id === c.plan; })[0].q, n = planOf(c.plan).q, q = n - a;
-        if (!q || c.state !== 'Ativa') return;
-        c.got += q;
-        if (q > 0) c.fr += payDebt(c, q); else { q = -Math.min(c.fr, -q); c.fr += q; if (!q) return; }
-        move(c, t, 'Franquia', 'Franquia do ' + planOf(c.plan).name + ' alterada no ciclo', ME, q);
-      });
+      var t = now(); list.forEach(function (x) { log(t, ME, x.area, x.item, x.from, x.to); });
+      saved = clone(draft);
       m.close(); redrawAll(); toast('Alterações salvas');
     });
   }
