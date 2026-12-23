@@ -1843,7 +1843,7 @@ a.bq-user-mail:hover{text-decoration:underline}
         <div class="bq-rp-anchor bq-rp-anchor--left"><button type="button" class="bq-cal-btn" id="csCal" aria-haspopup="dialog" aria-expanded="false" aria-label="Selecionar período personalizado" title="Selecionar período personalizado"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z"/><path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg><span class="bq-cal-label"></span></button></div>
           <span class="bq-divider"></span>
           <select class="bq-select" id="csPlan" aria-label="Plano"><option value="">Plano</option></select>
-          <select class="bq-select" id="csSit" aria-label="Situação"><option value="">Situação</option><option>Normal</option><option>Saldo baixo</option><option>Negativo</option><option>Bloqueado</option><option>Congelado</option></select>
+          <select class="bq-select" id="csSit" aria-label="Situação"><option value="">Situação</option><option>Normal</option><option>Saldo baixo</option><option>Negativo</option><option>Congelado</option></select>
         </div>
         <button type="button" class="bq-btn bq-btn--ghost" id="csClear">Limpar filtros</button>
       </div>
@@ -2019,7 +2019,7 @@ a.bq-user-mail:hover{text-decoration:underline}
         <div class="bq-rp-anchor bq-rp-anchor--left"><button type="button" class="bq-cal-btn" id="txCal" aria-haspopup="dialog" aria-expanded="false" aria-label="Selecionar período personalizado" title="Selecionar período personalizado"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z"/><path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg><span class="bq-cal-label"></span></button></div>
         <span class="bq-divider"></span>
         <select class="bq-select" id="txPay" aria-label="Pagamento"><option value="">Pagamento</option><option>Cartão</option><option>Pix</option></select>
-        <select class="bq-select" id="txStatus" aria-label="Status"><option value="">Status</option><option>Pago</option><option>Pendente</option><option>Falhou</option><option>Estorno em análise</option><option>Estornado</option><option>Contestado</option><option>Contestação perdida</option></select>
+        <select class="bq-select" id="txStatus" aria-label="Status"><option value="">Status</option><option>Pago</option><option>Pendente</option><option>Falhou</option><option>Estorno em análise</option><option>Estornado</option><option>Contestado</option></select>
       </div>
       <button type="button" class="bq-btn bq-btn--ghost" id="txClear">Limpar filtros</button>
     </div>
@@ -2522,22 +2522,14 @@ a.bq-user-mail:hover{text-decoration:underline}
     });
   })();
   // ---------- compra contestada no cartão (chargeback) ----------
-  // Os créditos não usados saem do saldo, os já usados ficam negativos, e uso e compras param até a contestação ser encerrada.
+  // Mesma regra do estorno: os créditos não usados saem do saldo e os já usados ficam como saldo negativo.
   var seqCb = 31;
   function contest(c, l, date, why) {
     var b0 = bal(c), left = l.left, d;
-    l.cb = { id: 'CTT-' + (seqCb++), date: date, why: why, used: l.qty - left, left: left, open: true, by: '', note: '' };
-    d = c.debt + l.qty - left; l.left = 0; l.status = 'Contestado'; c.debt = 0; take(c, d); c.block = l;
+    l.cb = { id: 'CTT-' + (seqCb++), date: date, why: why, used: l.qty - left, left: left };
+    d = c.debt + l.qty - left; l.left = 0; l.status = 'Contestado'; c.debt = 0; take(c, d);
     move(c, date, 'Contestação', 'Compra contestada no cartão', 'Sistema', -l.qty, { why: 'Pacote ' + NUM.format(l.qty) + ' créditos · ' + l.id });
-    log(date, 'Sistema', 'Contestação', c.name + ': compra ' + l.id, 'Saldo de ' + creds(b0), 'Saldo de ' + creds(bal(c)) + ', bloqueado', why);
-  }
-  function endContest(c, l, kept, note, date, who) {
-    var b0 = bal(c), cb = l.cb; cb.open = false; cb.kept = kept; cb.note = note; cb.by = who; cb.done = date; c.block = null;
-    if (kept) {
-      var rest = payDebt(c, l.qty), back = Math.min(rest, cb.left); l.left = back; c.fr += rest - back; l.status = 'Pago';
-      move(c, date, 'Contestação', 'Contestação encerrada: créditos devolvidos', who, l.qty, { why: note });
-    } else l.status = 'Contestação perdida';
-    log(date, who, 'Contestação', c.name + ': ' + cb.id, 'Saldo de ' + creds(b0) + ', bloqueado', 'Saldo de ' + creds(bal(c)) + ', liberado', (kept ? 'Compra mantida. ' : 'Valor devolvido ao cliente. ') + note);
+    log(date, 'Sistema', 'Contestação', c.name + ': compra ' + l.id, 'Saldo de ' + creds(b0), 'Saldo de ' + creds(bal(c)), why);
   }
   (function () {
     var o = CLIENTS.filter(function (c) { return c.state === 'Ativa'; }).map(function (c) { return { c: c, l: buys(c).filter(function (l) { return l.pay === 'Cartão' && l.status === 'Pago' && !l.refund; }).pop() }; })
@@ -2545,7 +2537,7 @@ a.bq-user-mail:hover{text-decoration:underline}
     if (o) contest(o.c, o.l, at(TODAY, 8, 20), 'O titular do cartão não reconheceu a compra');
   })();
   function txStatus(l) { return l.refund && l.refund.status === 'Em análise' ? 'Estorno em análise' : l.status; }
-  var TXB = { 'Pago': 'green', 'Pendente': 'orange', 'Falhou': 'red', 'Estorno em análise': 'orange', 'Estornado': 'gray', 'Contestado': 'red', 'Contestação perdida': 'gray' };
+  var TXB = { 'Pago': 'green', 'Pendente': 'orange', 'Falhou': 'red', 'Estorno em análise': 'orange', 'Estornado': 'gray', 'Contestado': 'red' };
   function allTx() {
     var o = TRIES.slice(); CLIENTS.forEach(function (c) { buys(c).forEach(function (l) { o.push({ c: c, l: l }); }); });
     return o.sort(function (a, b) { return b.l.date - a.l.date; });
@@ -2555,11 +2547,10 @@ a.bq-user-mail:hover{text-decoration:underline}
   }
   function situation(c) {
     if (c.state !== 'Ativa') return 'Congelado';
-    if (c.block) return 'Bloqueado';
     var b = bal(c); if (b < 0) return 'Negativo';
     return c.got && b < saved.low ? 'Saldo baixo' : 'Normal';
   }
-  var SIT = { 'Normal': 'green', 'Saldo baixo': 'orange', 'Negativo': 'red', 'Bloqueado': 'red', 'Congelado': 'gray' };
+  var SIT = { 'Normal': 'green', 'Saldo baixo': 'orange', 'Negativo': 'red', 'Congelado': 'gray' };
   var MOV = { 'Consumo': 'gray', 'Franquia': 'green', 'Compra': 'green', 'Ajuste manual': 'orange', 'Expiração': 'red', 'Estorno': 'red', 'Contestação': 'red' };
   function totals(moves) {
     var t = { rec: 0, use: 0, exp: 0, out: 0, acts: {}, orig: { 'Franquia': 0, 'Compra': 0, 'Ajuste manual': 0 } };
@@ -2667,7 +2658,7 @@ a.bq-user-mail:hover{text-decoration:underline}
   });
   function bySlug(s) { return CLIENTS.filter(function (c) { return c.slug === s; })[0]; }
 
-  var seg = 0, SEG = [['Todas', function () { return true; }], ['Pagas', function (x) { return x === 'Pago'; }], ['Não concluídas', function (x) { return x === 'Pendente' || x === 'Falhou'; }], ['Estornos', function (x) { return /^Estorn/.test(x); }], ['Contestações', function (x) { return x === 'Contestado' || x === 'Contestação perdida'; }]];
+  var seg = 0, SEG = [['Todas', function () { return true; }], ['Pagas', function (x) { return x === 'Pago'; }], ['Não concluídas', function (x) { return x === 'Pendente' || x === 'Falhou'; }], ['Estornos', function (x) { return /^Estorn/.test(x); }], ['Contestações', function (x) { return x === 'Contestado'; }]];
   function periodTxt() { var o = $('#dtPeriod'), t = o.options[o.selectedIndex].textContent; return o.value === '0' ? 'em todo o período' : o.value === 'custom' ? t.charAt(0).toLowerCase() + t.slice(1) : 'nos ' + t.toLowerCase(); }
   function split(k, v, d) { return '<div><p>' + k + '</p><strong>' + v + '</strong><span>' + d + '</span></div>'; }
   function renderUse(c, mv, t) {
@@ -2704,11 +2695,10 @@ a.bq-user-mail:hover{text-decoration:underline}
     var lots = c.lots.filter(function (l) { return l.left; }).sort(function (x, y) { return x.exp - y.exp; }), pk = sum(lots, function (l) { return l.left; }), end = addDays(nextCycle(c), -1);
     $('#dtWho').innerHTML = '<span class="bq-avatar" style="background:' + c.color + '">' + esc(c.initials) + '</span><div><h2 class="bq-title">' + esc(c.name) + '</h2><p class="bq-desc"><a href="https://' + c.platform + '/" target="_blank" rel="noopener">' + c.platform + '</a><span>' + planOf(c.plan).name + '</span>' + badge(s, SIT[s]) + '</p></div>';
     var note = s === 'Congelado' ? 'Plataforma ' + c.state.toLowerCase() + ': o saldo está congelado, sem consumo nem compra. A franquia volta no próximo ciclo após a reativação.'
-      : s === 'Bloqueado' ? 'Compra ' + c.block.id + ' contestada no cartão: uso e compras de créditos ficam bloqueados até a contestação ser encerrada.'
       : s === 'Negativo' ? 'Saldo negativo: novas ações ficam bloqueadas. As próximas entradas cobrem primeiro os ' + creds(-b) + ' em aberto.' : '';
     $('#dtNote').innerHTML = note ? '<p class="bq-note">' + note + '</p>' : '';
     $('#dtBal').innerHTML = '<strong class="' + (b < 0 ? 'cr-neg' : '') + '">' + (b < 0 ? signed(b) : NUM.format(b)) + '</strong> créditos';
-    $('#dtBalNote').textContent = live ? c.block ? 'Bloqueado até a contestação ser encerrada' : b < 0 ? 'A cobrir nas próximas entradas' : 'Quanto o cliente pode usar hoje' : 'Congelado até a plataforma ser reativada';
+    $('#dtBalNote').textContent = live ? b < 0 ? 'A cobrir nas próximas entradas' : 'Quanto o cliente pode usar hoje' : 'Congelado até a plataforma ser reativada';
     $('#dtSplit').innerHTML = split('Franquia do plano', NUM.format(c.fr), q ? 'de ' + NUM.format(q) + (live ? ' · renova em ' + fmtDate(nextCycle(c)) : '') : 'plano sem franquia') +
       split('Pacotes e ajustes', NUM.format(pk), lots.length ? 'próximo vencimento em ' + fmtDate(lots[0].exp) : 'nenhum crédito avulso');
     var sl = sales(c, dtP.get());
@@ -2827,31 +2817,6 @@ a.bq-user-mail:hover{text-decoration:underline}
     });
   }
 
-  function openEnd(c, l) {
-    var kept = true, cb = l.cb, m = modal({
-      title: 'Encerrar contestação ' + cb.id, sub: esc(c.name) + ' · ' + c.platform,
-      body: '<div><p class="cr-label">Qual foi o resultado no banco?</p><div class="bq-seg" role="group"><button type="button" class="is-active" data-m="1" aria-pressed="true">Compra mantida</button><button type="button" data-m="0" aria-pressed="false">Valor devolvido</button></div><p class="cr-help" id="cbH"></p></div>' +
-        '<dl class="cr-sum"><div><dt>Compra</dt><dd>' + l.id + ' · ' + BRL.format(l.value) + '</dd></div><div><dt>Saldo atual</dt><dd>' + balTxt(bal(c)) + '</dd></div><div><dt>Saldo após encerrar</dt><dd id="cbN"></dd></div></dl>' +
-        '<div class="cr-field"><label for="cbW">Observação</label><textarea class="bq-input" id="cbW" maxlength="200" data-focus></textarea><p class="cr-err" id="cbE"></p><p class="cr-help">Fica no histórico de alterações, com o seu nome.</p></div>',
-      foot: CANCEL + '<button type="button" class="bq-btn bq-btn--primary" id="cbOk">Encerrar e liberar</button>'
-    });
-    var w = $('#cbW');
-    function draw() {
-      $('#cbN').innerHTML = balTxt(bal(c) + (kept ? l.qty : 0));
-      $('#cbH').textContent = kept ? 'Os créditos do pacote voltam ao saldo, e o cliente volta a usar e comprar.' : 'Os créditos não voltam. O cliente é liberado para comprar, e o saldo negativo é coberto pelas próximas entradas.';
-    }
-    m.el.addEventListener('click', function (e) {
-      var s = e.target.closest('[data-m]'); if (!s) return; kept = s.getAttribute('data-m') === '1';
-      $$('[data-m]', m.el).forEach(function (x) { x.classList.toggle('is-active', x === s); x.setAttribute('aria-pressed', x === s); }); draw();
-    });
-    w.addEventListener('input', function () { $('#cbE').textContent = ''; w.classList.remove('is-err'); });
-    $('#cbOk').addEventListener('click', function () {
-      if (!w.value.trim()) { $('#cbE').textContent = 'Informe uma observação.'; w.classList.add('is-err'); return w.focus(); }
-      endContest(c, l, kept, w.value.trim(), now(), ME); m.close(); redrawAll(); toast('Contestação encerrada');
-    });
-    draw();
-  }
-
   function openTx(c, l) {
     var st = txStatus(l), rf = l.refund, cb = l.cb;
     if (st === 'Estorno em análise') return openRefund(c, l);
@@ -2861,14 +2826,12 @@ a.bq-user-mail:hover{text-decoration:underline}
     if (rf) rows += row('Pedido de estorno', rf.id + ' · ' + fmtDate(rf.date)) + row('Motivo do pedido', esc(rf.why)) + row(rf.status === 'Recusado' ? 'Recusado por' : 'Estornado por', esc(rf.by) + ' · ' + fmtDateTime(rf.done)) + (rf.note ? row('Motivo da recusa', esc(rf.note)) : '');
     if (cb) {
       rows += row('Contestação', cb.id + ' · ' + fmtDateTime(cb.date)) + row('Motivo informado pelo banco', esc(cb.why)) + row('Créditos removidos', NUM.format(cb.left)) + row('Já usados, a cobrir', NUM.format(cb.used));
-      if (!cb.open) rows += row('Resultado', cb.kept ? 'Compra mantida' : 'Valor devolvido ao cliente') + row('Encerrada por', esc(cb.by) + ' · ' + fmtDateTime(cb.done)) + row('Observação', esc(cb.note));
     }
     var m = modal({
       title: 'Transação ' + l.id, sub: esc(c.name) + ' · ' + fmtDateTime(l.date),
-      body: '<dl class="cr-sum">' + rows + '</dl>' + (st === 'Pendente' ? '<p class="cr-help" style="margin:0">Os créditos entram no saldo quando o Pix for pago.</p>' : st === 'Falhou' ? '<p class="cr-help" style="margin:0">O pagamento não foi aprovado. Nenhum crédito entrou no saldo.</p>' : st === 'Contestado' ? '<p class="bq-note" style="margin:0">O cliente está sem usar e sem comprar créditos. Encerre a contestação quando o banco der o resultado.</p>' : ''),
-      foot: (st === 'Contestado' ? '<button type="button" class="bq-btn bq-btn--ghost" id="txEnd">Encerrar contestação</button>' : '') + (paid ? '<button type="button" class="bq-btn bq-btn--ghost" id="txRef">Estornar pacote</button>' : '') + '<button type="button" class="bq-btn bq-btn--primary" data-close>Fechar</button>'
+      body: '<dl class="cr-sum">' + rows + '</dl>' + (st === 'Pendente' ? '<p class="cr-help" style="margin:0">Os créditos entram no saldo quando o Pix for pago.</p>' : st === 'Falhou' ? '<p class="cr-help" style="margin:0">O pagamento não foi aprovado. Nenhum crédito entrou no saldo.</p>' : st === 'Contestado' ? '<p class="bq-note" style="margin:0">O banco devolveu o valor ao cliente. Os créditos já usados ficaram como saldo negativo, coberto pelas próximas entradas.</p>' : ''),
+      foot: (paid ? '<button type="button" class="bq-btn bq-btn--ghost" id="txRef">Estornar pacote</button>' : '') + '<button type="button" class="bq-btn bq-btn--primary" data-close>Fechar</button>'
     });
-    if (st === 'Contestado') $('#txEnd').addEventListener('click', function () { m.close(); openEnd(c, l); });
     if (paid) $('#txRef').addEventListener('click', function () { m.close(); openRefund(c, l); });
   }
 

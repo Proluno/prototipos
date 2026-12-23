@@ -1713,11 +1713,11 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   /* ---- Situação do saldo ---- */
   (function () {
     var q = function (s) { return document.querySelector(s); }, nCr = function (n) { return (n < 0 ? '−' : '') + fmt(n); };
-    var SUP = 'https://centralsuporte.proluno.com.br/proluno', CAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+    var CAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
     var baixo = SIT === 'baixo' || SIT === 'insuficiente';
     if (!baixo && SIT !== 'congelado' && SIT !== 'contestada') return;
     function aviso(cls, ic, t, p, btn) { var a = document.getElementById('crAviso'); if (cls) a.classList.add(cls); a.innerHTML = ic + '<div><strong>' + t + '</strong><p>' + p + '</p></div>' + btn; a.hidden = false; }
-    var plano = '<a class="pl-btn pl-btn--primary" href="../../09-ferramentas/07-meu-plano/index.html">Regularizar assinatura</a>', sup = '<a class="pl-btn pl-btn--primary" href="' + SUP + '" target="_blank" rel="noopener">Falar com o suporte</a>';
+    var plano = '<a class="pl-btn pl-btn--primary" href="../../09-ferramentas/07-meu-plano/index.html">Regularizar assinatura</a>';
     var num = q('.cr-balance-num strong'), nota = q('.cr-balance-note'), foot = q('.cr-balance-foot'), vs = document.querySelectorAll('.cr-split-v'), ds = document.querySelectorAll('.cr-split-d');
     var tr = document.querySelectorAll('.cr-detail tbody tr'), cel = function (i, j) { return tr[i].children[j]; };
     num.textContent = nCr(SALDO_ATUAL); q('.cr-detail tfoot td:last-child').textContent = nCr(SALDO_ATUAL);
@@ -1733,12 +1733,11 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
       foot.innerHTML = '<p><strong>Compra indisponível</strong>Regularize a assinatura para comprar créditos.</p>';
     }
     if (SIT === 'contestada') {
-      aviso('is-blocked', icon('alert'), 'Uso e compras de créditos bloqueados', 'A compra CR-10482 foi contestada no cartão. Os 80 créditos não usados saíram do saldo, e os 120 já usados ficaram como saldo negativo. O bloqueio termina quando a contestação for encerrada.', sup);
+      aviso('is-blocked', icon('alert'), 'Seu saldo está negativo', 'A compra CR-10482 foi contestada no cartão, e o valor foi devolvido. Os 80 créditos não usados saíram do saldo, e os 120 já usados ficaram como saldo negativo. Os próximos créditos cobrem essa diferença primeiro.', '<a class="pl-btn pl-btn--primary" href="01-comprar-creditos/index.html">Comprar créditos</a>');
       TX[0].st = 'contestado'; num.classList.add('cr-neg'); nota.textContent = 'Saldo negativo: parte do pacote contestado já tinha sido usada.';
       vs[1].textContent = '−120'; vs[1].classList.add('cr-neg'); ds[1].textContent = 'usados do pacote contestado';
       cel(1, 0).querySelector('small').textContent = 'Compra contestada em 16/12/2026'; cel(1, 2).textContent = '—'; cel(1, 3).textContent = '−120'; cel(1, 3).classList.add('cr-neg');
       q('.cr-detail tfoot td:last-child').classList.add('cr-neg');
-      foot.innerHTML = '<p><strong>Compra indisponível</strong>Você volta a comprar quando a contestação for encerrada.</p>';
     }
   })();
   renderTx();
@@ -1825,7 +1824,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   var SALDO = ESTADO ? ESTADOS[ESTADO][0] : 125, USADOS = ESTADO ? ESTADOS[ESTADO][1] : 455;
   var PASTA = '/01-area-do-assinante/', p = location.href.split(/[?#]/)[0], i = p.lastIndexOf(PASTA);
   var BASE = (i < 0 ? '' : p.slice(0, i) + PASTA) + '08-configuracoes/05-creditos/';
-  var COMPRAR = BASE + '01-comprar-creditos/index.html', PLANO = BASE + '../../09-ferramentas/07-meu-plano/index.html', SUPORTE = 'https://centralsuporte.proluno.com.br/proluno';
+  var COMPRAR = BASE + '01-comprar-creditos/index.html', PLANO = BASE + '../../09-ferramentas/07-meu-plano/index.html';
 
   var CSS = [
     '.ai-credits{box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;flex-shrink:0;height:36px;margin:0;padding:0 14px 0 11px;border:1px solid transparent;border-radius:999px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#F59E0B,#E8761A 45%,#7C3AED) border-box;font-family:Montserrat,sans-serif;font-size:13.5px;font-weight:500;line-height:1;color:#27272a;cursor:pointer;white-space:nowrap;transition:box-shadow .15s}',
@@ -1911,8 +1910,8 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   /* Situação do saldo: muda a cor do selo, o cartão e o aviso de bloqueio */
   function situacao() {
     if (ESTADO === 'congelado') return { cls: 'is-frozen', icone: CAD, nome: 'congelados', nota: '<b>Créditos congelados.</b> A assinatura da plataforma está com pagamento pendente.', acao: link(PLANO, 'Regularizar', 'ai-main') };
-    if (ESTADO === 'contestada') return { cls: 'is-blocked', icone: TRI, nome: 'bloqueados', nota: '<b>Uso e compras bloqueados.</b> Uma compra de créditos foi contestada no cartão.', acao: link(SUPORTE, 'Falar com o suporte', 'ai-main') };
     var compra = link(COMPRAR, 'Comprar créditos', 'ai-main');
+    if (SALDO < 0) return { cls: 'is-blocked', icone: TRI, nome: 'negativos', nota: '<b>Seu saldo está negativo.</b> Os próximos créditos cobrem essa diferença primeiro.', acao: compra };
     if (SALDO < LIMITE) return { cls: 'is-low', icone: TRI, nome: 'disponíveis, saldo baixo', nota: '<b>Seu saldo está baixo.</b> Compre créditos para continuar usando as ações com IA.', acao: compra };
     return { cls: '', icone: SPARK, nome: 'disponíveis', nota: '', acao: compra };
   }
@@ -2009,10 +2008,9 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
     function desenhar() {
-      var s = situacao(), livre = ESTADO !== 'congelado' && ESTADO !== 'contestada', ok = livre && SALDO >= o.custo, t, p, linhas = '', acao = s.acao;
+      var s = situacao(), livre = ESTADO !== 'congelado', ok = livre && SALDO >= o.custo, t, p, linhas = '', acao = s.acao;
       if (ok) { t = 'Créditos adicionados'; p = 'Seu saldo agora é de ' + cred(SALDO) + '. Você já pode continuar de onde parou.'; acao = '<button type="button" class="ai-main" data-ok>Continuar</button>'; }
       else if (ESTADO === 'congelado') { t = 'Seus créditos estão congelados'; p = 'A assinatura da plataforma está com pagamento pendente. Regularize para voltar a usar os créditos.'; }
-      else if (ESTADO === 'contestada') { t = 'Uso de créditos bloqueado'; p = 'Uma compra de créditos foi contestada no cartão. O uso e as compras voltam quando a contestação for encerrada.'; }
       else { t = 'Créditos insuficientes'; p = 'Seu saldo não cobre esta ação. Compre créditos para continuar.'; }
       if (!ok) linhas = '<dl><div><dt>' + o.acao + '</dt><dd>' + cred(o.custo) + '</dd></div><div><dt>Seu saldo</dt><dd>' + cred(SALDO) + '</dd></div>' + (livre ? '<div class="is-miss"><dt>Faltam</dt><dd>' + cred(o.custo - SALDO) + '</dd></div>' : '') + '</dl>';
       bg.innerHTML = '<div class="ai-lock-box" role="dialog" aria-modal="true" aria-labelledby="aiLockT"><button type="button" class="ai-x" data-sair aria-label="Fechar">' + FECHA + '</button><span class="ai-lock-ic ' + (ok ? 'is-ok' : s.cls) + '">' + (ok ? SPARK : s.icone) + '</span><h2 id="aiLockT">' + t + '</h2><p>' + p + '</p>' + linhas +
@@ -2032,7 +2030,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   window.addEventListener('storage', function (e) { if (e.key === 'pl-creditos-saldo' && ESTADO && e.newValue) atualizar(+e.newValue.split('|')[0]); });
   window.PLCreditos = {
     estado: ESTADO,
-    pode: function (custo) { return ESTADO !== 'congelado' && ESTADO !== 'contestada' && SALDO >= custo; },
+    pode: function (custo) { return ESTADO !== 'congelado' && SALDO >= custo; },
     bloquear: bloquear,
     comprou: function (v) { atualizar(v); try { localStorage.setItem('pl-creditos-saldo', v + '|' + Date.now()); } catch (e) {} }
   };
