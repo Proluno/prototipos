@@ -1163,12 +1163,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
 
 
 
-  .pv-switch { position: fixed; left: 16px; bottom: 16px; z-index: 9999; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--radius-full); background: #1A202C; box-shadow: 0 8px 24px rgba(0,0,0,.25); font-family: var(--font-sans); }
-  .pv-switch span { padding: 0 8px 0 10px; font-size: 12px; font-weight: 600; color: #CBD5E0; }
-  .pv-switch button { height: 30px; padding: 0 12px; border: 0; border-radius: var(--radius-full); background: none; font: inherit; font-size: 12.5px; font-weight: 600; color: #E2E8F0; cursor: pointer; }
-  .pv-switch button.is-on { background: var(--primary); color: #fff; }
-  @media (max-width: 768px) { .pv-switch { bottom: 84px; } }
-  @media (max-width: 768px) { body .pv-switch { bottom: 12px; } .pl-app-content { padding-bottom: 72px; } }
 </style>
 </head>
 <body data-page="08-configuracoes/05-creditos/">
@@ -1441,7 +1435,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   window.PLShell = { icon: icon, esc: esc, norm: norm, plural: plural, toast: toast, flash: flash };
 })();
 </script>
-<div class="pv-switch" role="group" aria-label="Estado da prévia"><span>Prévia</span><button type="button" class="is-on" data-pe="dados">Com histórico</button><button type="button" data-pe="vazio">Vazio</button></div>
 <div class="pl-menu pl-menu-pop" id="txMenu" role="menu" hidden>
   <button class="pl-menu-item" type="button" role="menuitem" data-tx="detalhes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ver detalhes</button>
   <button class="pl-menu-item is-danger" type="button" role="menuitem" data-tx="estorno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Pedir estorno</button>
@@ -1752,12 +1745,6 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
     pag = +b.dataset.go; render(); document.getElementById('crHist').scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
   render();
-
-  /* Prévia: com / sem movimentações */
-  document.querySelectorAll('[data-pe]').forEach(function (b) { b.addEventListener('click', function () {
-    document.body.classList.toggle('pv-empty', b.dataset.pe === 'vazio');
-    document.querySelectorAll('[data-pe]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-  }); });
 })();
 </script>
 <script data-embutido="01-area-do-assinante/assets/creditos-header.js">
