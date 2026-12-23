@@ -1906,7 +1906,7 @@ a.bq-user-mail:hover{text-decoration:underline}
         <tbody id="dtSrc"></tbody></table></div>
     </div>
     <div class="bq-card">
-      <div class="bq-card-head"><div><p class="bq-card-title">Transações</p><p class="bq-card-desc">Compras de pacotes e pedidos de reembolso deste cliente, em todo o período</p></div>
+      <div class="bq-card-head"><div><p class="bq-card-title">Transações</p><p class="bq-card-desc">Compras de pacotes e pedidos de estorno deste cliente, em todo o período</p></div>
         <div class="bq-seg" id="dtSeg" role="group" aria-label="Filtrar transações"></div></div>
       <div class="bq-table-box"><table class="bq-table">
         <thead><tr><th>Data / ID</th><th>Pacote</th><th>Pagamento</th><th class="num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
@@ -2000,7 +2000,7 @@ a.bq-user-mail:hover{text-decoration:underline}
   <div class="bq-head">
     <div>
       <h2 class="bq-title">Transações</h2>
-      <p class="bq-desc">Todas as compras de pacotes de créditos e os pedidos de reembolso</p>
+      <p class="bq-desc">Todas as compras de pacotes de créditos e os pedidos de estorno</p>
     </div>
     <div class="bq-actions"><button type="button" class="bq-btn bq-btn--outline" id="txExport"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Exportar CSV</button></div>
   </div>
@@ -2019,7 +2019,7 @@ a.bq-user-mail:hover{text-decoration:underline}
         <div class="bq-rp-anchor bq-rp-anchor--left"><button type="button" class="bq-cal-btn" id="txCal" aria-haspopup="dialog" aria-expanded="false" aria-label="Selecionar período personalizado" title="Selecionar período personalizado"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z"/><path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg><span class="bq-cal-label"></span></button></div>
         <span class="bq-divider"></span>
         <select class="bq-select" id="txPay" aria-label="Pagamento"><option value="">Pagamento</option><option>Cartão</option><option>Pix</option></select>
-        <select class="bq-select" id="txStatus" aria-label="Status"><option value="">Status</option><option>Pago</option><option>Pendente</option><option>Falhou</option><option>Reembolso em análise</option><option>Reembolsado</option><option>Contestado</option><option>Estornado</option></select>
+        <select class="bq-select" id="txStatus" aria-label="Status"><option value="">Status</option><option>Pago</option><option>Pendente</option><option>Falhou</option><option>Estorno em análise</option><option>Estornado</option><option>Contestado</option><option>Contestação perdida</option></select>
       </div>
       <button type="button" class="bq-btn bq-btn--ghost" id="txClear">Limpar filtros</button>
     </div>
@@ -2039,7 +2039,7 @@ a.bq-user-mail:hover{text-decoration:underline}
   <div class="bq-head">
     <div>
       <h2 class="bq-title">Histórico de alterações</h2>
-      <p class="bq-desc">Quem alterou o quê e quando em pacotes, custos, franquias, regras, ajustes e reembolsos</p>
+      <p class="bq-desc">Quem alterou o quê e quando em pacotes, custos, franquias, regras, ajustes e estornos</p>
     </div>
     <div class="bq-actions"><button type="button" class="bq-btn bq-btn--outline" id="auExport"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Exportar CSV</button></div>
   </div>
@@ -2056,7 +2056,7 @@ a.bq-user-mail:hover{text-decoration:underline}
         </select>
         <div class="bq-rp-anchor bq-rp-anchor--left"><button type="button" class="bq-cal-btn" id="auCal" aria-haspopup="dialog" aria-expanded="false" aria-label="Selecionar período personalizado" title="Selecionar período personalizado"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zM1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857V3.857z"/><path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg><span class="bq-cal-label"></span></button></div>
         <span class="bq-divider"></span>
-        <select class="bq-select" id="auArea" aria-label="Área"><option value="">Área</option><option>Pacotes</option><option>Custos</option><option>Franquias</option><option>Regras</option><option>Ajuste manual</option><option>Reembolso</option><option>Contestação</option></select>
+        <select class="bq-select" id="auArea" aria-label="Área"><option value="">Área</option><option>Pacotes</option><option>Custos</option><option>Franquias</option><option>Regras</option><option>Ajuste manual</option><option>Estorno</option><option>Contestação</option></select>
         <select class="bq-select" id="auWho" aria-label="Autor"><option value="">Autor</option></select>
       </div>
       <button type="button" class="bq-btn bq-btn--ghost" id="auClear">Limpar filtros</button>
@@ -2418,11 +2418,11 @@ a.bq-user-mail:hover{text-decoration:underline}
     log(date, who, 'Ajuste manual', c.name + ': saldo', creds(b0), creds(bal(c)), why);
   }
   function refund(c, l, date, who) {
-    var b0 = bal(c); c.debt += l.qty - l.left; l.left = 0; l.status = 'Reembolsado';
+    var b0 = bal(c); c.debt += l.qty - l.left; l.left = 0; l.status = 'Estornado';
     // o que restar de saldo cobre a parte que já tinha sido usada
     var d = c.debt; c.debt = 0; take(c, d);
-    move(c, date, 'Reembolso', 'Pacote ' + NUM.format(l.qty) + ' créditos', who, -l.qty, { why: BRL.format(l.value) + ' devolvidos no ' + l.pay });
-    log(date, who, 'Reembolso', c.name + ': pacote de ' + creds(l.qty) + ' (' + l.id + ')', 'Saldo de ' + creds(b0), 'Saldo de ' + creds(bal(c)), l.refund.why);
+    move(c, date, 'Estorno', 'Pacote ' + NUM.format(l.qty) + ' créditos', who, -l.qty, { why: BRL.format(l.value) + ' devolvidos no ' + l.pay });
+    log(date, who, 'Estorno', c.name + ': pacote de ' + creds(l.qty) + ' (' + l.id + ')', 'Saldo de ' + creds(b0), 'Saldo de ' + creds(bal(c)), l.refund.why);
   }
 
   var CONF = { // plano, dias sem uso até hoje (congelado), ritmo de uso, situação da plataforma, nunca compra pacote
@@ -2496,7 +2496,7 @@ a.bq-user-mail:hover{text-decoration:underline}
     all.sort(function (a, b) { return a.date - b.date; }).forEach(function (l, i) { l.id = 'CRD-' + (7310 + i); });
   })();
 
-  // pedidos de reembolso vindos da Área do Assinante
+  // pedidos de estorno vindos da Área do Assinante
   function buys(c) { return c.lots.filter(function (l) { return !l.adj; }); }
   function used(l) { return l.refund && l.refund.used != null ? l.refund.used : l.qty - l.left; }
   function askRefund(c, l, date, why, status) { l.refund = { id: 'EST-' + (seqRef++), date: date, why: why, status: status || 'Em análise', used: null, by: '', note: '' }; }
@@ -2505,8 +2505,8 @@ a.bq-user-mail:hover{text-decoration:underline}
     CLIENTS.forEach(function (c) { var b = buys(c); if (b.length && c.state !== 'Cancelada') pool.push({ c: c, l: b[b.length - 1] }); });
     pool.sort(function (a, b) { return (b.l.date - a.l.date); });
     var why = ['Comprei o pacote errado', 'Não vou usar mais os créditos', 'Compra feita em duplicidade', 'Os créditos não atenderam ao que eu precisava', 'Cobrança que não reconheço'];
-    var res = ['Recusado', 'Em análise', 'Em análise', 'Reembolsado', 'Em análise'];
-    // um dos reembolsos deixa o cliente com o saldo um pouco negativo, porque parte do pacote já foi usada
+    var res = ['Recusado', 'Em análise', 'Em análise', 'Estornado', 'Em análise'];
+    // um dos estornos deixa o cliente com o saldo um pouco negativo, porque parte do pacote já foi usada
     var neg = pool.filter(function (x) { return bal(x.c) < x.l.qty; }).sort(function (a, b) { return (bal(b.c) - b.l.qty) - (bal(a.c) - a.l.qty); })[0];
     var rest = pool.filter(function (x) { return x !== neg; }).slice(0, 4), order = rest.slice(0, 3).concat([neg], rest.slice(3));
     order.map(function (x, i) {
@@ -2517,8 +2517,8 @@ a.bq-user-mail:hover{text-decoration:underline}
       var x = o.x; askRefund(x.c, x.l, o.ask, o.why);
       if (o.res === 'Recusado') {
         var rf = x.l.refund; rf.status = 'Recusado'; rf.by = FIN; rf.note = 'O cliente confirmou por telefone que vai usar os créditos.'; rf.used = x.l.qty - x.l.left; rf.done = at(TODAY, 8, 40);
-        log(rf.done, FIN, 'Reembolso', x.c.name + ': pedido ' + rf.id, 'Em análise', 'Recusado', rf.note);
-      } else if (o.res === 'Reembolsado') decide(x.c, x.l, at(TODAY, 9, 15), FIN);
+        log(rf.done, FIN, 'Estorno', x.c.name + ': pedido ' + rf.id, 'Em análise', 'Recusado', rf.note);
+      } else if (o.res === 'Estornado') decide(x.c, x.l, at(TODAY, 9, 15), FIN);
     });
   })();
   // ---------- compra contestada no cartão (chargeback) ----------
@@ -2528,15 +2528,15 @@ a.bq-user-mail:hover{text-decoration:underline}
     var b0 = bal(c), left = l.left, d;
     l.cb = { id: 'CTT-' + (seqCb++), date: date, why: why, used: l.qty - left, left: left, open: true, by: '', note: '' };
     d = c.debt + l.qty - left; l.left = 0; l.status = 'Contestado'; c.debt = 0; take(c, d); c.block = l;
-    move(c, date, 'Estorno', 'Compra contestada no cartão', 'Sistema', -l.qty, { why: 'Pacote ' + NUM.format(l.qty) + ' créditos · ' + l.id });
+    move(c, date, 'Contestação', 'Compra contestada no cartão', 'Sistema', -l.qty, { why: 'Pacote ' + NUM.format(l.qty) + ' créditos · ' + l.id });
     log(date, 'Sistema', 'Contestação', c.name + ': compra ' + l.id, 'Saldo de ' + creds(b0), 'Saldo de ' + creds(bal(c)) + ', bloqueado', why);
   }
   function endContest(c, l, kept, note, date, who) {
     var b0 = bal(c), cb = l.cb; cb.open = false; cb.kept = kept; cb.note = note; cb.by = who; cb.done = date; c.block = null;
     if (kept) {
       var rest = payDebt(c, l.qty), back = Math.min(rest, cb.left); l.left = back; c.fr += rest - back; l.status = 'Pago';
-      move(c, date, 'Estorno', 'Contestação encerrada: créditos devolvidos', who, l.qty, { why: note });
-    } else l.status = 'Estornado';
+      move(c, date, 'Contestação', 'Contestação encerrada: créditos devolvidos', who, l.qty, { why: note });
+    } else l.status = 'Contestação perdida';
     log(date, who, 'Contestação', c.name + ': ' + cb.id, 'Saldo de ' + creds(b0) + ', bloqueado', 'Saldo de ' + creds(bal(c)) + ', liberado', (kept ? 'Compra mantida. ' : 'Valor devolvido ao cliente. ') + note);
   }
   (function () {
@@ -2544,14 +2544,14 @@ a.bq-user-mail:hover{text-decoration:underline}
       .filter(function (x) { return x.l && bal(x.c) >= 0 && bal(x.c) < x.l.qty; }).sort(function (a, b) { return b.l.date - a.l.date; })[0];
     if (o) contest(o.c, o.l, at(TODAY, 8, 20), 'O titular do cartão não reconheceu a compra');
   })();
-  function txStatus(l) { return l.refund && l.refund.status === 'Em análise' ? 'Reembolso em análise' : l.status; }
-  var TXB = { 'Pago': 'green', 'Pendente': 'orange', 'Falhou': 'red', 'Reembolso em análise': 'orange', 'Reembolsado': 'gray', 'Contestado': 'red', 'Estornado': 'gray' };
+  function txStatus(l) { return l.refund && l.refund.status === 'Em análise' ? 'Estorno em análise' : l.status; }
+  var TXB = { 'Pago': 'green', 'Pendente': 'orange', 'Falhou': 'red', 'Estorno em análise': 'orange', 'Estornado': 'gray', 'Contestado': 'red', 'Contestação perdida': 'gray' };
   function allTx() {
     var o = TRIES.slice(); CLIENTS.forEach(function (c) { buys(c).forEach(function (l) { o.push({ c: c, l: l }); }); });
     return o.sort(function (a, b) { return b.l.date - a.l.date; });
   }
   function decide(c, l, date, who) {
-    l.refund.used = l.qty - l.left; l.refund.status = 'Reembolsado'; l.refund.by = who; l.refund.done = date; refund(c, l, date, who);
+    l.refund.used = l.qty - l.left; l.refund.status = 'Estornado'; l.refund.by = who; l.refund.done = date; refund(c, l, date, who);
   }
   function situation(c) {
     if (c.state !== 'Ativa') return 'Congelado';
@@ -2560,13 +2560,13 @@ a.bq-user-mail:hover{text-decoration:underline}
     return c.got && b < saved.low ? 'Saldo baixo' : 'Normal';
   }
   var SIT = { 'Normal': 'green', 'Saldo baixo': 'orange', 'Negativo': 'red', 'Bloqueado': 'red', 'Congelado': 'gray' };
-  var MOV = { 'Consumo': 'gray', 'Franquia': 'green', 'Compra': 'green', 'Ajuste manual': 'orange', 'Expiração': 'red', 'Reembolso': 'red', 'Estorno': 'red' };
+  var MOV = { 'Consumo': 'gray', 'Franquia': 'green', 'Compra': 'green', 'Ajuste manual': 'orange', 'Expiração': 'red', 'Estorno': 'red', 'Contestação': 'red' };
   function totals(moves) {
     var t = { rec: 0, use: 0, exp: 0, out: 0, acts: {}, orig: { 'Franquia': 0, 'Compra': 0, 'Ajuste manual': 0 } };
     moves.forEach(function (m) {
       if (m.type === 'Consumo') { t.use -= m.q; t.acts[m.act] = (t.acts[m.act] || 0) - m.q; }
       else if (m.type === 'Expiração') t.exp -= m.q;
-      else if (m.type === 'Estorno') t.out -= m.q;
+      else if (m.type === 'Contestação') t.out -= m.q;
       else if (m.q > 0) { t.rec += m.q; t.orig[m.type] += m.q; }
       else t.out -= m.q;
     });
@@ -2625,7 +2625,7 @@ a.bq-user-mail:hover{text-decoration:underline}
   var cs = { page: 1, size: 10 }, dt = { page: 1, size: 10 }, cur = null;
   var csP = Period('cs', 30, function () { cs.page = 1; renderList(); }), dtP = Period('dt', 30, function () { dt.page = 1; renderDetail(); });
   $('#csPlan').insertAdjacentHTML('beforeend', saved.plans.map(function (p) { return '<option value="' + p.id + '">' + p.name + '</option>'; }).join(''));
-  // vendas pagas no período, sem os pacotes reembolsados (mesma conta do "Volume pago" em Transações)
+  // vendas pagas no período, sem os pacotes estornados (mesma conta do "Volume pago" em Transações)
   function sales(c, p) { return inside(buys(c), p).filter(function (l) { return l.status === 'Pago'; }); }
   function csRows() {
     var s = term('#csSearch'), pl = +$('#csPlan').value, si = $('#csSit').value, p = csP.get();
@@ -2667,7 +2667,7 @@ a.bq-user-mail:hover{text-decoration:underline}
   });
   function bySlug(s) { return CLIENTS.filter(function (c) { return c.slug === s; })[0]; }
 
-  var seg = 0, SEG = [['Todas', function () { return true; }], ['Pagas', function (x) { return x === 'Pago'; }], ['Não concluídas', function (x) { return x === 'Pendente' || x === 'Falhou'; }], ['Reembolsos', function (x) { return /^Reembols/.test(x); }], ['Contestações', function (x) { return x === 'Contestado' || x === 'Estornado'; }]];
+  var seg = 0, SEG = [['Todas', function () { return true; }], ['Pagas', function (x) { return x === 'Pago'; }], ['Não concluídas', function (x) { return x === 'Pendente' || x === 'Falhou'; }], ['Estornos', function (x) { return /^Estorn/.test(x); }], ['Contestações', function (x) { return x === 'Contestado' || x === 'Contestação perdida'; }]];
   function periodTxt() { var o = $('#dtPeriod'), t = o.options[o.selectedIndex].textContent; return o.value === '0' ? 'em todo o período' : o.value === 'custom' ? t.charAt(0).toLowerCase() + t.slice(1) : 'nos ' + t.toLowerCase(); }
   function split(k, v, d) { return '<div><p>' + k + '</p><strong>' + v + '</strong><span>' + d + '</span></div>'; }
   function renderUse(c, mv, t) {
@@ -2713,22 +2713,22 @@ a.bq-user-mail:hover{text-decoration:underline}
       split('Pacotes e ajustes', NUM.format(pk), lots.length ? 'próximo vencimento em ' + fmtDate(lots[0].exp) : 'nenhum crédito avulso');
     var sl = sales(c, dtP.get());
     $('#dtMini').innerHTML = [['Faturamento', BRL.format(sum(sl, function (l) { return l.value; })), plural(sl.length, 'pacote vendido', 'pacotes vendidos')], ['Recebidos', NUM.format(t.rec), 'franquia ' + NUM.format(t.orig['Franquia']) + ', compras ' + NUM.format(t.orig['Compra']) + ', ajustes ' + NUM.format(t.orig['Ajuste manual'])], ['Expirados', NUM.format(t.exp), 'não usados até o vencimento']]
-      .concat(t.out ? [['Removidos', NUM.format(t.out), 'reembolsos, contestações e ajustes']] : []).map(function (x) { return '<div><dt>' + x[0] + '<span>' + x[2] + '</span></dt><dd>' + x[1] + '</dd></div>'; }).join('');
+      .concat(t.out ? [['Removidos', NUM.format(t.out), 'estornos, contestações e ajustes']] : []).map(function (x) { return '<div><dt>' + x[0] + '<span>' + x[2] + '</span></dt><dd>' + x[1] + '</dd></div>'; }).join('');
     renderUse(c, mv, t);
 
     var src = [];
     if (q || c.fr) src.push(['Franquia do plano', planOf(c.plan).name, q, live ? c.fr ? due(end) : fmtDate(end) : 'Congelada', c.fr]);
     lots.forEach(function (l) { src.push([l.adj ? 'Ajuste manual' : 'Pacote de ' + creds(l.qty), (l.adj ? 'Adicionado' : 'Comprado') + ' em ' + fmtDate(l.date), l.qty, due(l.exp), l.left]); });
-    if (c.debt) src.push(['Créditos a cobrir', 'Já usados de um pacote reembolsado ou contestado, ou removidos em ajuste', '', '—', -c.debt]);
+    if (c.debt) src.push(['Créditos a cobrir', 'Já usados de um pacote estornado ou contestado, ou removidos em ajuste', '', '—', -c.debt]);
     $('#dtSrc').innerHTML = (src.map(function (x) { return '<tr><td class="cr-strong">' + x[0] + '<span class="bq-sub">' + x[1] + '</span></td><td class="num">' + (x[2] === '' ? '—' : NUM.format(x[2])) + '</td><td>' + x[3] + '</td><td class="num cr-strong' + (x[4] < 0 ? ' cr-neg' : '') + '">' + (x[4] < 0 ? signed(x[4]) : NUM.format(x[4])) + '</td></tr>'; }).join('') || empty(4, 'Este cliente ainda não recebeu créditos.')) +
       '<tr class="cr-total"><td colspan="3">Total disponível</td><td class="num">' + balTxt(b) + '</td></tr>';
 
     var all = allTx().filter(function (x) { return x.c === c; });
     $('#dtSeg').innerHTML = SEG.map(function (g, i) { return '<button type="button" data-seg="' + i + '" aria-pressed="' + (i === seg) + '"' + (i === seg ? ' class="is-active"' : '') + '>' + g[0] + ' ' + all.filter(function (x) { return g[1](txStatus(x.l)); }).length + '</button>'; }).join('');
     $('#dtPacks').innerHTML = all.filter(function (x) { return SEG[seg][1](txStatus(x.l)); }).map(function (x) {
-      var l = x.l, st = txStatus(l), an = st === 'Reembolso em análise';
+      var l = x.l, st = txStatus(l), an = st === 'Estorno em análise';
       return '<tr><td class="bq-mono">' + fmtDateTime(l.date) + '<span class="bq-sub">' + l.id + '</span></td><td class="cr-strong">' + creds(l.qty) + (l.status === 'Pago' ? '<span class="bq-sub">' + NUM.format(l.left) + ' ainda no saldo</span>' : '') + '</td><td class="bq-muted">' + l.pay + '</td><td class="num">' + BRL.format(l.value) + '</td>' +
-        '<td>' + badge(an ? 'Em análise' : st, TXB[st]) + (an ? '<span class="bq-sub">Pedido de reembolso</span>' : '') + '</td><td><button type="button" class="bq-btn ' + (an ? 'bq-btn--outline' : 'bq-btn--ghost') + ' cr-act" data-ref="' + l.id + '">' + (an ? 'Analisar' : 'Detalhes') + '</button></td></tr>';
+        '<td>' + badge(an ? 'Em análise' : st, TXB[st]) + (an ? '<span class="bq-sub">Pedido de estorno</span>' : '') + '</td><td><button type="button" class="bq-btn ' + (an ? 'bq-btn--outline' : 'bq-btn--ghost') + ' cr-act" data-ref="' + l.id + '">' + (an ? 'Analisar' : 'Detalhes') + '</button></td></tr>';
     }).join('') || empty(6, all.length ? 'Nenhuma transação deste tipo.' : 'Este cliente ainda não comprou pacotes.');
 
     var whos = {}; c.moves.forEach(function (m) { whos[m.who] = 1; });
@@ -2805,24 +2805,24 @@ a.bq-user-mail:hover{text-decoration:underline}
     var rf = l.refund, ask = rf && rf.status === 'Em análise', u = used(l), after = bal(c) - l.qty;
     var rows = '<dl class="cr-sum"><div><dt>Compra</dt><dd>' + l.id + ' · ' + fmtDate(l.date) + '</dd></div><div><dt>Pacote</dt><dd>' + creds(l.qty) + '</dd></div><div><dt>Valor a devolver</dt><dd>' + BRL.format(l.value) + ' · ' + l.pay + '</dd></div><div><dt>Créditos já usados</dt><dd>' + NUM.format(u) + '</dd></div>';
     var m = modal({
-      title: ask ? 'Analisar pedido ' + rf.id : 'Reembolsar pacote', sub: esc(c.name) + ' · ' + c.platform,
-      body: rows + '<div><dt>Saldo atual</dt><dd>' + balTxt(bal(c)) + '</dd></div><div><dt>Saldo após o reembolso</dt><dd>' + balTxt(after) + '</dd></div></dl>' +
+      title: ask ? 'Analisar pedido ' + rf.id : 'Estornar pacote', sub: esc(c.name) + ' · ' + c.platform,
+      body: rows + '<div><dt>Saldo atual</dt><dd>' + balTxt(bal(c)) + '</dd></div><div><dt>Saldo após o estorno</dt><dd>' + balTxt(after) + '</dd></div></dl>' +
         (after < 0 ? '<p class="bq-note" style="margin:0">O cliente já usou parte do pacote. O saldo fica negativo, e as próximas entradas cobrem essa diferença.</p>' : '') +
         (ask ? '<div><p class="cr-label">Motivo do pedido</p><p class="cr-modal-sub">' + esc(rf.why) + '</p></div>' : '') +
-        '<div class="cr-field"><label for="rfW">' + (ask ? 'Motivo da recusa' : 'Motivo do reembolso') + '</label><textarea class="bq-input" id="rfW" maxlength="200"' + (ask ? '' : ' data-focus') + '></textarea><p class="cr-err" id="rfE"></p>' + (ask ? '<p class="cr-help">Preencha só se for recusar. O cliente vê esse texto no pedido.</p>' : '') + '</div>',
-      foot: (ask ? '<button type="button" class="bq-btn bq-btn--ghost" id="rfNo">Recusar pedido</button>' : CANCEL) + '<button type="button" class="bq-btn bq-btn--primary" id="rfOk">Reembolsar ' + BRL.format(l.value) + '</button>'
+        '<div class="cr-field"><label for="rfW">' + (ask ? 'Motivo da recusa' : 'Motivo do estorno') + '</label><textarea class="bq-input" id="rfW" maxlength="200"' + (ask ? '' : ' data-focus') + '></textarea><p class="cr-err" id="rfE"></p>' + (ask ? '<p class="cr-help">Preencha só se for recusar. O cliente vê esse texto no pedido.</p>' : '') + '</div>',
+      foot: (ask ? '<button type="button" class="bq-btn bq-btn--ghost" id="rfNo">Recusar pedido</button>' : CANCEL) + '<button type="button" class="bq-btn bq-btn--primary" id="rfOk">Estornar ' + BRL.format(l.value) + '</button>'
     });
     var w = $('#rfW');
     function need(t) { if (w.value.trim()) return true; $('#rfE').textContent = t; w.classList.add('is-err'); w.focus(); return false; }
     w.addEventListener('input', function () { $('#rfE').textContent = ''; w.classList.remove('is-err'); });
     $('#rfOk').addEventListener('click', function () {
-      if (!ask) { if (!need('Informe o motivo do reembolso.')) return; askRefund(c, l, now(), w.value.trim()); }
-      decide(c, l, now(), ME); m.close(); redrawAll(); toast('Pacote reembolsado: ' + BRL.format(l.value));
+      if (!ask) { if (!need('Informe o motivo do estorno.')) return; askRefund(c, l, now(), w.value.trim()); }
+      decide(c, l, now(), ME); m.close(); redrawAll(); toast('Pacote estornado: ' + BRL.format(l.value));
     });
     if (ask) $('#rfNo').addEventListener('click', function () {
       if (!need('Informe o motivo da recusa.')) return;
       rf.status = 'Recusado'; rf.note = w.value.trim(); rf.by = ME; rf.done = now(); rf.used = l.qty - l.left;
-      log(rf.done, ME, 'Reembolso', c.name + ': pedido ' + rf.id, 'Em análise', 'Recusado', rf.note);
+      log(rf.done, ME, 'Estorno', c.name + ': pedido ' + rf.id, 'Em análise', 'Recusado', rf.note);
       m.close(); redrawAll(); toast('Pedido recusado');
     });
   }
@@ -2854,11 +2854,11 @@ a.bq-user-mail:hover{text-decoration:underline}
 
   function openTx(c, l) {
     var st = txStatus(l), rf = l.refund, cb = l.cb;
-    if (st === 'Reembolso em análise') return openRefund(c, l);
+    if (st === 'Estorno em análise') return openRefund(c, l);
     function row(a, b) { return '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; }
     var paid = st === 'Pago', rows = row('Status', badge(st, TXB[st])) + row('Pacote', creds(l.qty)) + row('Valor', BRL.format(l.value) + ' · ' + l.pay);
     if (paid) rows += row('Créditos já usados', NUM.format(l.qty - l.left)) + row('Validade', fmtDate(l.exp));
-    if (rf) rows += row('Pedido de reembolso', rf.id + ' · ' + fmtDate(rf.date)) + row('Motivo do pedido', esc(rf.why)) + row(rf.status === 'Recusado' ? 'Recusado por' : 'Reembolsado por', esc(rf.by) + ' · ' + fmtDateTime(rf.done)) + (rf.note ? row('Motivo da recusa', esc(rf.note)) : '');
+    if (rf) rows += row('Pedido de estorno', rf.id + ' · ' + fmtDate(rf.date)) + row('Motivo do pedido', esc(rf.why)) + row(rf.status === 'Recusado' ? 'Recusado por' : 'Estornado por', esc(rf.by) + ' · ' + fmtDateTime(rf.done)) + (rf.note ? row('Motivo da recusa', esc(rf.note)) : '');
     if (cb) {
       rows += row('Contestação', cb.id + ' · ' + fmtDateTime(cb.date)) + row('Motivo informado pelo banco', esc(cb.why)) + row('Créditos removidos', NUM.format(cb.left)) + row('Já usados, a cobrir', NUM.format(cb.used));
       if (!cb.open) rows += row('Resultado', cb.kept ? 'Compra mantida' : 'Valor devolvido ao cliente') + row('Encerrada por', esc(cb.by) + ' · ' + fmtDateTime(cb.done)) + row('Observação', esc(cb.note));
@@ -2866,7 +2866,7 @@ a.bq-user-mail:hover{text-decoration:underline}
     var m = modal({
       title: 'Transação ' + l.id, sub: esc(c.name) + ' · ' + fmtDateTime(l.date),
       body: '<dl class="cr-sum">' + rows + '</dl>' + (st === 'Pendente' ? '<p class="cr-help" style="margin:0">Os créditos entram no saldo quando o Pix for pago.</p>' : st === 'Falhou' ? '<p class="cr-help" style="margin:0">O pagamento não foi aprovado. Nenhum crédito entrou no saldo.</p>' : st === 'Contestado' ? '<p class="bq-note" style="margin:0">O cliente está sem usar e sem comprar créditos. Encerre a contestação quando o banco der o resultado.</p>' : ''),
-      foot: (st === 'Contestado' ? '<button type="button" class="bq-btn bq-btn--ghost" id="txEnd">Encerrar contestação</button>' : '') + (paid ? '<button type="button" class="bq-btn bq-btn--ghost" id="txRef">Reembolsar pacote</button>' : '') + '<button type="button" class="bq-btn bq-btn--primary" data-close>Fechar</button>'
+      foot: (st === 'Contestado' ? '<button type="button" class="bq-btn bq-btn--ghost" id="txEnd">Encerrar contestação</button>' : '') + (paid ? '<button type="button" class="bq-btn bq-btn--ghost" id="txRef">Estornar pacote</button>' : '') + '<button type="button" class="bq-btn bq-btn--primary" data-close>Fechar</button>'
     });
     if (st === 'Contestado') $('#txEnd').addEventListener('click', function () { m.close(); openEnd(c, l); });
     if (paid) $('#txRef').addEventListener('click', function () { m.close(); openRefund(c, l); });
@@ -3031,12 +3031,12 @@ a.bq-user-mail:hover{text-decoration:underline}
   }
   function renderTx() {
     var list = txRows(), by = function (k) { return list.filter(function (x) { return txStatus(x.l) === k; }); }, v = function (l) { return BRL.format(sum(l, function (x) { return x.l.value; })); };
-    var an = by('Reembolso em análise'), ok = by('Pago').concat(an), rf = by('Reembolsado'), pe = by('Pendente'), fa = by('Falhou'), ct = by('Contestado');
+    var an = by('Estorno em análise'), ok = by('Pago').concat(an), rf = by('Estornado'), pe = by('Pendente'), fa = by('Falhou'), ct = by('Contestado');
     $('#txKpis').innerHTML = kpi('Transações', NUM.format(list.length), pe.length + ' pendentes · ' + fa.length + ' com falha' + (ct.length ? ' · ' + plural(ct.length, 'contestada', 'contestadas') : ''), '', true) + kpi('Volume pago', v(ok), creds(sum(ok, function (x) { return x.l.qty; })) + ' vendidos', '') +
-      kpi('Reembolsos em análise', an.length, v(an) + ' em pedidos', '') + kpi('Valor reembolsado', v(rf), plural(rf.length, 'transação', 'transações'), '');
+      kpi('Estornos em análise', an.length, v(an) + ' em pedidos', '') + kpi('Valor estornado', v(rf), plural(rf.length, 'transação', 'transações'), '');
     $('#txBody').innerHTML = paged(list, tx, '#txCount', '#txPager', renderTx).map(function (x) {
-      var st = txStatus(x.l), an = st === 'Reembolso em análise';
-      return '<tr><td class="bq-mono">' + fmtDateTime(x.l.date) + '<span class="bq-sub">' + x.l.id + '</span></td><td>' + cell(x.c) + '</td><td>' + creds(x.l.qty) + '</td><td class="num">' + BRL.format(x.l.value) + '</td><td class="bq-muted">' + x.l.pay + '</td><td>' + badge(an ? 'Em análise' : st, TXB[st]) + (an ? '<span class="bq-sub">Pedido de reembolso</span>' : '') + '</td>' +
+      var st = txStatus(x.l), an = st === 'Estorno em análise';
+      return '<tr><td class="bq-mono">' + fmtDateTime(x.l.date) + '<span class="bq-sub">' + x.l.id + '</span></td><td>' + cell(x.c) + '</td><td>' + creds(x.l.qty) + '</td><td class="num">' + BRL.format(x.l.value) + '</td><td class="bq-muted">' + x.l.pay + '</td><td>' + badge(an ? 'Em análise' : st, TXB[st]) + (an ? '<span class="bq-sub">Pedido de estorno</span>' : '') + '</td>' +
         '<td><button type="button" class="bq-btn ' + (an ? 'bq-btn--outline' : 'bq-btn--ghost') + ' cr-act" data-tx="' + x.l.id + '">' + (an ? 'Analisar' : 'Detalhes') + '</button></td></tr>';
     }).join('') || empty(7, 'Nenhuma transação encontrada com esses filtros.');
   }
@@ -3046,12 +3046,12 @@ a.bq-user-mail:hover{text-decoration:underline}
   $('#txSize').addEventListener('change', function () { tx.size = +this.value; tx.page = 1; renderTx(); });
   $('#txClear').addEventListener('click', function () { $('#txSearch').value = $('#txStatus').value = $('#txPay').value = ''; txP.reset(); tx.page = 1; renderTx(); });
   $('#txExport').addEventListener('click', function () {
-    var l = txRows(); csv('creditos-transacoes.csv', [['ID', 'Data', 'Cliente', 'E-mail', 'Plataforma', 'Créditos', 'Valor', 'Pagamento', 'Status', 'Motivo do reembolso']].concat(l.map(function (x) { return [x.l.id, fmtDateTime(x.l.date), x.c.name, x.c.email, x.c.platform, x.l.qty, x.l.value.toFixed(2).replace('.', ','), x.l.pay, txStatus(x.l), x.l.refund ? x.l.refund.why : '']; })), plural(l.length, 'transação exportada', 'transações exportadas'));
+    var l = txRows(); csv('creditos-transacoes.csv', [['ID', 'Data', 'Cliente', 'E-mail', 'Plataforma', 'Créditos', 'Valor', 'Pagamento', 'Status', 'Motivo do estorno']].concat(l.map(function (x) { return [x.l.id, fmtDateTime(x.l.date), x.c.name, x.c.email, x.c.platform, x.l.qty, x.l.value.toFixed(2).replace('.', ','), x.l.pay, txStatus(x.l), x.l.refund ? x.l.refund.why : '']; })), plural(l.length, 'transação exportada', 'transações exportadas'));
   });
 
   // ================= HISTÓRICO DE ALTERAÇÕES =================
   var au = { page: 1, size: 10 }, auP = Period('au', 0, function () { au.page = 1; renderAudit(); });
-  var ACOL = { 'Pacotes': 'orange', 'Custos': 'orange', 'Franquias': 'green', 'Regras': 'gray', 'Ajuste manual': 'gray', 'Reembolso': 'red', 'Contestação': 'red' };
+  var ACOL = { 'Pacotes': 'orange', 'Custos': 'orange', 'Franquias': 'green', 'Regras': 'gray', 'Ajuste manual': 'gray', 'Estorno': 'red', 'Contestação': 'red' };
   $('#auWho').insertAdjacentHTML('beforeend', [FIN, ME, SUP, 'Sistema'].map(function (w) { return '<option>' + w + '</option>'; }).join(''));
   function auRows() {
     var s = term('#auSearch'), ar = $('#auArea').value, w = $('#auWho').value;

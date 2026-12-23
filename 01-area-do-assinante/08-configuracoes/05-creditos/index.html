@@ -1119,7 +1119,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   .cr-type--compra { background: var(--success-tint); color: var(--success-strong); }
   .cr-type--expiracao { background: var(--bg-track); color: var(--ink-tertiary); }
   .cr-type--ajuste { background: #F3E8FF; color: #6D28D9; }
-  .cr-type--estorno, .cr-type--reembolso { background: var(--danger-tint); color: var(--danger); }
+  .cr-type--estorno, .cr-type--contestacao { background: var(--danger-tint); color: var(--danger); }
   .cr-who { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
   .cr-who .pl-avatar { width: 26px; height: 26px; font-size: 10.5px; }
   .cr-sys { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg-muted); color: var(--ink-muted); }
@@ -1533,8 +1533,8 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
       mov(20, 40, 'consumo', -10, 'Cadastrar aulas', 'Aula bônus', 'Bruno Martins');
     }
   }
-  if (SIT === 'contestada') mov(19, 20, 'estorno', -200, 'Compra contestada', 'Pacote 200 créditos · pedido CR-10482', 'Proluno');
-  var TIPO = { consumo: 'Consumo', compra: 'Compra', franquia: 'Franquia do plano', expiracao: 'Expiração', ajuste: 'Ajuste manual', estorno: 'Estorno', reembolso: 'Reembolso' };
+  if (SIT === 'contestada') mov(19, 20, 'contestacao', -200, 'Compra contestada', 'Pacote 200 créditos · pedido CR-10482', 'Proluno');
+  var TIPO = { consumo: 'Consumo', compra: 'Compra', franquia: 'Franquia do plano', expiracao: 'Expiração', ajuste: 'Ajuste manual', estorno: 'Estorno', contestacao: 'Contestação' };
   var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   var COR = { 'Júlia Teste': 'orange', 'Ana Paula Ribeiro': 'blue', 'Bruno Martins': 'blue' };
   function p2(n) { return (n < 10 ? '0' : '') + n; }
