@@ -1134,6 +1134,18 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   .cr-empty h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--ink-heading); }
   .cr-empty p { max-width: 440px; margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-muted); }
   .cr-empty .pl-btn { margin-top: 16px; }
+  /* Avisos de situação do saldo */
+  .cr-aviso { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid #F59E0B; border-radius: var(--radius-14); background: #FFFBEB; }
+  .cr-aviso > svg { width: 22px; height: 22px; flex-shrink: 0; color: #B45309; }
+  .cr-aviso div { flex: 1; min-width: 0; }
+  .cr-aviso strong { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink-heading); }
+  .cr-aviso p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-secondary); }
+  .cr-aviso .pl-btn { flex-shrink: 0; }
+  .cr-aviso.is-frozen { border-color: var(--line-strong); background: var(--bg-subtle); }
+  .cr-aviso.is-frozen > svg { color: var(--ink-secondary); }
+  .cr-aviso.is-blocked { border-color: #F8C9C9; background: var(--danger-row); }
+  .cr-aviso.is-blocked > svg, .cr-neg { color: var(--danger) !important; }
+  @media (max-width: 768px) { .cr-aviso { flex-wrap: wrap; align-items: flex-start; } .cr-aviso .pl-btn { width: 100%; } }
   body.pv-empty .cr-has-data { display: none !important; }
   body:not(.pv-empty) .cr-no-data { display: none !important; }
 
@@ -1197,6 +1209,9 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
           </div>
           <p class="pl-page-lead">Os créditos pagam as ações feitas com IA na sua plataforma, como criar um produto ou uma automação. Aqui você acompanha o saldo, vê onde cada crédito foi usado e compra mais quando precisar.</p>
         </div>
+
+        <!-- Situação do saldo: baixo, congelado ou compra contestada -->
+        <div class="cr-aviso" id="crAviso" role="status" hidden></div>
 
         <!-- Sem movimentações -->
         <section class="cr-card cr-no-data" aria-label="Créditos">
@@ -1503,6 +1518,22 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
     return { t: new Date(r[0]), k: r[1], q: r[2], a: r[3], d: r[4], who: r[5] };
   });
   var HOJE = new Date(2026, 11, 16, 23, 59);
+  /* Situação do saldo, pelo endereço: ?creditos=baixo, insuficiente, congelado ou contestada */
+  var SIT = (/[?&]creditos=(\w+)/.exec(location.search) || [])[1] || '';
+  function mov(h, m, k, q, a, d, who) { L.unshift({ t: new Date(2026, 11, 16, h, m), k: k, q: q, a: a, d: d, who: who }); }
+  if (SIT === 'baixo' || SIT === 'insuficiente') {
+    mov(18, 52, 'consumo', -25, 'Criar produto', 'Mentoria individual', 'Júlia Teste');
+    mov(19, 4, 'consumo', -10, 'Cadastrar aulas', 'Módulo 2 · Exercícios', 'Bruno Martins');
+    mov(19, 17, 'consumo', -10, 'Cadastrar aulas', 'Módulo 3 · Revisão', 'Bruno Martins');
+    mov(19, 31, 'consumo', -2, 'Criar cupom', 'NATAL20', 'Ana Paula Ribeiro');
+    mov(19, 46, 'consumo', -25, 'Criar produto', 'Apostila em PDF', 'Júlia Teste');
+    mov(20, 8, 'consumo', -15, 'Criar automações', 'Recuperar carrinho', 'Ana Paula Ribeiro');
+    if (SIT === 'insuficiente') {
+      mov(20, 25, 'consumo', -25, 'Criar produto', 'Curso de Informática', 'Júlia Teste');
+      mov(20, 40, 'consumo', -10, 'Cadastrar aulas', 'Aula bônus', 'Bruno Martins');
+    }
+  }
+  if (SIT === 'contestada') mov(19, 20, 'estorno', -200, 'Compra contestada', 'Pacote 200 créditos · pedido CR-10482', 'Proluno');
   var TIPO = { consumo: 'Consumo', compra: 'Compra', franquia: 'Franquia do plano', expiracao: 'Expiração', ajuste: 'Ajuste manual', estorno: 'Estorno', reembolso: 'Reembolso' };
   var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   var COR = { 'Júlia Teste': 'orange', 'Ana Paula Ribeiro': 'blue', 'Bruno Martins': 'blue' };
@@ -1557,17 +1588,17 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   renderUso();
 
   /* ---- Transações e estorno ---- */
-  var SALDO_ATUAL = 125;
+  var SALDO_ATUAL = L.reduce(function (s, m) { return s + m.q; }, 0);
   var TX = [
     { id: 'CR-10482', t: new Date(2026, 10, 18, 15, 40), pkg: 'Pacote 200 créditos', qty: 200, val: 20, pay: 'Cartão Visa •••• 4242', st: 'pago', who: 'Júlia Teste', used: 120, vence: '18/11/2027' },
     { id: 'CR-10479', t: new Date(2026, 10, 18, 15, 31), pkg: 'Pacote 200 créditos', qty: 200, val: 20, pay: 'Cartão Mastercard •••• 5510', st: 'recusado', who: 'Júlia Teste', motivo: 'O banco emissor recusou o pagamento por saldo ou limite insuficiente.' },
     { id: 'CR-10311', t: new Date(2026, 9, 27, 10, 5), pkg: 'Pacote 500 créditos', qty: 500, val: 45, pay: 'Pix', st: 'expirado', who: 'Ana Paula Ribeiro', motivo: 'O código Pix expirou antes do pagamento.' }
   ];
-  var ST = { pago: ['Pago', 'pago'], recusado: ['Não aprovado', 'falhou'], expirado: ['Pix expirado', 'neutro'], solicitado: ['Estorno solicitado', 'estorno'], estornado: ['Estornado', 'estorno'] };
+  var ST = { pago: ['Pago', 'pago'], recusado: ['Não aprovado', 'falhou'], expirado: ['Pix expirado', 'neutro'], solicitado: ['Estorno solicitado', 'estorno'], estornado: ['Estornado', 'estorno'], contestado: ['Contestada', 'falhou'] };
   var SEG = [['', 'Todas'], ['pago', 'Pagas'], ['nao', 'Não aprovadas'], ['estorno', 'Estornos']];
   var seg = '';
   function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
-  function inSeg(x) { return !seg || (seg === 'pago' && x.st === 'pago') || (seg === 'nao' && (x.st === 'recusado' || x.st === 'expirado')) || (seg === 'estorno' && (x.st === 'solicitado' || x.st === 'estornado')); }
+  function inSeg(x) { return !seg || (seg === 'pago' && x.st === 'pago') || (seg === 'nao' && (x.st === 'recusado' || x.st === 'expirado')) || (seg === 'estorno' && (x.st === 'solicitado' || x.st === 'estornado' || x.st === 'contestado')); }
   function stTag(x) { return '<span class="pl-status pl-status--' + ST[x.st][1] + ' tx-st">' + ST[x.st][0] + '</span>'; }
   function moreBtn(x) { return '<button class="tx-more" type="button" data-txm="' + x.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Ações da transação ' + x.id + '">' + icon('more') + '</button>'; }
   function renderTx() {
@@ -1636,6 +1667,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
     var it = [['Pacote', esc(x.pkg)], ['Créditos', fmt(x.qty)], ['Valor', brl(x.val)], ['Forma de pagamento', esc(x.pay)], ['Status', stTag(x)], ['Comprado por', esc(x.who)]];
     if (x.st === 'pago' || x.st === 'solicitado') it.push(['Créditos usados', fmt(x.used) + ' de ' + fmt(x.qty)], ['Validade', 'até ' + x.vence]);
     if (x.motivo) it.push(['Motivo da recusa', esc(x.motivo)]);
+    if (x.st === 'contestado') it.push(['Contestação', 'Aberta em 16/12/2026 no banco do cartão'], ['Efeito no saldo', fmt(x.qty - x.used) + ' créditos não usados foram removidos e ' + fmt(x.used) + ' já usados ficaram como saldo negativo']);
     if (x.pedido) it.push(['Pedido de estorno', esc(x.pedido.motivo) + ' · enviado em ' + x.pedido.em]);
     document.getElementById('tdList').innerHTML = it.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
     document.getElementById('tdRefund').hidden = x.st !== 'pago';
@@ -1678,6 +1710,37 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
     closeLayer(document.getElementById('txRefund')); renderTx();
     S.toast('Pedido de estorno enviado. Você recebe a resposta por e-mail.');
   });
+  /* ---- Situação do saldo ---- */
+  (function () {
+    var q = function (s) { return document.querySelector(s); }, nCr = function (n) { return (n < 0 ? '−' : '') + fmt(n); };
+    var SUP = 'https://centralsuporte.proluno.com.br/proluno', CAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+    var baixo = SIT === 'baixo' || SIT === 'insuficiente';
+    if (!baixo && SIT !== 'congelado' && SIT !== 'contestada') return;
+    function aviso(cls, ic, t, p, btn) { var a = document.getElementById('crAviso'); if (cls) a.classList.add(cls); a.innerHTML = ic + '<div><strong>' + t + '</strong><p>' + p + '</p></div>' + btn; a.hidden = false; }
+    var plano = '<a class="pl-btn pl-btn--primary" href="../../09-ferramentas/07-meu-plano/index.html">Regularizar assinatura</a>', sup = '<a class="pl-btn pl-btn--primary" href="' + SUP + '" target="_blank" rel="noopener">Falar com o suporte</a>';
+    var num = q('.cr-balance-num strong'), nota = q('.cr-balance-note'), foot = q('.cr-balance-foot'), vs = document.querySelectorAll('.cr-split-v'), ds = document.querySelectorAll('.cr-split-d');
+    var tr = document.querySelectorAll('.cr-detail tbody tr'), cel = function (i, j) { return tr[i].children[j]; };
+    num.textContent = nCr(SALDO_ATUAL); q('.cr-detail tfoot td:last-child').textContent = nCr(SALDO_ATUAL);
+    if (baixo) {
+      aviso('', icon('alert'), 'Seu saldo está baixo', 'Restam ' + fmt(SALDO_ATUAL) + ' créditos. Sem saldo, as ações com IA ficam bloqueadas até você comprar ou a franquia renovar em 01/01/2027.', '<a class="pl-btn pl-btn--primary" href="01-comprar-creditos/index.html">Comprar créditos</a>');
+      vs[0].textContent = '0'; vs[1].textContent = SALDO_ATUAL; cel(0, 3).textContent = '0'; cel(1, 3).textContent = SALDO_ATUAL; TX[0].used = 200 - SALDO_ATUAL;
+      cel(0, 2).textContent = '31/12/2026';
+    }
+    if (SIT === 'congelado') {
+      aviso('is-frozen', CAD, 'Seus créditos estão congelados', 'A assinatura da plataforma está com pagamento pendente. Enquanto isso, não dá para usar nem comprar créditos. Os pacotes comprados mantêm a validade.', plano);
+      q('#crSaldo').lastChild.textContent = 'Saldo congelado'; nota.textContent = 'Volta a ficar disponível quando a assinatura for regularizada.';
+      ds[0].textContent = 'de 500 · a próxima vem no ciclo seguinte à reativação';
+      foot.innerHTML = '<p><strong>Compra indisponível</strong>Regularize a assinatura para comprar créditos.</p>';
+    }
+    if (SIT === 'contestada') {
+      aviso('is-blocked', icon('alert'), 'Uso e compras de créditos bloqueados', 'A compra CR-10482 foi contestada no cartão. Os 80 créditos não usados saíram do saldo, e os 120 já usados ficaram como saldo negativo. O bloqueio termina quando a contestação for encerrada.', sup);
+      TX[0].st = 'contestado'; num.classList.add('cr-neg'); nota.textContent = 'Saldo negativo: parte do pacote contestado já tinha sido usada.';
+      vs[1].textContent = '−120'; vs[1].classList.add('cr-neg'); ds[1].textContent = 'usados do pacote contestado';
+      cel(1, 0).querySelector('small').textContent = 'Compra contestada em 16/12/2026'; cel(1, 2).textContent = '—'; cel(1, 3).textContent = '−120'; cel(1, 3).classList.add('cr-neg');
+      q('.cr-detail tfoot td:last-child').classList.add('cr-neg');
+      foot.innerHTML = '<p><strong>Compra indisponível</strong>Você volta a comprar quando a contestação for encerrada.</p>';
+    }
+  })();
   renderTx();
 
   /* ---- Histórico ---- */
@@ -1749,14 +1812,20 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
 </script>
 <script data-embutido="01-area-do-assinante/assets/creditos-header.js">
 /* Área do Assinante — créditos no header: botão com o saldo e o cartão com "Ver usos" e "Comprar créditos".
+   Também mostra o saldo baixo, o saldo congelado, a compra contestada e o aviso de bloqueio de uma ação.
+   Para ver cada situação, abra a tela com ?creditos=baixo, insuficiente, congelado ou contestada.
    Um só arquivo para todos os headers da plataforma (telas novas, telas capturadas, Hub de Questões,
    barra do editor de produto e editor do site). As telas trazem uma cópia embutida dele
    (bloco com data-embutido). Depois de editar este arquivo, rode "python assets/embutir.py"
    na raiz do repositório para atualizar as cópias. */
 (function () {
-  var SALDO = 125, FRANQUIA = 500, USADOS = 455, RENOVA = '01/01/2027';
+  var FRANQUIA = 500, RENOVA = '01/01/2027', LIMITE = 100;
+  var ESTADOS = { baixo: [38, 542], insuficiente: [3, 577], congelado: [125, 455], contestada: [-75, 455] };
+  var ESTADO = (/[?&]creditos=(\w+)/.exec(location.search) || [])[1]; if (!ESTADOS.hasOwnProperty(ESTADO)) ESTADO = '';
+  var SALDO = ESTADO ? ESTADOS[ESTADO][0] : 125, USADOS = ESTADO ? ESTADOS[ESTADO][1] : 455;
   var PASTA = '/01-area-do-assinante/', p = location.href.split(/[?#]/)[0], i = p.lastIndexOf(PASTA);
   var BASE = (i < 0 ? '' : p.slice(0, i) + PASTA) + '08-configuracoes/05-creditos/';
+  var COMPRAR = BASE + '01-comprar-creditos/index.html', PLANO = BASE + '../../09-ferramentas/07-meu-plano/index.html', SUPORTE = 'https://centralsuporte.proluno.com.br/proluno';
 
   var CSS = [
     '.ai-credits{box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;flex-shrink:0;height:36px;margin:0;padding:0 14px 0 11px;border:1px solid transparent;border-radius:999px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#F59E0B,#E8761A 45%,#7C3AED) border-box;font-family:Montserrat,sans-serif;font-size:13.5px;font-weight:500;line-height:1;color:#27272a;cursor:pointer;white-space:nowrap;transition:box-shadow .15s}',
@@ -1765,6 +1834,27 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
     '.ai-credits[aria-expanded="true"]{box-shadow:0 2px 12px rgba(124,58,237,.18)}',
     '.ai-credits strong{font-weight:700;color:#18181b;font-variant-numeric:tabular-nums}',
     '.ai-spark{display:block;width:17px;height:17px;flex-shrink:0}',
+    '.ai-credits.is-low{border-color:#F59E0B;background:#FEF3C7;color:#92400E}.ai-credits.is-low strong{color:#92400E}',
+    '.ai-credits.is-frozen{border-color:#D4D4D8;background:#F4F4F5;color:#52525B}.ai-credits.is-frozen strong{color:#3F3F46}',
+    '.ai-credits.is-blocked{border-color:#F87171;background:#FEF2F2;color:#991B1B}.ai-credits.is-blocked strong{color:#991B1B}',
+    '.ai-pop-note{margin:0 0 14px;padding:10px 12px;border-radius:8px;font-size:12.5px;line-height:1.5}',
+    '.ai-pop-note.is-low{background:#FEF3C7;color:#92400E}.ai-pop-note.is-frozen{background:#F4F4F5;color:#3F3F46}.ai-pop-note.is-blocked{background:#FEF2F2;color:#991B1B}',
+    /* aviso de saldo baixo, abaixo do selo */
+    '.ai-tip{box-sizing:border-box;position:fixed;z-index:1500;width:300px;max-width:calc(100vw - 16px);padding:14px 40px 14px 16px;border:1px solid #F59E0B;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);font-family:Montserrat,sans-serif;font-size:13px;line-height:1.5;text-align:left;color:#52525b}',
+    '.ai-tip strong{display:block;margin-bottom:2px;font-size:14px;font-weight:700;color:#18181b}.ai-tip a{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-weight:600;color:#c85d0f;text-decoration:underline}',
+    '.ai-x{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:#71717a;cursor:pointer}.ai-x:hover{background:#f4f4f5}',
+    /* aviso de bloqueio de uma ação */
+    '.ai-lock{box-sizing:border-box;position:fixed;inset:0;z-index:3000;display:flex;padding:16px;overflow-y:auto;background:rgba(17,19,23,.5);font-family:Montserrat,sans-serif}.ai-lock *{box-sizing:border-box}',
+    '.ai-lock-box{position:relative;width:100%;max-width:440px;margin:auto;padding:28px;border-radius:14px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.22);font-size:14px;line-height:1.55;text-align:left;color:#52525b}',
+    '.ai-lock-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:14px;border-radius:12px;background:#FEF3C7;color:#92400E}.ai-lock-ic .ai-spark{width:22px;height:22px}',
+    '.ai-lock-ic.is-frozen{background:#F4F4F5;color:#52525B}.ai-lock-ic.is-blocked{background:#FEF2F2;color:#B91C1C}.ai-lock-ic.is-ok{background:linear-gradient(135deg,#FFF4E8,#F1E8FF)}',
+    '.ai-lock-box h2{margin:0 0 6px;padding-right:24px;font-size:19px;font-weight:700;line-height:1.3;color:#18181b}.ai-lock-box p{margin:0}',
+    '.ai-lock-box dl{margin:18px 0 0;padding:4px 16px;border:1px solid #e4e4e7;border-radius:10px}.ai-lock-box dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0}.ai-lock-box dl div+div{border-top:1px solid #f4f4f5}',
+    '.ai-lock-box dt{color:#71717a}.ai-lock-box dd{margin:0;font-weight:700;color:#18181b;font-variant-numeric:tabular-nums}.ai-lock-box dl .is-miss dd{color:#B91C1C}',
+    '.ai-lock-box .ai-keep{margin-top:14px;font-size:13px;color:#71717a}',
+    '.ai-lock .ai-pop-actions{margin-top:20px}.ai-lock .ai-pop-actions a,.ai-lock .ai-pop-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 12px;border:1.5px solid #e4e4e7;border-radius:8px;background:#fff;font:600 13.5px/1 Montserrat,sans-serif;color:#1a1a1a;text-decoration:none;cursor:pointer}',
+    '.ai-lock .ai-pop-actions .ai-main{background:#E8761A;border-color:#E8761A;color:#fff}.ai-lock .ai-pop-actions .ai-main:hover{background:#c85d0f;border-color:#c85d0f}',
+    '.ai-lock a:focus-visible,.ai-lock button:focus-visible,.ai-tip a:focus-visible,.ai-x:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #c85d0f}',
     /* telas capturadas: header mais baixo */
     '.ai-credits--cap{height:30px;padding:0 12px 0 9px;margin-right:6px;font-size:13px}',
     '.ai-credits--cap .ai-spark{width:16px;height:16px}',
@@ -1811,19 +1901,43 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   var pop = document.createElement('div');
   pop.className = 'ai-pop'; pop.id = 'aiPop'; pop.hidden = true;
   pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-labelledby', 'aiPopTitle');
-  pop.innerHTML = '<div class="ai-pop-head"><span class="ai-pop-icon">' + SPARK + '</span><div><p class="ai-pop-title" id="aiPopTitle">Créditos de IA</p><p class="ai-pop-sub">Usados nas ferramentas com IA</p></div></div>' +
-    '<p class="ai-pop-num"><strong>' + SALDO + '</strong> créditos disponíveis</p>' +
-    '<div class="ai-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + FRANQUIA + '" aria-valuenow="' + SALDO + '" aria-label="Créditos disponíveis"><span style="width:' + SALDO / FRANQUIA * 100 + '%"></span></div>' +
-    '<div class="ai-pop-meta"><span>' + USADOS + ' usados este mês</span><span>Renova em ' + RENOVA + '</span></div>' +
-    '<div class="ai-pop-actions"><a href="' + BASE + 'index.html" target="_blank" rel="noopener">Ver usos' + NOVA + '</a>' +
-    '<a class="ai-main" href="' + BASE + '01-comprar-creditos/index.html" target="_blank" rel="noopener">Comprar créditos' + NOVA + '</a></div>';
+  var TRI = '<svg class="ai-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>';
+  var CAD = '<svg class="ai-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  var FECHA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  function num(n) { return (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('pt-BR'); }
+  function cred(n) { return num(n) + (Math.abs(n) === 1 ? ' crédito' : ' créditos'); }
+  function link(url, txt, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + url + '" target="_blank" rel="noopener">' + txt + NOVA + '</a>'; }
+
+  /* Situação do saldo: muda a cor do selo, o cartão e o aviso de bloqueio */
+  function situacao() {
+    if (ESTADO === 'congelado') return { cls: 'is-frozen', icone: CAD, nome: 'congelados', nota: '<b>Créditos congelados.</b> A assinatura da plataforma está com pagamento pendente.', acao: link(PLANO, 'Regularizar', 'ai-main') };
+    if (ESTADO === 'contestada') return { cls: 'is-blocked', icone: TRI, nome: 'bloqueados', nota: '<b>Uso e compras bloqueados.</b> Uma compra de créditos foi contestada no cartão.', acao: link(SUPORTE, 'Falar com o suporte', 'ai-main') };
+    var compra = link(COMPRAR, 'Comprar créditos', 'ai-main');
+    if (SALDO < LIMITE) return { cls: 'is-low', icone: TRI, nome: 'disponíveis, saldo baixo', nota: '<b>Seu saldo está baixo.</b> Compre créditos para continuar usando as ações com IA.', acao: compra };
+    return { cls: '', icone: SPARK, nome: 'disponíveis', nota: '', acao: compra };
+  }
+  function pintar(b) {
+    var s = situacao();
+    b.classList.remove('is-low', 'is-frozen', 'is-blocked'); if (s.cls) b.classList.add(s.cls);
+    b.setAttribute('aria-label', 'Créditos de IA: ' + num(SALDO) + ' ' + s.nome);
+    b.innerHTML = s.icone + '<span><strong>' + num(SALDO) + '</strong><span class="ai-word"> créditos</span></span>';
+  }
+  function pintarCartao() {
+    var s = situacao();
+    pop.innerHTML = '<div class="ai-pop-head"><span class="ai-pop-icon">' + SPARK + '</span><div><p class="ai-pop-title" id="aiPopTitle">Créditos de IA</p><p class="ai-pop-sub">Usados nas ferramentas com IA</p></div></div>' +
+      (s.nota ? '<p class="ai-pop-note ' + s.cls + '">' + s.nota + '</p>' : '') +
+      '<p class="ai-pop-num"><strong>' + num(SALDO) + '</strong> créditos ' + (ESTADO === 'congelado' ? 'congelados' : 'disponíveis') + '</p>' +
+      '<div class="ai-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + FRANQUIA + '" aria-valuenow="' + Math.max(0, Math.min(SALDO, FRANQUIA)) + '" aria-label="Créditos disponíveis"><span style="width:' + Math.max(0, Math.min(100, SALDO / FRANQUIA * 100)) + '%"></span></div>' +
+      '<div class="ai-pop-meta"><span>' + USADOS + ' usados este mês</span>' + (ESTADO === 'congelado' ? '' : '<span>Renova em ' + RENOVA + '</span>') + '</div>' +
+      '<div class="ai-pop-actions">' + link(BASE + 'index.html', 'Ver usos') + s.acao + '</div>';
+  }
+  pintarCartao();
 
   function botao(cls) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'ai-credits' + (cls ? ' ' + cls : ''); b.setAttribute('data-ai', '');
     b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
-    b.setAttribute('aria-label', 'Créditos de IA: ' + SALDO + ' disponíveis');
-    b.innerHTML = SPARK + '<span><strong>' + SALDO + '</strong><span class="ai-word"> créditos</span></span>';
+    pintar(b);
     return b;
   }
   function tem(el) { return el.querySelector(':scope > .ai-credits'); }
@@ -1850,6 +1964,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   var cur = null;
   function fechar(foco) { if (pop.hidden) return; pop.hidden = true; if (cur) { cur.setAttribute('aria-expanded', 'false'); if (foco) cur.focus(); } cur = null; }
   function abrir(b) {
+    tirarAviso();
     cur = b; b.setAttribute('aria-expanded', 'true'); pop.hidden = false;
     var r = b.getBoundingClientRect(), w = pop.offsetWidth;
     pop.style.top = (r.bottom + 8) + 'px'; pop.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + 'px';
@@ -1865,9 +1980,73 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
   window.addEventListener('resize', function () { fechar(); });
   window.addEventListener('scroll', function () { fechar(); }, { passive: true });
 
+  /* Aviso de saldo baixo nas telas da plataforma (a página Créditos tem o próprio aviso) */
+  var tip = null;
+  function visivel() { return Array.prototype.filter.call(document.querySelectorAll('.ai-credits'), function (b) { return b.offsetWidth; })[0]; }
+  function lugar() {
+    var b = tip && visivel(); if (!b) { if (tip) tip.style.display = 'none'; return; }
+    tip.style.display = ''; var r = b.getBoundingClientRect();
+    tip.style.top = (r.bottom + 8) + 'px'; tip.style.left = Math.max(8, Math.min(r.right - tip.offsetWidth, window.innerWidth - tip.offsetWidth - 8)) + 'px';
+  }
+  function tirarAviso() { if (tip) { tip.remove(); tip = null; } }
+  function avisar() {
+    tip = document.createElement('div'); tip.className = 'ai-tip'; tip.setAttribute('role', 'status');
+    tip.innerHTML = '<strong>Seu saldo está baixo</strong>Restam ' + cred(SALDO) + ' para as ações com IA.<br>' + link(COMPRAR, 'Comprar créditos') + '<button type="button" class="ai-x" aria-label="Fechar aviso">' + FECHA + '</button>';
+    tip.querySelector('.ai-x').addEventListener('click', tirarAviso);
+    document.body.appendChild(tip); lugar(); window.addEventListener('resize', lugar);
+  }
+
+  /* Aviso de bloqueio: aparece quando o saldo não cobre a ação. Nada do que foi preenchido se perde. */
+  var trava = null;
+  function bloquear(o) {
+    if (trava) return;
+    var antes = document.activeElement, bg = document.createElement('div'); bg.className = 'ai-lock';
+    function sair() { bg.remove(); trava = null; document.removeEventListener('keydown', tecla, true); if (antes && antes.isConnected) antes.focus(); }
+    function tecla(e) {
+      if (e.key === 'Escape') { e.stopPropagation(); return sair(); }
+      if (e.key !== 'Tab') return;
+      var f = bg.querySelectorAll('a[href],button'), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+    function desenhar() {
+      var s = situacao(), livre = ESTADO !== 'congelado' && ESTADO !== 'contestada', ok = livre && SALDO >= o.custo, t, p, linhas = '', acao = s.acao;
+      if (ok) { t = 'Créditos adicionados'; p = 'Seu saldo agora é de ' + cred(SALDO) + '. Você já pode continuar de onde parou.'; acao = '<button type="button" class="ai-main" data-ok>Continuar</button>'; }
+      else if (ESTADO === 'congelado') { t = 'Seus créditos estão congelados'; p = 'A assinatura da plataforma está com pagamento pendente. Regularize para voltar a usar os créditos.'; }
+      else if (ESTADO === 'contestada') { t = 'Uso de créditos bloqueado'; p = 'Uma compra de créditos foi contestada no cartão. O uso e as compras voltam quando a contestação for encerrada.'; }
+      else { t = 'Créditos insuficientes'; p = 'Seu saldo não cobre esta ação. Compre créditos para continuar.'; }
+      if (!ok) linhas = '<dl><div><dt>' + o.acao + '</dt><dd>' + cred(o.custo) + '</dd></div><div><dt>Seu saldo</dt><dd>' + cred(SALDO) + '</dd></div>' + (livre ? '<div class="is-miss"><dt>Faltam</dt><dd>' + cred(o.custo - SALDO) + '</dd></div>' : '') + '</dl>';
+      bg.innerHTML = '<div class="ai-lock-box" role="dialog" aria-modal="true" aria-labelledby="aiLockT"><button type="button" class="ai-x" data-sair aria-label="Fechar">' + FECHA + '</button><span class="ai-lock-ic ' + (ok ? 'is-ok' : s.cls) + '">' + (ok ? SPARK : s.icone) + '</span><h2 id="aiLockT">' + t + '</h2><p>' + p + '</p>' + linhas +
+        (ok ? '' : '<p class="ai-keep">O que você preencheu continua nesta tela.</p>') + '<div class="ai-pop-actions"><button type="button" data-sair>Agora não</button>' + acao + '</div></div>';
+      bg.querySelector('.ai-main').focus();
+    }
+    bg.addEventListener('click', function (e) {
+      if (e.target === bg || e.target.closest('[data-sair]')) return sair();
+      if (e.target.closest('[data-ok]')) { sair(); if (o.aoContinuar) o.aoContinuar(); }
+    });
+    document.body.appendChild(bg); document.addEventListener('keydown', tecla, true); trava = desenhar; desenhar();
+  }
+  function atualizar(v) {
+    SALDO = v; Array.prototype.forEach.call(document.querySelectorAll('.ai-credits'), pintar); pintarCartao(); tirarAviso(); if (trava) trava();
+  }
+  /* Compra concluída em outra aba: o saldo muda aqui também */
+  window.addEventListener('storage', function (e) { if (e.key === 'pl-creditos-saldo' && ESTADO && e.newValue) atualizar(+e.newValue.split('|')[0]); });
+  window.PLCreditos = {
+    estado: ESTADO,
+    pode: function (custo) { return ESTADO !== 'congelado' && ESTADO !== 'contestada' && SALDO >= custo; },
+    bloquear: bloquear,
+    comprou: function (v) { atualizar(v); try { localStorage.setItem('pl-creditos-saldo', v + '|' + Date.now()); } catch (e) {} }
+  };
+  /* Numa tela aberta com ?creditos=..., os links da plataforma mantêm a mesma situação */
+  if (ESTADO) window.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.getAttribute('href').charAt(0) === '#') return;
+    if (a.href.indexOf(PASTA) < 0 || a.href.indexOf('.html') < 0 || /[?&]creditos=/.test(a.href)) return;
+    var h = a.href.split('#'); a.href = h[0] + (h[0].indexOf('?') < 0 ? '?' : '&') + 'creditos=' + ESTADO + (h[1] ? '#' + h[1] : '');
+  }, true);
+
   montar();
   var espera = 0;
   new MutationObserver(function () { if (!espera) espera = requestAnimationFrame(function () { espera = 0; montar(); }); }).observe(document.body, { childList: true, subtree: true });
+  if (ESTADO === 'baixo' && location.href.indexOf('/05-creditos/') < 0) avisar();
 })();
 </script>
 </body>
