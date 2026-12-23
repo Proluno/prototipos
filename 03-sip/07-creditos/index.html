@@ -1773,6 +1773,14 @@ a.bq-user-mail:hover{text-decoration:underline}
 .cr-sum div + div{border-top:1px solid var(--chakra-colors-gray-100)}
 .cr-sum dd{font-weight:600;color:var(--chakra-colors-dark-500);text-align:right;font-variant-numeric:tabular-nums}
 .cr-diff{max-height:320px;overflow:auto}
+.cr-crit{border:1px solid var(--chakra-colors-red-200);background:var(--chakra-colors-red-50);border-radius:var(--chakra-radii-lg);padding:16px}
+.cr-crit-title{font-size:.875rem;font-weight:700;color:var(--chakra-colors-red-700)}
+.cr-crit-val{display:flex;align-items:baseline;flex-wrap:wrap;margin-top:8px;font-size:.875rem;color:var(--chakra-colors-gray-600);font-variant-numeric:tabular-nums}
+.cr-crit-val strong{font-size:1.25rem;color:var(--chakra-colors-dark-500);margin-right:8px}
+.cr-crit-text{font-size:.8125rem;line-height:1.5;color:var(--chakra-colors-gray-600);margin:6px 0 14px}
+.cr-crit .bq-input{width:100%;background:#fff}
+.cr-phrase{font-weight:700;color:var(--chakra-colors-red-700);user-select:none}
+.cr-modal-foot .bq-btn:disabled{opacity:.45;cursor:not-allowed}
 
 @media (max-width:47.99em){
   .cr-modal-bg{padding:16px}
@@ -2912,6 +2920,7 @@ a.bq-user-mail:hover{text-decoration:underline}
   function problem() {
     var d = draft, i, seen = {}, p;
       if (!(d.ref >= .01)) return ['#pkRef', 'O valor de referência precisa ser de pelo menos R$ 0,01.'];
+      if (Math.abs(d.ref * 100 - Math.round(d.ref * 100)) > 1e-6) return ['#pkRef', 'O valor de referência aceita no máximo duas casas decimais.'];
       for (i = 0; i < d.packs.length; i++) {
         p = d.packs[i];
         if (!int(p.qty, 1, 1e6)) return ['#pq' + p.id, 'Informe a quantidade de créditos do pacote, em número inteiro.'];
@@ -2932,19 +2941,40 @@ a.bq-user-mail:hover{text-decoration:underline}
     $('#grSave').disabled = $('#grReset').disabled = !n;
     $$('.bq-input.is-err', $('#view-gerenciamento')).forEach(function (x) { x.classList.remove('is-err'); });
   }
+  // valor de referência: só salva depois de digitar a frase, que traz o valor novo
+  function plain(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function refConfirm() {
+    var a = saved.ref, b = draft.ref, v = (b / a - 1) * 100, n = draft.packs.filter(function (p) { return p.on; }).length;
+    var phrase = 'Alterar crédito para ' + BRL.format(b).replace(/\s/g, ' ');
+    return { phrase: phrase, html: '<div class="cr-crit"><p class="cr-crit-title">Você está mudando o valor de 1 crédito</p>' +
+      '<p class="cr-crit-val"><span class="cr-old">' + BRL.format(a) + '</span><span class="cr-arrow">→</span><strong>' + BRL.format(b) + '</strong><span>' + (v > 0 ? '+' : '−') + PCT.format(Math.round(Math.abs(v) * 10) / 10) + '%</span></p>' +
+      '<p class="cr-crit-text">O novo valor entra no cálculo do preço de todos os pacotes (' + plural(n, 'ativo', 'ativos') + ' agora) e no valor em reais das ações e franquias.</p>' +
+      '<div class="cr-field"><label for="svRef">Para confirmar, digite: <span class="cr-phrase">' + phrase + '</span></label><input class="bq-input" id="svRef" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="svRefE" data-focus><p class="cr-err" id="svRefE" role="alert"></p></div></div>' };
+  }
   function save() {
     var p = problem();
     if (p) { var f = $(p[0]), st = $('#grStatus'); f.classList.add('is-err'); f.focus(); st.className = 'cr-status is-err'; st.textContent = p[1]; toast(p[1]); return; }
     var list = diff(), fr = list.some(function (x) { return x.area === 'Franquias'; }), cost = list.some(function (x) { return x.area === 'Custos'; }), pk = list.some(function (x) { return x.area === 'Pacotes'; });
+    var ref = list.some(function (x) { return x.item === 'Valor de referência de 1 crédito'; }) ? refConfirm() : null;
     var m = modal({
       lg: true, title: 'Confirmar alterações', sub: 'Confira o que muda antes de salvar. Tudo fica registrado com o seu nome.',
       body: '<div class="bq-table-box cr-diff"><table class="bq-table"><thead><tr><th>O que muda</th><th>De</th><th>Para</th></tr></thead><tbody>' + list.map(function (x) { return '<tr><td class="wrap">' + esc(x.item) + '</td><td class="cr-old">' + esc(x.from) + '</td><td class="cr-strong">' + esc(x.to) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         (pk ? '<p class="cr-help" style="margin:0">Quem já comprou mantém os créditos, o preço pago e a validade da compra.</p>' : '') +
         (cost ? '<p class="cr-help" style="margin:0">Os custos valem para as próximas ações.</p>' : '') +
-        (fr ? '<p class="cr-help" style="margin:0">A franquia muda no ciclo atual: o saldo das plataformas ativas desses planos é atualizado agora. Créditos já usados não são cobrados de volta.</p>' : ''),
-      foot: CANCEL + '<button type="button" class="bq-btn bq-btn--primary" id="svOk">Confirmar e salvar</button>'
+        (fr ? '<p class="cr-help" style="margin:0">A franquia muda no ciclo atual: o saldo das plataformas ativas desses planos é atualizado agora. Créditos já usados não são cobrados de volta.</p>' : '') + (ref ? ref.html : ''),
+      foot: CANCEL + '<button type="button" class="bq-btn bq-btn--primary" id="svOk"' + (ref ? ' disabled' : '') + '>Confirmar e salvar</button>'
     });
+    function okRef() { return !ref || plain($('#svRef').value) === plain(ref.phrase); }
+    if (ref) {
+      var ri = $('#svRef'), re = $('#svRefE');
+      var bad = function (t) { re.textContent = t; ri.classList.toggle('is-err', !!t); };
+      ri.addEventListener('input', function () { bad(''); $('#svOk').disabled = !okRef(); });
+      ['paste', 'drop'].forEach(function (ev) { ri.addEventListener(ev, function (e) { e.preventDefault(); bad('Digite a frase. Colar não é permitido nesta confirmação.'); }); });
+      ri.addEventListener('blur', function () { if (ri.value.trim() && !okRef()) bad('A frase está diferente. Confira o texto e o valor.'); });
+      ri.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; e.preventDefault(); if (okRef()) $('#svOk').click(); else bad('A frase está diferente. Confira o texto e o valor.'); });
+    }
     $('#svOk').addEventListener('click', function () {
+      if (!okRef()) return;
       var t = now(), old = saved; list.forEach(function (x) { log(t, ME, x.area, x.item, x.from, x.to); });
       var before = clone(old.plans); saved = clone(draft);
       if (fr) CLIENTS.forEach(function (c) {
